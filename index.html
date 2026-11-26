@@ -207,10 +207,42 @@
       </div>
     </article>
 
+    <!-- ------------------------------------------ 02 ABAZ DECO -->
+    <article class="cas" id="abazdeco">
+      <div class="wrap">
+        <div class="cas-texte">
+          <p class="label">Projet · Site vitrine · SEO · GEO · 2026</p>
+          <h3 class="cas-titre">Zoran Abaz Décoration, le site vitrine d’un artisan peintre.</h3>
+          <p class="cas-desc">
+            Direction artistique, design et développement du site d’un peintre décorateur de Seine-Saint-Denis :
+            avant / après interactifs, devis en trois étapes, SEO local avec des pages par ville, et GEO
+            pour être compris par Google et les assistants IA.
+          </p>
+          <p class="cas-resultat">En ligne sur abazdeco.fr · Lighthouse 96 à 100 · accessibilité 100/100, 0 erreur WCAG 2.2 AA détectée</p>
+        </div>
+      </div>
+
+      <figure class="cas-montage cas-montage--cadre">
+        <div class="sb-video">
+          <video class="projet-video" poster="media/abazdeco/abazdeco-site-vitrine.jpg?v=1" autoplay muted loop playsinline preload="metadata" aria-label="Défilement du site abazdeco.fr, de l’accueil à la demande de devis"><source media="(max-width:760px)" src="media/abazdeco/abazdeco-site-vitrine-4x5.mp4?v=1" type="video/mp4"><source src="media/abazdeco/abazdeco-site-vitrine.mp4?v=1" type="video/mp4"></video>
+          <script>/* 27/11/2026 — sur mobile, vidéo 4:5, comme StudioBooking et n8n */(function(){if(!matchMedia("(max-width:760px)").matches)return;var v=document.currentScript.previousElementSibling;if(!v||v.tagName!=="VIDEO")return;[].slice.call(v.querySelectorAll("source")).forEach(function(s){s.remove();});v.poster="media/abazdeco/abazdeco-site-vitrine-4x5.jpg?v=1";v.src="media/abazdeco/abazdeco-site-vitrine-4x5.mp4?v=1";v.load();})();</script>
+        </div>
+      </figure>
+
+      <div class="wrap">
+        <div class="cas-texte">
+          <p class="sb-credit">Filmée sur le site en ligne</p>
+          <a class="btn btn--noir" href="https://abazdeco.fr" target="_blank" rel="noopener">
+            Voir le site en ligne <span class="fleche" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </article>
+
     <!-- Emplacement réservé — DIV Protocol (Secure Document Portal) :
          même gabarit, à activer dès que tu as le visuel. -->
 
-    <!-- ------------------------------------------ 02 STUDIOBOOKING -->
+    <!-- ------------------------------------------ 03 STUDIOBOOKING -->
     <article class="cas" id="studiobooking">
       <div class="wrap">
         <div class="cas-texte">
@@ -784,6 +816,7 @@
     var blocs = [].slice.call(document.querySelectorAll('.sb-video, .com-video'));
     blocs.forEach(function (b) {
       var v = b.querySelector('video'), s = b.querySelector('.sb-video-son');
+      if (!v || !s) return; /* vidéo sans son (ex. Abaz Deco) : pas de bouton */
       function maj() { s.classList.toggle('on', !v.muted); s.querySelector('svg').innerHTML = v.muted ? OFF : ON; s.setAttribute('aria-label', v.muted ? s.dataset.off : s.dataset.on); }
       b.couper = function () { if (!v.muted) { v.muted = true; maj(); } };
       function bascule() { v.muted = !v.muted; if (!v.muted) { blocs.forEach(function (o) { if (o !== b && o.couper) o.couper(); }); v.currentTime = 0; v.play(); } maj(); }
