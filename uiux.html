@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UX/UI Designer &amp; Product Designer — Design Systems, front-end, IA | Dikenga Design</title>
+<meta name="description" content="Mes-Reves Bouzanga, UX/UI et Product Designer : parcours e-commerce, design systems Figma, composants Vue.js testés et IA générative. Étude de cas Vente-unique.">
+<meta name="author" content="Mes-Reves Bouzanga">
+<link rel="canonical" href="https://dikengadesign.fr/uiux.html">
+<link rel="alternate" hreflang="fr" href="https://dikengadesign.fr/uiux.html">
+<link rel="alternate" hreflang="x-default" href="https://dikengadesign.fr/uiux.html">
+<link rel="icon" href="img/favicon-32.png?v=2b5522f7" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=8444803b">
+
+<meta property="og:site_name" content="Dikenga Design">
+<meta property="og:title" content="UX/UI Designer &amp; Product Designer — Mes-Reves Bouzanga">
+<meta property="og:description" content="Parcours e-commerce, design systems, front-end et IA générative.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dikengadesign.fr/uiux.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://dikengadesign.fr/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dikengadesign.fr/img/og-image.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=b4821967">
+<link rel="stylesheet" href="styles-portfolio.css?v=96e0f494">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://dikengadesign.fr/uiux.html","mainEntity":{"@type":"Person","name":"Mes-Reves Bouzanga","jobTitle":"UX/UI Designer & Product Designer","url":"https://dikengadesign.fr/","sameAs":["https://www.linkedin.com/in/dikengadesign/","https://github.com/Bihem"]}}</script>
+<script>
+/* Masque les éléments à animer avant le premier rendu, mais seulement si
+   l'utilisateur n'a pas demandé moins d'animations. Le filet de sécurité
+   rétablit tout si animations.js ne se charge pas : sans lui, un script
+   manquant laisserait la page vide. */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var r = document.documentElement;
+  r.classList.add('js-anim');
+  setTimeout(function () {
+    if (!window.__animPretes) r.classList.remove('js-anim');
+  }, 2500);
+})();
+</script>
+<script src="animations.js?v=52a4d466" defer></script>
+<style>
+/* Page UI/UX (03/12/2026) — styles propres à la page, posés sur les
+   variables du portfolio (encre, trait, gris-txt, angles droits). */
+.page-uiux .ux-h2 { font-size: clamp(26px, 3.2vw, 40px); line-height: 1.15; letter-spacing: -.02em; font-weight: 600; max-width: 24ch; margin: 0; }
+.page-uiux h1.bloc-titre { font-size: clamp(34px, 4vw, 52px); line-height: 1.05; letter-spacing: -.03em; max-width: 20ch; }
+.page-uiux .ux-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+/* Même colonne de lecture centrée que les titres du portfolio */
+.page-uiux .bloc > .wrap > .ux-actions { width: min(100%, var(--mesure)); margin-inline: auto; }
+.page-uiux .ux-h2.bloc-titre { margin-bottom: var(--r-bloc); }
+.page-uiux .ux-deux { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; align-items: start; }
+.page-uiux .ux-texte .bloc-desc + .bloc-desc { margin-top: 18px; }
+.page-uiux .ux-texte .pills { margin-top: 24px; }
+.page-uiux .ux-label-valeurs { margin-top: 8px; }
+.page-uiux .ux-cartes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--trait); border-left: 1px solid var(--trait); }
+.page-uiux .ux-carte { padding: 28px; border-right: 1px solid var(--trait); border-bottom: 1px solid var(--trait); }
+.page-uiux .ux-carte h3 { font-size: 19px; font-weight: 600; margin: 14px 0 14px; letter-spacing: -.01em; }
+.page-uiux .ux-carte ul, .page-uiux .ux-cas-bloc ul { margin: 0; padding-left: 18px; }
+.page-uiux .ux-carte li { color: var(--gris-txt); font-size: 15px; line-height: 1.55; margin-bottom: 8px; }
+.page-uiux .ux-num { font-size: 12px; font-weight: 600; letter-spacing: .12em; color: var(--gris-txt); }
+.page-uiux .bloc--noir .ux-num { color: var(--gris-clair); }
+.page-uiux .ux-cas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+.page-uiux .ux-cas-bloc { border: 1px solid var(--trait-fonce); padding: 26px; }
+.page-uiux .ux-cas-large { margin-top: 20px; }
+.page-uiux .ux-cas-bloc h3 { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #fff; margin: 0 0 12px; }
+.page-uiux .ux-cas-bloc p, .page-uiux .ux-cas-bloc li { color: rgba(255,255,255,.78); font-size: 15px; line-height: 1.6; margin: 0; }
+.page-uiux .ux-cas-bloc li + li { margin-top: 8px; }
+.page-uiux .ux-etapes { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding: 0; margin: 20px 0 0; border: 1px solid var(--trait-fonce); }
+.page-uiux .ux-etapes li { display: flex; align-items: center; gap: 12px; padding: 18px 20px; font-size: 15px; color: rgba(255,255,255,.78); }
+.page-uiux .ux-etapes li + li { border-left: 1px solid var(--trait-fonce); }
+.page-uiux .ux-etapes span { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; border: 1px solid rgba(255,255,255,.4); font-size: 13px; font-weight: 600; flex: none; }
+.page-uiux .ux-etape-active { background: #fff; color: var(--encre) !important; font-weight: 600; }
+.page-uiux .ux-etape-active span { background: var(--encre); color: #fff; border-color: var(--encre); }
+.page-uiux .ux-methode { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--trait); border-left: 1px solid var(--trait); }
+.page-uiux .ux-methode li { padding: 26px; border-right: 1px solid var(--trait); border-bottom: 1px solid var(--trait); color: var(--gris-txt); font-size: 15px; line-height: 1.55; }
+.page-uiux .ux-methode strong { display: block; color: var(--encre); font-size: 19px; font-weight: 600; margin: 12px 0 6px; }
+.page-uiux a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width: 900px) {
+  .page-uiux .ux-cartes, .page-uiux .ux-methode { grid-template-columns: repeat(2, 1fr); }
+  .page-uiux .ux-cas { grid-template-columns: 1fr; }
+  .page-uiux .ux-deux { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 620px) {
+  .page-uiux .ux-cartes, .page-uiux .ux-methode { grid-template-columns: 1fr; }
+  .page-uiux .ux-etapes { grid-template-columns: 1fr 1fr; }
+  .page-uiux .ux-etapes li:nth-child(3) { border-left: 0; }
+  .page-uiux .ux-etapes li:nth-child(n+3) { border-top: 1px solid var(--trait-fonce); }
+  .page-uiux .ux-carte, .page-uiux .ux-methode li, .page-uiux .ux-cas-bloc { padding: 22px; }
+}
+</style>
+</head>
+<body class="pf page-uiux">
+
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<header class="pf-entete" id="entete">
+  <div class="pf-entete-in">
+    <a class="pf-marque" href="index.html">DIKENGA<sup>®</sup></a>
+
+    <button class="burger" id="burger" type="button"
+            aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="menu-principal" class="pf-nav" aria-label="Navigation principale">
+      <div class="pf-langue">
+        <button class="pf-langue-bouton" type="button" aria-expanded="false"
+                aria-controls="menu-langue" aria-label="Changer de langue">
+          <span class="pf-langue-code">FR</span>
+          <svg class="pf-langue-fleche" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true" focusable="false"><path d="M1 1.2 5 4.8 9 1.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="pf-langue-menu" id="menu-langue" hidden>
+        <li><a href="uiux.html" hreflang="fr" lang="fr" aria-current="true"><span class="pf-langue-puce">FR</span> Français</a></li>
+        <li><a href="en/index.html" hreflang="en" lang="en"><span class="pf-langue-puce">EN</span> English</a></li>
+        </ul>
+      </div>
+      <a href="projets.html">Projets</a>
+      <a href="uiux.html" aria-current="page">UI/UX</a>
+      <a href="automatisation.html">Automatisation</a>
+      <a href="index.html#process">Méthode</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+
+  <!-- ============================================================ HERO -->
+  <section class="bloc">
+    <div class="wrap">
+      <p class="label">UX/UI Designer &amp; Product Designer · Design Systems · Front-end · IA générative</p>
+      <h1 class="bloc-titre">Des interfaces claires, accessibles et prêtes à être développées.</h1>
+      <p class="bloc-desc bloc-desc--large">
+        Je conçois des interfaces de la réflexion UX jusqu'à la mise en production.
+        Designer et développeur, je relie les maquettes Figma au code, et j'utilise
+        l'IA générative pour aller plus vite sans perdre en qualité.
+      </p>
+      <div class="ux-actions">
+        <a class="btn btn--noir" href="#etude-de-cas">Voir l'étude de cas <span class="fleche" aria-hidden="true">↓</span></a>
+        <a class="btn" href="contact.html">Me contacter <span class="fleche" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= À PROPOS -->
+  <section class="bloc bloc--gris" aria-labelledby="t-apropos">
+    <div class="wrap ux-deux">
+      <div>
+        <p class="label">À propos</p>
+        <h2 id="t-apropos" class="ux-h2">Un designer qui sait comment ses écrans seront construits.</h2>
+      </div>
+      <div class="ux-texte">
+        <p class="bloc-desc">Je suis UX/UI designer avec un profil de créateur de logiciels. Je conçois des interfaces web et mobiles, avec une attention particulière aux parcours e-commerce et produit. Mon approche est simple&nbsp;: comprendre le besoin des utilisateurs, le concilier avec les objectifs business et l'identité de marque, puis livrer une interface fluide, cohérente et réalisable techniquement.</p>
+        <p class="bloc-desc">Je travaille dans Figma avec Auto Layout, composants, variantes, variables, modes et tokens de design. Je structure et documente des composants réutilisables, pour que les équipes les adoptent facilement et que les développeurs les intègrent fidèlement. Comme je code moi-même (HTML, CSS, JavaScript, TypeScript, Vue.js), j'anticipe les contraintes d'intégration dès la conception et je réduis les allers-retours.</p>
+        <p class="bloc-desc">J'assume pleinement l'usage de l'IA dans mon travail. Je m'appuie sur Claude Code, Codex, DeepSeek et Perplexity pour prototyper, générer des interfaces à partir de prompts structurés, rechercher et automatiser des tâches répétitives. L'IA accélère l'exécution, mais je garde la main sur les décisions&nbsp;: je rédige des prompts précis, j'impose les composants et les règles du design system, puis j'évalue chaque résultat avant de le retenir.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================= COMPÉTENCES -->
+  <section class="bloc" aria-labelledby="t-competences">
+    <div class="wrap">
+      <p class="label">Compétences</p>
+      <h2 id="t-competences" class="ux-h2 bloc-titre">Ce que j'apporte à une équipe produit.</h2>
+      <div class="cartes-4 ux-cartes">
+        <article class="ux-carte">
+          <span class="ux-num">01</span>
+          <h3>Conception UX/UI et parcours</h3>
+          <ul>
+            <li>Parcours utilisateurs intuitifs, alignés sur les besoins, le business et la marque</li>
+            <li>Maquettes haute fidélité et prototypes interactifs Figma, desktop et mobile</li>
+            <li>Benchmarks, analyses UX, audits de parcours e-commerce</li>
+            <li>Challenge des besoins métiers et propositions créatives et réalisables</li>
+            <li>Accessibilité, responsive design et ergonomie intégrés dès le départ</li>
+          </ul>
+        </article>
+        <article class="ux-carte">
+          <span class="ux-num">02</span>
+          <h3>Design Systems</h3>
+          <ul>
+            <li>Création, évolution et maintenance de systèmes de design</li>
+            <li>Composants robustes et réutilisables&nbsp;: Auto Layout, variantes, variables, modes, tokens</li>
+            <li>Cohérence des interfaces entre pages et parcours</li>
+            <li>Documentation des composants, de leurs comportements et de leurs règles d'usage</li>
+            <li>Traduction fidèle des composants en code avec les développeurs front-end</li>
+          </ul>
+        </article>
+        <article class="ux-carte">
+          <span class="ux-num">03</span>
+          <h3>Collaboration et qualité</h3>
+          <ul>
+            <li>Collaboration avec développeurs, Product Owners, marketing, SEO et direction artistique</li>
+            <li>Spécifications détaillées, directement exploitables</li>
+            <li>Gestion de projet agile avec Jira</li>
+            <li>Recette UX/UI en préproduction, suivi des anomalies et finitions pixel perfect</li>
+          </ul>
+        </article>
+        <article class="ux-carte">
+          <span class="ux-num">04</span>
+          <h3>IA et workflows</h3>
+          <ul>
+            <li>Prototypage et génération d'interfaces avec Claude Code, Codex, DeepSeek, et recherche avec Perplexity</li>
+            <li>Prompts structurés qui respectent un design system</li>
+            <li>Évaluation critique des résultats&nbsp;: cohérence, accessibilité, faisabilité</li>
+            <li>Automatisation des tâches répétitives et veille sur les nouveaux outils</li>
+          </ul>
+        </article>
+        <article class="ux-carte">
+          <span class="ux-num">05</span>
+          <h3>Développement front-end</h3>
+          <ul>
+            <li>HTML, CSS, JavaScript, TypeScript, Vue.js</li>
+            <li>Composants autonomes, accessibles au clavier, testés et documentés</li>
+          </ul>
+        </article>
+        <article class="ux-carte">
+          <span class="ux-num">06</span>
+          <h3>Transmission</h3>
+          <ul>
+            <li>Accompagnement de profils juniors</li>
+            <li>Partage de bonnes pratiques</li>
+            <li>Amélioration continue des méthodes</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== ÉTUDE DE CAS -->
+  <section class="bloc bloc--noir" id="etude-de-cas" aria-labelledby="t-cas">
+    <div class="wrap">
+      <p class="label">Étude de cas · Vente-unique</p>
+      <h2 id="t-cas" class="ux-h2 bloc-titre">«&nbsp;Mon premier chez-moi&nbsp;», un parcours pour meubler son premier logement.</h2>
+      <p class="bloc-desc bloc-desc--large">Exercice de conception réalisé pour Vente-unique. Projet de démonstration, non déployé sur le site.</p>
+
+      <div class="ux-cas">
+        <div class="ux-cas-bloc">
+          <h3>Problème</h3>
+          <p>Sur Vente-unique, un jeune qui se meuble pour la première fois navigue produit par produit, avec plus de 17&nbsp;000 références rien que dans la catégorie Canapé. Trois blocages ressortent&nbsp;: trop de choix sans point d'entrée «&nbsp;premier logement&nbsp;», un budget invisible (les prix s'affichent produit par produit, c'est à l'utilisateur de faire le total) et rien pour prioriser quand l'argent ne suffit pas pour tout.</p>
+        </div>
+        <div class="ux-cas-bloc">
+          <h3>Solution</h3>
+          <p>Un parcours en 4 étapes (logement, pièces, style et budget, sélection) qui fait passer le site d'une navigation par produit à une navigation par projet. Il s'appuie sur ce qui existe déjà&nbsp;: la gamme Les Essentiels (411 produits), le filtre Prix par tranches et le design system visible dans le CSS public du site. On y accède depuis une tuile d'accueil, un lien dans «&nbsp;Inspirations &amp; conseils&nbsp;» et un encart «&nbsp;Vous emménagez&nbsp;?&nbsp;» sur Les Essentiels et le style Jeune habitat.</p>
+        </div>
+        <div class="ux-cas-bloc">
+          <h3>Persona</h3>
+          <p>Lucas, 24 ans, studio de 32&nbsp;m², budget de 1&nbsp;500&nbsp;€. C'est une hypothèse de conception, pas un besoin prouvé.</p>
+        </div>
+      </div>
+
+      <ol class="ux-etapes" aria-label="Les 4 étapes du parcours">
+        <li><span>1</span>Logement</li>
+        <li><span>2</span>Pièces</li>
+        <li class="ux-etape-active"><span>3</span>Style et budget</li>
+        <li><span>4</span>Sélection</li>
+      </ol>
+
+      <div class="ux-cas-bloc ux-cas-large">
+        <h3>Ce que j'ai fait</h3>
+        <ul>
+          <li>Maquette de l'étape 3 (budget et priorités) en desktop 1440&nbsp;px et en mobile 390&nbsp;px, avec les états&nbsp;: survol, focus clavier, sélectionné, désactivé, limite de 3 priorités atteinte, montant hors bornes.</li>
+          <li>Budget par tranches avec montant exact facultatif (la bonne tranche se coche toute seule), 3 pièces prioritaires maximum numérotées, récapitulatif toujours visible avec répartition indicative.</li>
+          <li>Écran de l'étape 4&nbsp;: sélection de vrais produits Les Essentiels par pièce, avec prix, stock et dimensions, remplaçables ou retirables, et budget mis à jour (1&nbsp;349,95&nbsp;€ sur 1&nbsp;500&nbsp;€).</li>
+          <li>Respect strict du design system de Vente-unique&nbsp;: aucune nouvelle direction artistique (police Poppins, couleurs relevées dans le CSS du site, bouton noir en pilule de 48&nbsp;px, choix encadré, champ de saisie, anneau de focus), un seul vrai nouveau composant (l'indicateur d'étapes).</li>
+          <li>Composant Vue.js et TypeScript «&nbsp;ApartmentBudgetPlanner&nbsp;», autonome (props et événements), couvert par 21 tests, accessible au clavier, avec un README.</li>
+        </ul>
+      </div>
+
+      <div class="ux-cas">
+        <div class="ux-cas-bloc">
+          <h3>Adaptation assumée</h3>
+          <p>Titres en Poppins dans Figma car la police Recoleta n'y est pas disponible&nbsp;; le code garde la variable du site.</p>
+        </div>
+        <div class="ux-cas-bloc">
+          <h3>Mesure proposée</h3>
+          <p>A/B test sur la tuile d'accueil, avec suivi du démarrage et de la complétion du parcours, de la conversion, du panier moyen et des retours pour cause de dimensions. Les cibles se fixent après 4 à 6 semaines de mesure de référence.</p>
+        </div>
+        <div class="ux-cas-bloc">
+          <h3>Limites assumées</h3>
+          <ul>
+            <li>Le persona, les tranches de budget et la répartition 40&nbsp;/&nbsp;35&nbsp;/&nbsp;25&nbsp;% sont des hypothèses à tester.</li>
+            <li>Je n'ai pas eu accès au design system interne de Vente-unique.</li>
+            <li>La sélection de l'étape 4 est faite à la main&nbsp;: il faudrait un moteur de recommandation en production.</li>
+            <li>J'ai travaillé avec l'aide de l'IA et dépassé les 2 à 3 heures prévues.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ux-cas-bloc ux-cas-large">
+        <h3>Prochaines étapes</h3>
+        <p>Cinq tests utilisateurs avec des 18-26 ans, puis une alerte quand un meuble ne rentre pas dans la surface du logement.</p>
+      </div>
+
+      <div class="ux-actions">
+        <a class="btn btn--clair" href="apartment-budget-planner/" target="_blank" rel="noopener">Voir la démo <span class="fleche" aria-hidden="true">↗</span></a>
+        <a class="btn btn--fantome" href="https://github.com/Bihem/apartment-budget-planner" target="_blank" rel="noopener">Code sur GitHub <span class="fleche" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================== MÉTHODE -->
+  <section class="bloc" aria-labelledby="t-methode">
+    <div class="wrap">
+      <p class="label">Ma méthode</p>
+      <h2 id="t-methode" class="ux-h2 bloc-titre">Six étapes, du besoin à la mesure.</h2>
+      <ol class="cartes-4 ux-methode">
+        <li><span class="ux-num">01</span><strong>Comprendre</strong>Objectifs business, utilisateurs, contraintes techniques.</li>
+        <li><span class="ux-num">02</span><strong>Explorer</strong>Benchmarks, hypothèses, parcours.</li>
+        <li><span class="ux-num">03</span><strong>Concevoir</strong>Maquettes et prototypes Figma, composants basés sur des tokens.</li>
+        <li><span class="ux-num">04</span><strong>Vérifier</strong>Accessibilité, responsive, états et cas limites.</li>
+        <li><span class="ux-num">05</span><strong>Livrer</strong>Spécifications, collaboration avec les développeurs, recette pixel perfect.</li>
+        <li><span class="ux-num">06</span><strong>Mesurer</strong>Indicateurs, tests A/B, itérations.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ======================================================== IA + VALEURS -->
+  <section class="bloc bloc--gris" aria-labelledby="t-ia">
+    <div class="wrap ux-deux">
+      <div>
+        <p class="label">Mon approche de l'IA</p>
+        <h2 id="t-ia" class="ux-h2">Un accélérateur, pas un pilote automatique.</h2>
+      </div>
+      <div class="ux-texte">
+        <p class="bloc-desc">Je rédige des prompts structurés qui imposent mes composants, mes tokens et mes règles d'accessibilité. Je vérifie ensuite la qualité du résultat. Je documente ce qui est généré et ce qui est décidé par moi.</p>
+        <ul class="pills" aria-label="Outils">
+          <li>Claude Code</li><li>Codex</li><li>DeepSeek</li><li>Perplexity</li><li>Figma</li><li>Jira</li>
+        </ul>
+        <p class="label ux-label-valeurs">Valeurs</p>
+        <p class="bloc-desc">Esprit d'équipe, transparence, bienveillance, qualité d'exécution et orientation vers la satisfaction des utilisateurs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================== CONTACT -->
+  <section class="bloc" aria-labelledby="t-contact">
+    <div class="wrap">
+      <p class="label">Contact</p>
+      <h2 id="t-contact" class="ux-h2 bloc-titre">Un projet d'interface, un design system à structurer ou un parcours e-commerce à optimiser&nbsp;? Parlons-en.</h2>
+      <div class="ux-actions">
+        <a class="btn btn--noir" href="mailto:uiuxmesreves@gmail.com">uiuxmesreves@gmail.com <span class="fleche" aria-hidden="true">→</span></a>
+        <a class="btn" href="https://www.linkedin.com/in/dikengadesign/" target="_blank" rel="noopener">LinkedIn <span class="fleche" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://github.com/Bihem" target="_blank" rel="noopener">GitHub <span class="fleche" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied-bas">
+      <span>© 2026 <span class="pied-marque">DIKENGA<sup>®</sup></span></span>
+      <div class="pied-social">
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="https://www.linkedin.com/in/dikengadesign/" target="_blank" rel="noopener">LinkedIn <span class="fleche" aria-hidden="true">↗</span></a>
+        <a href="https://www.instagram.com/dikengadesign/" target="_blank" rel="noopener">Instagram <span class="fleche" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a class="haut" id="retourHaut" href="#entete">
+  <span class="haut-texte">Retour en haut</span> <span class="haut-fleche" aria-hidden="true">↑</span>
+</a>
+
+<script>
+  /* Une seule pastille, deux rôles — comme sur julius.fm : « Découvrir la
+     suite » tant qu'on est en haut d'une page assez longue, « Retour en haut »
+     dès qu'on a défilé. Elle reste visible en permanence. */
+  (function () {
+    var p = document.getElementById('retourHaut');
+    if (!p) return;
+    var texte = p.querySelector('.haut-texte');
+    var fleche = p.querySelector('.haut-fleche');
+    var enBas = false;                     /* le bouton renvoie-t-il vers le bas ? */
+
+    function doux() {
+      return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    function maj() {
+      var hauteurRestante = document.documentElement.scrollHeight - window.innerHeight;
+      /* Sur une page trop courte, « Découvrir la suite » n'aurait pas de sens. */
+      var assezLongue = hauteurRestante > window.innerHeight * 0.6;
+      var nouveau = assezLongue && window.scrollY < 120;
+
+      p.classList.add('visible');
+      if (nouveau === enBas) return;
+      enBas = nouveau;
+      p.classList.toggle('vers-le-bas', enBas);
+
+      /* Le libellé s'efface, change, puis revient — sans animation si
+         l'utilisateur a demandé moins de mouvement. */
+      function poser() {
+        texte.textContent = enBas ? 'Découvrir la suite' : 'Retour en haut';
+        fleche.textContent = enBas ? '↓' : '↑';
+        p.setAttribute('aria-label', texte.textContent);
+      }
+      if (!doux()) { poser(); return; }
+      p.classList.add('change');
+      setTimeout(function () { poser(); p.classList.remove('change'); }, 180);
+    }
+
+    window.addEventListener('scroll', maj, { passive: true });
+    window.addEventListener('resize', maj, { passive: true });
+    maj();
+
+    p.addEventListener('click', function (e) {
+      e.preventDefault();
+      var cible = enBas ? window.innerHeight : 0;
+      window.scrollTo({ top: cible, behavior: doux() ? 'smooth' : 'auto' });
+    });
+  })();
+</script>
+
+<script>
+
+  /* En-tête : état compact dès que la page défile. */
+  (function () {
+    var e = document.getElementById('entete');
+    if (!e) return;
+    function maj() { e.classList.toggle('pose', window.scrollY > 8); }
+    window.addEventListener('scroll', maj, { passive: true });
+    maj();
+  })();
+</script>
+
+<script src="menu.js?v=e4a285ff" defer></script>
+</body>
+</html>
