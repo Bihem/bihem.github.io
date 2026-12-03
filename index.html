@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600;700&family=Manrope:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=b4821967">
-<link rel="stylesheet" href="styles-portfolio.css?v=lr1211">
+<link rel="stylesheet" href="styles-portfolio.css?v=dc0312">
 
 <script type="application/ld+json">
 {
@@ -589,7 +589,7 @@
 <script>
   /* Une seule pastille, deux rôles — comme sur julius.fm : « Découvrir la
      suite » tant qu'on est en haut d'une page assez longue, « Retour en haut »
-     dès qu'on a défilé. Elle reste visible en permanence. */
+     dès qu'on a défilé. Elle disparaît quand le pied de page est à l'écran. */
   (function () {
     var p = document.getElementById('retourHaut');
     if (!p) return;
@@ -607,7 +607,13 @@
       var assezLongue = hauteurRestante > window.innerHeight * 0.6;
       var nouveau = assezLongue && window.scrollY < 120;
 
-      p.classList.add('visible');
+      /* Masquée dès que le pied de page arrive à l'écran : elle ne recouvre plus ses liens. */
+      var pied = document.querySelector('footer');
+      var auFond = pied ? pied.getBoundingClientRect().top < window.innerHeight - 8
+                        : window.scrollY >= hauteurRestante - 80;
+      p.classList.toggle('visible', !auFond);
+      p.tabIndex = auFond ? -1 : 0;
+      if (auFond) p.setAttribute('aria-hidden', 'true'); else p.removeAttribute('aria-hidden');
       if (nouveau === enBas) return;
       enBas = nouveau;
       p.classList.toggle('vers-le-bas', enBas);
