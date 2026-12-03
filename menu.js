@@ -27,8 +27,10 @@
     document.body.style.left = '0';
     document.body.style.right = '0';
     document.body.style.width = '100%';
-    var premier = panneau.querySelector('button, a');
-    if (premier) premier.focus({ preventScroll: true });
+    /* Le focus va au panneau lui-même (lecteurs d'écran, clavier) sans
+       dessiner d'anneau sur le premier bouton. */
+    panneau.setAttribute('tabindex', '-1');
+    panneau.focus({ preventScroll: true });
   }
 
   function fermer(rendreLeFocus) {

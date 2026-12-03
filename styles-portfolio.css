@@ -2981,3 +2981,50 @@
    l'en-tête collant partait avec la page (plus de bouton menu en haut).
    « clip » coupe aussi le débordement horizontal, sans casser le collant. */
 @media (max-width: 760px) { body { overflow-x: clip; } }
+
+/* ==========================================================================
+   03/12/2026 — MENU MOBILE : entrée par la droite, apparition en cascade
+   Le panneau glisse depuis la droite avec une courbe douce ; les liens puis
+   les boutons arrivent un par un, légèrement décalés.
+   ========================================================================== */
+@media (max-width: 700px) {
+  .pf-nav {
+    opacity: 1 !important;
+    transform: translateX(100%) !important;
+    transition: transform .65s cubic-bezier(.77, 0, .18, 1), visibility 0s .65s !important;
+  }
+  .pf-nav.ouvert {
+    transform: none !important;
+    transition: transform .65s cubic-bezier(.77, 0, .18, 1), visibility 0s !important;
+  }
+  .pf-nav > *,
+  .pf-nav .pf-nav-actions .btn {
+    opacity: 0;
+    transform: translateX(36px);
+    transition: opacity .25s ease, transform .25s ease;
+  }
+  .pf-nav.ouvert > *,
+  .pf-nav.ouvert .pf-nav-actions .btn {
+    opacity: 1;
+    transform: none;
+    transition: opacity .6s cubic-bezier(.22, 1, .36, 1), transform .7s cubic-bezier(.22, 1, .36, 1);
+  }
+  .pf-nav.ouvert > :nth-child(1) { transition-delay: .22s; }
+  .pf-nav.ouvert > :nth-child(2) { transition-delay: .27s; }
+  .pf-nav.ouvert > :nth-child(3) { transition-delay: .32s; }
+  .pf-nav.ouvert > :nth-child(4) { transition-delay: .37s; }
+  .pf-nav.ouvert > :nth-child(5) { transition-delay: .42s; }
+  .pf-nav.ouvert > :nth-child(6) { transition-delay: .47s; }
+  .pf-nav.ouvert > :nth-child(7) { transition-delay: .52s; }
+  .pf-nav.ouvert > .pf-nav-actions { transition-delay: .5s; }
+  .pf-nav.ouvert .pf-nav-actions .btn:nth-child(1) { transition-delay: .56s; }
+  .pf-nav.ouvert .pf-nav-actions .btn:nth-child(2) { transition-delay: .62s; }
+
+  /* Croix du burger : rotation douce */
+  .pf-entete .burger span { transition: transform .45s cubic-bezier(.77, 0, .18, 1), opacity .25s ease; }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  .pf-nav, .pf-nav.ouvert, .pf-nav > *, .pf-nav .pf-nav-actions .btn { transition: none !important; transform: none !important; opacity: 1; }
+  .pf-nav:not(.ouvert) { visibility: hidden; }
+}
+@media (max-width: 700px) { .pf-nav:focus { outline: none; } }
