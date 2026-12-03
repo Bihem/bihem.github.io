@@ -2898,3 +2898,14 @@
   width: min(100%, var(--mesure)); margin: 28px auto 0;
 }
 @media (min-width: 761px) { .pf .metier-actions { flex-wrap: nowrap; white-space: nowrap; } }
+
+/* 03/12/2026 — menu mobile : boutons d'action en bas du panneau */
+.pf-nav-actions { display: none; }
+@media (max-width: 700px) {
+  .pf-nav .pf-nav-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; }
+  .pf-nav .pf-nav-actions .btn { justify-content: center; width: 100%; font-size: 16px; font-weight: 500; padding: 14px 18px; border-bottom: 0; }
+  .pf-nav .pf-nav-actions .btn--noir { color: #fff; }
+  .pf-nav .pf-nav-actions .btn::after { display: none; }
+  /* Méthode : le titre d'étape est un vrai bouton au toucher */
+  .pf .etape-tete { cursor: pointer; }
+}

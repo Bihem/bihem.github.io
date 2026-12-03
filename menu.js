@@ -94,3 +94,37 @@
     if (ouvert() && !bloc.contains(e.relatedTarget)) basculer(false);
   });
 })();
+
+/* Menu mobile : deux actions directes en bas du panneau,
+   « Parlons de votre projet » et « Appeler ». Ajoutées ici pour que
+   toutes les pages aient exactement le même menu. Masquées sur ordinateur. */
+(function () {
+  var nav = document.querySelector('.pf-nav#menu-principal');
+  if (!nav || nav.querySelector('.pf-nav-actions')) return;
+  var en = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+  var bloc = document.createElement('div');
+  bloc.className = 'pf-nav-actions';
+  bloc.innerHTML =
+    '<a class="btn btn--noir" href="' + (en ? '/en/contact.html' : '/contact.html') + '">' +
+      (en ? 'Let’s talk about your project' : 'Parlons de votre projet') +
+      ' <span class="fleche" aria-hidden="true">→</span></a>' +
+    '<a class="btn" href="tel:+33767537059">' +
+      (en ? 'Call' : 'Appeler') + ' <span class="fleche" aria-hidden="true">↗</span></a>';
+  nav.appendChild(bloc);
+})();
+
+/* Méthode : sur mobile, chaque étape s'ouvre au toucher pour montrer sa
+   description (accordéon). Sur ordinateur les descriptions restent visibles. */
+(function () {
+  var tetes = document.querySelectorAll('.etape-tete');
+  if (!tetes.length) return;
+  [].forEach.call(tetes, function (tete) {
+    var corps = document.getElementById(tete.getAttribute('aria-controls'));
+    if (!corps) return;
+    tete.addEventListener('click', function () {
+      var ouvert = tete.getAttribute('aria-expanded') === 'true';
+      tete.setAttribute('aria-expanded', ouvert ? 'false' : 'true');
+      corps.classList.toggle('ouvert', !ouvert);
+    });
+  });
+})();

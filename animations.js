@@ -116,7 +116,7 @@
       .filter(function (bout) { return bout.length; })
       .map(function (bout) {
         return bout === '@@BR@@'
-          ? '<i data-coupure></i>'
+          ? '<br data-coupure>'   /* vrai retour à la ligne : les mots suivants sont mesurés sur la bonne ligne */
           : '<i class="mot">' + bout + '</i>';
       })
       .join(' ');
