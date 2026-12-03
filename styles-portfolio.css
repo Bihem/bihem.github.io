@@ -2890,3 +2890,11 @@
   transition: opacity .3s ease, transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease;
 }
 @media (prefers-reduced-motion: reduce) { .pf .haut:not(.visible) { transform: none; transition: none; } }
+
+/* 03/12/2026 — pages métier et « Tester mon site » : les boutons du haut
+   suivent la colonne de lecture centrée, comme les titres et les textes. */
+.pf .metier-actions {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  width: min(100%, var(--mesure)); margin: 28px auto 0;
+}
+@media (min-width: 761px) { .pf .metier-actions { flex-wrap: nowrap; white-space: nowrap; } }

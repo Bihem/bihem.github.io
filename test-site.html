@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=b4821967">
-<link rel="stylesheet" href="styles-portfolio.css?v=dc0312">
+<link rel="stylesheet" href="styles-portfolio.css?v=dc0312c">
 
 <script type="application/ld+json">
 {
@@ -34,7 +34,20 @@
  "name": "Test gratuit de site internet"
 }
 </script>
-<style>.qz{max-width:720px}.qz-q{border:1px solid rgba(13,13,15,.12);border-radius:14px;padding:18px 20px;margin:0 0 14px}.qz-q legend{font-weight:600;padding:0 6px}.qz-q label{display:inline-flex;gap:8px;align-items:center;margin:10px 20px 0 0;cursor:pointer}.qz-res{border-radius:16px;padding:24px;background:#0D0D0F;color:#fff;margin:24px 0}.qz-res h2{color:#fff;margin:0 0 8px}.qz-res p{color:rgba(255,255,255,.85)}.qz input[type=email],.qz input[type=text],.qz input[type=url]{width:100%;padding:12px 14px;border:1px solid rgba(13,13,15,.2);border-radius:10px;font:inherit;margin:6px 0 14px}</style>
+<style>
+/* Questionnaire « Tester mon site » — DA du portfolio : colonne de lecture centrée,
+   angles droits, traits fins, texte encre. */
+.pf .qz { width: min(100%, var(--mesure)); margin-inline: auto; }
+.pf .qz-q { border: 1px solid var(--trait); border-radius: 0; padding: 18px 20px; margin: 0 0 12px; background: #fff; }
+.pf .qz-q legend { font-weight: 600; padding: 0 6px; color: var(--encre); }
+.pf .qz-q label { display: inline-flex; gap: 8px; align-items: center; margin: 10px 20px 0 0; cursor: pointer; color: var(--encre); }
+.pf .qz > .btn { margin-top: 20px; }
+.pf #resultat { width: min(100%, var(--mesure)); margin-inline: auto; }
+.pf .qz-res { border-radius: 0; padding: 24px; background: var(--encre); color: #fff; margin: 0 0 24px; }
+.pf .qz-res h2 { color: #fff; margin: 0 0 8px; }
+.pf .qz-res p { color: rgba(255,255,255,.85); }
+.pf .qz input[type=email], .pf .qz input[type=text], .pf .qz input[type=url] { width: 100%; padding: 12px 14px; border: 1px solid var(--trait); border-radius: 0; font: inherit; margin: 6px 0 14px; }
+</style>
 <script>
 /* Masque les éléments à animer avant le premier rendu, mais seulement si
    l'utilisateur n'a pas demandé moins d'animations. Le filet de sécurité
@@ -124,12 +137,20 @@
 })();
 </script>
 
-  <section class="bloc">
+  <section class="bloc bloc--noir final" id="contact">
     <div class="wrap">
-      <p class="label">Partout en France</p>
-      <h2 class="bloc-titre">Basé à Asnières-sur-Seine, je travaille à distance partout en France.</h2>
-      <p class="bloc-desc">Rendez-vous sur place possible en Île-de-France. Ailleurs, tout se fait en visio : cadrage, maquettes, validation et mise en ligne.</p>
-      <p style="margin-top:24px"><a class="btn btn--noir" href="contact.html">Parler de mon projet <span class="fleche" aria-hidden="true">→</span></a> &nbsp; <a href="tel:+33767537059">07 67 53 70 59</a></p>
+      <p class="label">Contact</p>
+      <h2 class="final-titre">Basé aux Pavillons‑sous‑Bois, je travaille partout en France.</h2>
+      <p class="bloc-desc bloc-desc--large">
+        Décrivez votre besoin en quelques lignes : un site à créer, un outil à concevoir
+        ou une tâche à automatiser. Je vous réponds avec une première piste.
+      </p>
+
+      <div class="final-actions">
+        <a class="btn btn--clair" href="contact.html">
+          Parlons de votre projet <span class="fleche" aria-hidden="true">→</span>
+        </a>
+      </div>
     </div>
   </section>
 </main>
