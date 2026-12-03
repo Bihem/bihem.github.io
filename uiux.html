@@ -57,7 +57,7 @@
 .page-uiux .bloc--noir .bloc-desc { color: #fff; }
 .page-uiux #apropos .bloc-desc + .bloc-desc { margin-top: 18px; }
 .page-uiux .expertise-carte { background: #fff; border: 1px solid var(--trait); }
-.page-uiux .final-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.page-uiux .bloc-titre, .page-uiux .final-titre, .page-uiux .hero-role { text-wrap: balance; }
 </style>
 </head>
 <body class="pf page-uiux">
@@ -102,11 +102,12 @@
     <div class="wrap hero-in">
       <div class="hero-texte">
         <h1 class="hero-nom">UX/UI Design</h1>
-        <p class="hero-role">Des interfaces claires, accessibles et prêtes à être développées</p>
+        <p class="hero-role">Des interfaces claires, accessibles et prêtes à&nbsp;être développées</p>
         <ul class="hero-logos">
-          <li><img src="img/logo-figma.svg" alt="" width="18" height="18" loading="eager">Figma</li>
-          <li>Design systems</li>
-          <li>Vue.js</li>
+          <li><img src="img/logo-figma.svg" alt="" width="12" height="18" loading="eager">Figma</li>
+          <li><img src="img/logo-claude.svg" alt="" width="18" height="18" loading="eager">Claude</li>
+          <li><img src="img/logo-perplexity.svg" alt="" width="18" height="18" loading="eager">Perplexity</li>
+          <li><img src="img/logo-chatgpt.svg" alt="" width="18" height="18" loading="eager">Codex</li>
         </ul>
         <p class="hero-desc">
           Je conçois des interfaces de la réflexion UX jusqu'à la mise en production.
@@ -126,7 +127,7 @@
   <section class="bloc" id="apropos">
     <div class="wrap">
       <p class="label">À propos</p>
-      <h2 class="bloc-titre">Un designer qui sait comment<br>ses écrans seront construits.</h2>
+      <h2 class="bloc-titre">Un designer qui sait comment ses écrans seront construits.</h2>
       <p class="bloc-desc">Je suis UX/UI designer avec un profil de créateur de logiciels. Je conçois des interfaces web et mobiles, avec une attention particulière aux parcours e-commerce et produit. Mon approche est simple&nbsp;: comprendre le besoin des utilisateurs, le concilier avec les objectifs business et l'identité de marque, puis livrer une interface fluide, cohérente et réalisable techniquement.</p>
       <p class="bloc-desc">Je travaille dans Figma avec Auto Layout, composants, variantes, variables, modes et tokens de design. Je structure et documente des composants réutilisables, pour que les équipes les adoptent facilement et que les développeurs les intègrent fidèlement. Comme je code moi-même (HTML, CSS, JavaScript, TypeScript, Vue.js), j'anticipe les contraintes d'intégration dès la conception et je réduis les allers-retours.</p>
       <p class="bloc-desc">J'assume pleinement l'usage de l'IA dans mon travail. Je m'appuie sur Claude Code, Codex, DeepSeek et Perplexity pour prototyper, générer des interfaces à partir de prompts structurés, rechercher et automatiser des tâches répétitives. L'IA accélère l'exécution, mais je garde la main sur les décisions&nbsp;: je rédige des prompts précis, j'impose les composants et les règles du design system, puis j'évalue chaque résultat avant de le retenir.</p>
@@ -140,7 +141,7 @@
 
         <div class="expertise-texte">
           <p class="label">Compétences</p>
-          <h2 class="bloc-titre">Ce que j’apporte<br>à une équipe produit.</h2>
+          <h2 class="bloc-titre">Ce que j’apporte à&nbsp;une équipe produit.</h2>
           <p class="bloc-desc">
             De la réflexion UX au composant en production : je conçois, je documente
             et je code, pour que l’interface livrée soit celle qui a été dessinée.
@@ -195,7 +196,7 @@
   <section class="bloc" id="process">
     <div class="wrap">
       <p class="label">Méthode</p>
-      <h2 class="bloc-titre">Six étapes,<br>du besoin à la mesure.</h2>
+      <h2 class="bloc-titre">Six étapes, du besoin à&nbsp;la&nbsp;mesure.</h2>
       <p class="bloc-desc process-intro">De la compréhension du besoin jusqu’à la mesure des résultats, avec une vérification à chaque étape.</p>
 
       <ol class="process">
@@ -258,7 +259,7 @@
 
         <div class="expertise-texte">
           <p class="label">Mon approche de l’IA</p>
-          <h2 class="bloc-titre">Un accélérateur,<br>pas un pilote automatique.</h2>
+          <h2 class="bloc-titre">Un accélérateur, pas un pilote automatique.</h2>
           <p class="bloc-desc">
             Je rédige des prompts structurés qui imposent mes composants, mes tokens et mes règles
             d’accessibilité. Je vérifie ensuite la qualité du résultat, et je documente ce qui est
@@ -291,13 +292,14 @@
       <p class="label">Contact</p>
       <h2 class="final-titre">Une interface à concevoir&nbsp;?</h2>
       <p class="bloc-desc bloc-desc--large">
-        Un projet d’interface, un design system à structurer ou un parcours e-commerce
-        à optimiser : décrivez-le en quelques lignes, je vous réponds avec une première piste.
+        Décrivez votre besoin en quelques lignes : un site à créer, un outil à concevoir
+        ou une tâche à automatiser. Je vous réponds avec une première piste.
       </p>
+
       <div class="final-actions">
-        <a class="btn btn--clair" href="mailto:uiuxmesreves@gmail.com">uiuxmesreves@gmail.com <span class="fleche" aria-hidden="true">→</span></a>
-        <a class="btn btn--fantome" href="https://www.linkedin.com/in/dikengadesign/" target="_blank" rel="noopener">LinkedIn <span class="fleche" aria-hidden="true">↗</span></a>
-        <a class="btn btn--fantome" href="https://github.com/Bihem" target="_blank" rel="noopener">GitHub <span class="fleche" aria-hidden="true">↗</span></a>
+        <a class="btn btn--clair" href="contact.html">
+          Parlons de votre projet <span class="fleche" aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
   </section>
