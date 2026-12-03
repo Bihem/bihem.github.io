@@ -3028,3 +3028,16 @@
   .pf-nav:not(.ouvert) { visibility: hidden; }
 }
 @media (max-width: 700px) { .pf-nav:focus { outline: none; } }
+
+/* 03/12/2026 — lisibilité : aucun texte sous 12 px (surtitres, crédits,
+   métadonnées d'articles, libellés de formulaires). */
+.pf .label, .pf .sb-credit, .pf .billet-meta, .pf .champ label, .pf dt,
+.sur-titre, .sb-credit { font-size: 12px; }
+
+/* 03/12/2026 — accessibilité (audit D-09, D-18, D-22) */
+/* Sous-titre du haut de page : même gris que les textes secondaires, 5,1:1 de contraste */
+.pf .hero-role { color: var(--gris-txt); }
+/* Boutons radio et cases à cocher : cible de 24 px */
+.pf input[type=radio], .pf input[type=checkbox] { width: 24px; height: 24px; flex: 0 0 auto; accent-color: var(--encre); }
+/* Liens du pied de page : zone cliquable de 24 px de haut */
+.pf .pied-bas a { display: inline-flex; align-items: center; min-height: 24px; }

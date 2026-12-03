@@ -8,7 +8,6 @@
   display:block; font-family:Inter, -apple-system, system-ui, sans-serif; letter-spacing:-0.012em;
 }
 @media (max-width:760px){ .pf-entete.pf { --pad:20px; } }
-@media (max-width:620px){ .pf-entete.pf { --pad:18px; } }
 .pf-entete { position: sticky; top: 0; z-index: 60; transition: background-color .3s var(--ease), border-color .3s var(--ease); border-bottom: 1px solid transparent; }
 .pf-entete.pose { background: rgba(255,255,255,.82); backdrop-filter: saturate(1.4) blur(12px); border-bottom-color: var(--trait); }
 .pf-entete-in {

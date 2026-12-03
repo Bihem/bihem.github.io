@@ -26,7 +26,7 @@
   --interligne: 1.55;     /* 27,9 / 18 */
 
   /* Rythme */
-  --mesure: 38rem;        /* 608px — largeur de lecture */
+  --mesure: 33.75rem;     /* 540px — même colonne de lecture que le portfolio */
   --large:  75rem;        /* 1200px — largeur des visuels */
   --marge:  1.25rem;
 

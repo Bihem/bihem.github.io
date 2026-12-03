@@ -1,0 +1,31 @@
+# Dikenga Design
+
+> Dikenga Design est le studio de Mes-Reves Bouzanga, UX/UI & Product Designer basé aux Pavillons-sous-Bois (93), en Île-de-France. Il conçoit des interfaces web et des outils sur mesure, les développe, les met en ligne, puis automatise les tâches répétitives avec n8n et des agents IA. Travail à distance partout en France.
+
+## Profil
+- Nom : Mes-Reves Bouzanga
+- Métier : UX/UI & Product Designer, conception d'interfaces, design systems, développement front-end, automatisation et agents IA
+- Outils : Figma, Claude Code, n8n, IBM watsonx Orchestrate, HTML, CSS, JavaScript, TypeScript, Vue.js
+- Formations 2026 : Claude 101 et Claude Code 101 (Académie Claude, Anthropic) ; Getting Started with Generative AI, Responsible AI and Risk Management, Make Agentic AI Work for You (IBM SkillsBuild)
+- Contact : uiuxmesreves@gmail.com · +33 7 67 53 70 59
+- LinkedIn : https://www.linkedin.com/in/dikengadesign/
+- Malt : https://www.malt.fr/profile/mesrevesbouzanga1
+
+## Pages principales
+- [Accueil](https://dikengadesign.fr/) : profil, projets, automatisation, expertise et méthode
+- [Projets](https://dikengadesign.fr/projets.html) : Talseume (e-commerce), StudioBooking (SaaS de réservation), Zoran Abaz Décoration (site vitrine d'artisan), automatisations n8n
+- [UI/UX](https://dikengadesign.fr/uiux.html) : compétences UX/UI, design systems, méthode et usage de l'IA
+- [Automatisation](https://dikengadesign.fr/automatisation.html) : workflows n8n réels en service, filmés
+- [Solutions par métier](https://dikengadesign.fr/solutions.html) : sites et automatisations pour restaurants, salons de coiffure et de beauté, artisans, TPE
+- [Tester mon site](https://dikengadesign.fr/test-site.html) : questionnaire gratuit en 8 questions
+- [Formation gratuite](https://dikengadesign.fr/formation.html) : manuel PDF « Devenir ingénieur IA en 10 étages »
+- [Blog](https://dikengadesign.fr/blog.html) : articles sur l'UX, l'UI, le SEO, le GEO et l'IA
+- [Contact](https://dikengadesign.fr/contact.html)
+
+## Projets en ligne
+- Talseume : https://talseume.com
+- StudioBooking : https://studiobooking.fr
+- Zoran Abaz Décoration : https://abazdeco.fr
+
+## Version anglaise
+- https://dikengadesign.fr/en/

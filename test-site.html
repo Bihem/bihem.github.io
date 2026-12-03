@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Test gratuit : votre site vous fait-il perdre des clients ? | Dikenga Design</title>
+<title>Test gratuit : votre site perd-il des clients ? | Dikenga</title>
 <meta name="description" content="8 questions, 2 minutes : découvrez si votre site ou votre présence en ligne vous fait perdre des clients, et recevez un audit express gratuit.">
 <meta name="author" content="Mes-Reves Bouzanga">
 <link rel="canonical" href="https://dikengadesign.fr/test-site.html">
@@ -19,12 +19,10 @@
 <meta property="og:image" content="https://dikengadesign.fr/img/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://dikengadesign.fr/img/og-image.jpg">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=b4821967">
-<link rel="stylesheet" href="styles-portfolio.css?v=dc0312j">
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css?v=1">
+<link rel="stylesheet" href="styles.css?v=dc0312">
+<link rel="stylesheet" href="styles-portfolio.css?v=dc0312k">
 
 <script type="application/ld+json">
 {
@@ -106,6 +104,7 @@
    <div class="qz-res" role="status"><h2 id="score"></h2><p id="verdict"></p></div>
    <form class="qz contact-form" id="capture" action="https://formspree.io/f/mdaproed" method="POST">
     <input type="hidden" name="_subject" value="Test du site — nouvelle demande d’audit">
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <input type="hidden" name="score" id="champ-score">
     <p class="label">Recevez votre audit express gratuit</p>
     <p>Je regarde votre site et je vous envoie 3 corrections concrètes, sans engagement.</p>
@@ -113,6 +112,7 @@
     <label for="c-mail">Votre e-mail</label><input type="email" id="c-mail" name="email" autocomplete="email" required>
     <button class="btn btn--noir" type="submit" id="c-btn">Recevoir mon audit gratuit <span class="fleche" aria-hidden="true">→</span></button>
     <p class="contact-note" id="c-etat" role="status"></p>
+    <p class="contact-note">Vos données servent uniquement à vous répondre et ne sont jamais cédées. <a href="/mentions-legales.html">Données personnelles</a></p>
    </form>
   </div>
   </div></section>
@@ -237,6 +237,6 @@
 </script>
 
 
-<script src="menu.js?v=dc0312d" defer></script>
+<script src="menu.js?v=dc0312e" defer></script>
 </body>
 </html>

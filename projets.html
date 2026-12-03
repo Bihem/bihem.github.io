@@ -3,18 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projets — sites et outils conçus, mis en ligne et automatisés | Dikenga</title>
+<title>Projets UX/UI, sites et SaaS en ligne | Dikenga Design</title>
 <meta name="description" content="Trois projets en ligne : la boutique Talseume, le SaaS StudioBooking et des automatisations n8n en service. Conçus, développés et mis en ligne.">
 <link rel="canonical" href="https://dikengadesign.fr/projets.html">
 <link rel="icon" href="img/favicon-32.png?v=2b5522f7" sizes="32x32">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=8444803b">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=b4821967">
-<link rel="stylesheet" href="entete-pf.css?v=1">
-<link rel="stylesheet" href="styles-portfolio.css?v=dc0312j">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://dikengadesign.fr/projets.html","name":"Projets — Mes-Reves Bouzanga, designer d'interfaces","inLanguage":"fr-FR","url":"https://dikengadesign.fr/projets.html","isPartOf":{"@type":"WebSite","name":"Dikenga Design","url":"https://dikengadesign.fr/"},"about":{"@type":"Person","name":"Mes-Reves Bouzanga","url":"https://dikengadesign.fr/"}}</script>
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css?v=1">
+<link rel="stylesheet" href="styles.css?v=dc0312">
+<link rel="stylesheet" href="entete-pf.css?v=2">
+<link rel="stylesheet" href="styles-portfolio.css?v=dc0312k">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "@id": "https://dikengadesign.fr/projets.html", "name": "Projets — Mes-Reves Bouzanga, designer d'interfaces", "inLanguage": "fr-FR", "url": "https://dikengadesign.fr/projets.html", "isPartOf": {"@type": "WebSite", "name": "Dikenga Design", "url": "https://dikengadesign.fr/"}, "about": {"@type": "Person", "name": "Mes-Reves Bouzanga", "url": "https://dikengadesign.fr/"}, "hasPart": [{"@type": "CreativeWork", "name": "Talseume, boutique streetwear éco-responsable", "url": "https://talseume.com"}, {"@type": "CreativeWork", "name": "StudioBooking, SaaS de réservation pour les lieux culturels", "url": "https://studiobooking.fr"}, {"@type": "CreativeWork", "name": "Zoran Abaz Décoration, site vitrine d’un artisan peintre", "url": "https://abazdeco.fr"}, {"@type": "CreativeWork", "name": "Automatisations n8n en service", "url": "https://dikengadesign.fr/automatisation.html"}]}</script>
 <meta property="og:site_name" content="Dikenga Design">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -118,7 +117,7 @@
     <nav id="menu-principal" class="pf-nav" aria-label="Navigation principale">
       <div class="pf-langue">
         <button class="pf-langue-bouton" type="button" aria-expanded="false"
-                aria-controls="menu-langue" aria-label="Changer de langue">
+                aria-controls="menu-langue" aria-label="FR, changer de langue">
           <span class="pf-langue-code">FR</span>
           <svg class="pf-langue-fleche" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true" focusable="false"><path d="M1 1.2 5 4.8 9 1.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
@@ -139,7 +138,16 @@
 
 <main>
 
-  <h1 class="hors-ecran">Projets</h1>
+  <section class="hero enveloppe">
+    <div class="colonne reveler">
+      <span class="sur-titre">Projets</span>
+      <h1 class="display">Conçus, développés et mis en ligne.</h1>
+      <p class="chapo">
+        Quatre projets réels, de la conception de l’interface à la mise en production,
+        puis l’automatisation de ce qui se répète.
+      </p>
+    </div>
+  </section>
 
   <!-- ======================================================= 01 TALSEUME -->
   <article class="chapitre enveloppe" id="talseume">
@@ -201,7 +209,7 @@
 
     <figure class="pleine reveler" style="overflow:visible;border-radius:0;margin-inline:auto">
       <div class="sb-video" style="width:min(100%,50rem)">
-          <video class="projet-video" poster="media/studiobooking-technologie.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vidéo de présentation de StudioBooking"><source media="(max-width:760px)" src="media/studiobooking-technologie-4x5.mp4" type="video/mp4"><source src="media/studiobooking-technologie.mp4" type="video/mp4"></video>
+          <video class="projet-video" poster="media/studiobooking-technologie.jpg" data-autoplay muted loop playsinline preload="none" aria-label="Vidéo de présentation de StudioBooking"><source media="(max-width:760px)" src="media/studiobooking-technologie-4x5.mp4" type="video/mp4"><source src="media/studiobooking-technologie.mp4" type="video/mp4"></video>
           <script>/* 02/10/2026 — sur mobile, on choisit nous-mêmes la vidéo 4:5 (certains navigateurs iPhone ignorent l'attribut media des <source>) */(function(){if(!matchMedia("(max-width:760px)").matches)return;var v=document.currentScript.previousElementSibling;if(!v||v.tagName!=="VIDEO")return;[].slice.call(v.querySelectorAll("source")).forEach(function(s){s.remove();});v.poster="media/studiobooking-technologie-4x5.jpg";v.src="media/studiobooking-technologie-4x5.mp4";v.load();})();</script>
           <button type="button" class="sb-video-son" aria-label="Activer le son" data-on="Couper le son" data-off="Activer le son"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M52.44,36A6,6,0,0,0,43.56,44L78,81.94l-.08.06H32A14,14,0,0,0,18,96v64a14,14,0,0,0,14,14H77.94l70.38,54.74A6,6,0,0,0,158,224V169.92L203.56,220a6,6,0,0,0,8.88-8.08ZM30,160V96a2,2,0,0,1,2-2H74v68H32A2,2,0,0,1,30,160Zm116,51.73L86,165.07V90.93l.11-.08L146,156.72Zm41.5-66.53a26,26,0,0,0,0-34.37,6,6,0,1,1,9-7.93,38,38,0,0,1,0,50.24,6,6,0,0,1-9-7.94ZM107.41,66.68a6,6,0,0,1,1.06-8.42l39.85-31A6,6,0,0,1,158,32v74.83a6,6,0,0,1-12,0V44.27L115.83,67.73A6,6,0,0,1,107.41,66.68ZM246,128a77.86,77.86,0,0,1-19.86,52,6,6,0,1,1-8.94-8,66,66,0,0,0,0-88,6,6,0,1,1,8.94-8A77.86,77.86,0,0,1,246,128Z"/></svg><span>Activer le son</span></button>
         </div>
@@ -240,10 +248,58 @@
 
 </article>
 
-  <!-- ================================================== 03 AUTOMATISATION -->
+  <!-- ================================================== 03 ZORAN ABAZ -->
+  <article class="chapitre enveloppe" id="abazdeco">
+    <div class="colonne reveler">
+      <span class="sur-titre">03 · Site vitrine, SEO local, GEO · 2026</span>
+      <h2>Zoran Abaz Décoration, le site d’un artisan peintre.</h2>
+      <p class="chapo">
+        Direction artistique, design et développement du site d’un peintre décorateur
+        des Pavillons-sous-Bois, en Seine-Saint-Denis.
+      </p>
+    </div>
+
+    <figure class="pleine reveler" style="overflow:visible;border-radius:0;margin-inline:auto">
+      <div class="sb-video" style="width:min(100%,50rem)">
+        <video class="projet-video" poster="media/abazdeco/abazdeco-site-vitrine.jpg?v=1" data-autoplay muted loop playsinline preload="none" aria-label="Défilement du site abazdeco.fr, de l’accueil à la demande de devis"><source media="(max-width:760px)" src="media/abazdeco/abazdeco-site-vitrine-4x5.mp4?v=1" type="video/mp4"><source src="media/abazdeco/abazdeco-site-vitrine.mp4?v=1" type="video/mp4"></video>
+      </div>
+    </figure>
+
+    <div class="colonne reveler">
+      <p class="sb-credit">Filmée sur le site en ligne</p>
+      <h3>Le besoin</h3>
+      <p>
+        Un site à la hauteur de finitions haut de gamme, qui donne envie de demander un devis
+        et qui soit trouvé par les particuliers des villes voisines, sur Google comme dans les assistants IA.
+      </p>
+
+      <h3>Ce que j’ai fait</h3>
+      <p>
+        La direction artistique, l’interface et le développement : comparateurs avant / après
+        interactifs, demande de devis en trois étapes, pages par ville pour le référencement local,
+        données structurées pour Google et les moteurs IA, et un contrôle d’accessibilité à chaque mise en ligne.
+      </p>
+
+      <h3>Le résultat</h3>
+      <p>
+        Le site est en ligne sur abazdeco.fr. Lighthouse donne entre 96 et 100, avec 100/100 en
+        accessibilité, et aucune erreur WCAG 2.2 AA n’est détectée par les tests automatiques.
+      </p>
+
+      <div class="faits">
+        <div><span class="cle">Statut</span><span class="valeur">En ligne</span></div>
+        <div><span class="cle">Lighthouse</span><span class="valeur">96 à 100</span></div>
+        <div><span class="cle">Rôle</span><span class="valeur">Direction artistique, design, développement, SEO</span></div>
+      </div>
+
+      <p><a class="bouton bouton--clair" href="https://abazdeco.fr" target="_blank" rel="noopener">Voir le site ↗</a></p>
+    </div>
+  </article>
+
+  <!-- ================================================== 04 AUTOMATISATION -->
   <article class="chapitre enveloppe" id="automatisation">
     <div class="colonne reveler">
-      <span class="sur-titre">03 · Automatisation avec n8n · 2026</span>
+      <span class="sur-titre">04 · Automatisation avec n8n · 2026</span>
       <h2>Des automatisations en service, pas des démos.</h2>
       <p class="chapo">
         Des workflows n8n pour les tâches récurrentes :
@@ -357,7 +413,7 @@
   })();
 </script>
 
-<script src="menu.js?v=dc0312d" defer></script>
+<script src="menu.js?v=dc0312e" defer></script>
 
 <script>
   /* Vidéo StudioBooking : lecture muette, bouton pour activer le son (relance au début) */

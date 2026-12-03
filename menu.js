@@ -150,3 +150,24 @@
     });
   });
 })();
+
+/* Vidéos : lecture seulement à l'approche de l'écran, pause quand elles en
+   sortent. Avant, toutes les vidéos d'une page (jusqu'à 60 Mo) se
+   téléchargeaient dès l'arrivée, même celles tout en bas. */
+(function () {
+  var vids = [].slice.call(document.querySelectorAll('video[data-autoplay]'));
+  if (!vids.length) return;
+  function lire(v) {
+    if (v.preload === 'none') v.preload = 'auto';
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+  if (!('IntersectionObserver' in window)) { vids.forEach(lire); return; }
+  var oeil = new IntersectionObserver(function (entrees) {
+    entrees.forEach(function (e) {
+      if (e.isIntersecting) lire(e.target);
+      else if (!e.target.paused) e.target.pause();
+    });
+  }, { rootMargin: '300px 0px' });
+  vids.forEach(function (v) { oeil.observe(v); });
+})();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Interfaces IA agentique : comment designer la confiance en 2026 | Dikenga</title>
+<title>IA agentique : designer la confiance en 2026 | Dikenga</title>
 <meta name="description" content="En 2026, l&#x27;IA ne se contente plus de suggérer : elle agit. Un agent peut réserver un rendez-vous, remplir un formulaire, comparer des prix ou déclencher…">
 <link rel="canonical" href="https://dikengadesign.fr/blog/interfaces-ia-agentique-comment-designer-la-confiance-en-2026.html">
 <meta property="og:type" content="article">
@@ -22,10 +22,11 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://dikengadesign.fr/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://dikengadesign.fr/blog.html"},{"@type":"ListItem","position":3,"name":"Interfaces IA agentique : comment designer la confiance en 2026"}]}</script>
 <link rel="icon" href="/img/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=b4821967">
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css?v=1">
+<link rel="stylesheet" href="/styles.css?v=dc0312">
+<link rel="stylesheet" href="/entete-pf.css?v=2">
+<link rel="stylesheet" href="/styles-portfolio.css?v=dc0312k">
 <style>
 /* Pied de page commun au site — mêmes valeurs que la page d'accueil.
    Écrit ici plutôt que chargé depuis styles-portfolio.css : cette page est
@@ -65,20 +66,35 @@
 
 <div class="jauge" aria-hidden="true"></div>
 
-<header class="entete">
-  <a class="marque" href="/index.html">Dikenga</a>
-  <button class="burger" id="burger" type="button"
-          aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal">
-    <span></span><span></span><span></span>
-  </button>
-  <nav id="menu-principal" aria-label="Navigation principale">
-    <a href="/projets.html">Projets</a>
-    <a href="/uiux.html">UI/UX</a>
-    <a href="/automatisation.html">Automatisation</a>
-    <a href="/index.html#process">Méthode</a>
-    <a href="/blog.html" aria-current="page">Blog</a>
-    <a href="/contact.html">Contact</a>
-  </nav>
+<header class="pf-entete pf" id="entete">
+  <div class="pf-entete-in">
+    <a class="pf-marque" href="/index.html">DIKENGA<sup>®</sup></a>
+
+    <button class="burger" id="burger" type="button"
+            aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="menu-principal" class="pf-nav" aria-label="Navigation principale">
+      <div class="pf-langue">
+        <button class="pf-langue-bouton" type="button" aria-expanded="false"
+                aria-controls="menu-langue" aria-label="FR, changer de langue">
+          <span class="pf-langue-code">FR</span>
+          <svg class="pf-langue-fleche" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true" focusable="false"><path d="M1 1.2 5 4.8 9 1.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="pf-langue-menu" id="menu-langue" hidden>
+        <li><a href="/index.html" hreflang="fr" lang="fr" aria-current="true"><span class="pf-langue-puce">FR</span> Français</a></li>
+        <li><a href="/en/index.html" hreflang="en" lang="en"><span class="pf-langue-puce">EN</span> English</a></li>
+        </ul>
+      </div>
+      <a href="/projets.html">Projets</a>
+      <a href="/uiux.html">UI/UX</a>
+      <a href="/automatisation.html">Automatisation</a>
+      <a href="/index.html#process">Méthode</a>
+      <a href="/blog.html" aria-current="page">Blog</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
 </header>
 
 <main>
@@ -124,30 +140,33 @@
 
 </main>
 
-<footer class="pied pied-site">
-  <div class="pied-site-in">
+<div class="pf pf-bas">
+<footer class="pied">
+  <div class="wrap">
     <div class="pied-bas">
       <span>© 2026 <span class="pied-marque">DIKENGA<sup>®</sup></span></span>
-      <div class="pied-social">
-        <a href="/mentions-legales.html">Mentions légales</a>
-        <a href="https://www.linkedin.com/in/dikengadesign/" target="_blank" rel="noopener">LinkedIn <span class="fleche" aria-hidden="true">↗</span></a>
-        <a href="https://www.instagram.com/dikengadesign/" target="_blank" rel="noopener">Instagram <span class="fleche" aria-hidden="true">↗</span></a>
-      </div>
+      <span class="pied-liens"><a href="/solutions.html">Solutions par métier</a> · <a href="/test-site.html">Tester mon site</a> · <a href="/formation.html">Formation IA gratuite</a> · <a href="https://www.linkedin.com/in/dikengadesign/" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="https://www.instagram.com/dikengadesign/" target="_blank" rel="noopener">Instagram ↗</a> · <a href="/mentions-legales.html">Mentions légales</a></span>
     </div>
   </div>
 </footer>
+</div>
 
 <a class="retour-haut" href="#" id="retourHaut">Retour en haut ↑</a>
 
 <script>
   (function () {
     var p = document.getElementById('retourHaut');
-    function maj() { p.classList.toggle('visible', window.scrollY > 800); }
+    var pied = document.querySelector('footer');
+    function maj() {
+      /* Visible après 800 px, masquée dès que le pied de page est à l'écran. */
+      var auFond = pied && pied.getBoundingClientRect().top < window.innerHeight - 8;
+      p.classList.toggle('visible', window.scrollY > 800 && !auFond);
+    }
     window.addEventListener('scroll', maj, { passive: true });
     maj();
     p.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   })();
 </script>
-<script src="/menu.js?v=e4a285ff" defer></script>
+<script src="/menu.js?v=dc0312e" defer></script>
 </body>
 </html>
