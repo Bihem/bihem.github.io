@@ -46,46 +46,18 @@
 <script src="animations.js?v=52a4d466" defer></script>
 <style>.hero-texte,.hero-texte *{opacity:1!important;transform:none!important}.hero,.hero-in{min-height:0!important}.pf .hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)!important;gap:clamp(24px,4vw,56px);align-items:center}.pf .hero-texte{max-width:none}.auto-dessin{margin:0;width:100%}.auto-dessin-svg{display:block;width:100%;height:auto}@media (max-width:900px){.pf .hero-in{grid-template-columns:1fr!important}}</style>
 <style>
-/* Page UI/UX (03/12/2026) — styles propres à la page, posés sur les
-   variables du portfolio (encre, trait, gris-txt, angles droits). */
-.page-uiux .ux-h2 { font-size: clamp(26px, 3.2vw, 40px); line-height: 1.15; letter-spacing: -.02em; font-weight: 600; max-width: 24ch; margin: 0; }
-.page-uiux h1.bloc-titre { font-size: clamp(34px, 4vw, 52px); line-height: 1.05; letter-spacing: -.03em; max-width: 20ch; }
-.page-uiux .ux-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-/* Même colonne de lecture centrée que les titres du portfolio */
-.page-uiux .bloc > .wrap > .ux-actions { width: min(100%, var(--mesure)); margin-inline: auto; }
-.page-uiux .ux-h2.bloc-titre { margin-bottom: var(--r-bloc); }
-.page-uiux .ux-deux { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; align-items: start; }
-.page-uiux .ux-texte .bloc-desc + .bloc-desc { margin-top: 18px; }
-.page-uiux .ux-texte .pills { margin-top: 24px; }
-.page-uiux .ux-label-valeurs { margin-top: 8px; }
-.page-uiux .ux-cartes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--trait); border-left: 1px solid var(--trait); }
-.page-uiux .ux-carte { padding: 28px; border-right: 1px solid var(--trait); border-bottom: 1px solid var(--trait); }
-.page-uiux .ux-carte h3 { font-size: 19px; font-weight: 600; margin: 14px 0 14px; letter-spacing: -.01em; }
-.page-uiux .ux-carte ul { margin: 0; padding-left: 18px; }
-.page-uiux .ux-carte li { color: var(--gris-txt); font-size: 15px; line-height: 1.55; margin-bottom: 8px; }
-.page-uiux .ux-num { font-size: 12px; font-weight: 600; letter-spacing: .12em; color: var(--gris-txt); }
-.page-uiux .bloc--noir .ux-num { color: var(--gris-clair); }
-.page-uiux .ux-etapes { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding: 0; margin: 20px 0 0; border: 1px solid var(--trait-fonce); }
-.page-uiux .ux-etapes li { display: flex; align-items: center; gap: 12px; padding: 18px 20px; font-size: 15px; color: rgba(255,255,255,.78); }
-.page-uiux .ux-etapes li + li { border-left: 1px solid var(--trait-fonce); }
-.page-uiux .ux-etapes span { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; border: 1px solid rgba(255,255,255,.4); font-size: 13px; font-weight: 600; flex: none; }
-.page-uiux .ux-etape-active { background: #fff; color: var(--encre) !important; font-weight: 600; }
-.page-uiux .ux-etape-active span { background: var(--encre); color: #fff; border-color: var(--encre); }
-.page-uiux .ux-methode { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--trait); border-left: 1px solid var(--trait); }
-.page-uiux .ux-methode li { padding: 26px; border-right: 1px solid var(--trait); border-bottom: 1px solid var(--trait); color: var(--gris-txt); font-size: 15px; line-height: 1.55; }
-.page-uiux .ux-methode strong { display: block; color: var(--encre); font-size: 19px; font-weight: 600; margin: 12px 0 6px; }
-.page-uiux a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-@media (max-width: 900px) {
-  .page-uiux .ux-cartes, .page-uiux .ux-methode { grid-template-columns: repeat(2, 1fr); }
-  .page-uiux .ux-deux { grid-template-columns: 1fr; gap: 24px; }
-}
-@media (max-width: 620px) {
-  .page-uiux .ux-cartes, .page-uiux .ux-methode { grid-template-columns: 1fr; }
-  .page-uiux .ux-etapes { grid-template-columns: 1fr 1fr; }
-  .page-uiux .ux-etapes li:nth-child(3) { border-left: 0; }
-  .page-uiux .ux-etapes li:nth-child(n+3) { border-top: 1px solid var(--trait-fonce); }
-  .page-uiux .ux-carte, .page-uiux .ux-methode li { padding: 22px; }
-}
+/* Page UI/UX (03/12/2026) — même DA que l'accueil et la page Automatisation :
+   composants du portfolio (expertise, méthode, contact), aucun fond gris,
+   textes de description en noir. */
+.page-uiux .bloc-desc,
+.page-uiux .hero-role,
+.page-uiux .expertise-carte p,
+.page-uiux .etape-corps p,
+.page-uiux .process-intro { color: var(--encre); }
+.page-uiux .bloc--noir .bloc-desc { color: #fff; }
+.page-uiux #apropos .bloc-desc + .bloc-desc { margin-top: 18px; }
+.page-uiux .expertise-carte { background: #fff; border: 1px solid var(--trait); }
+.page-uiux .final-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 </style>
 </head>
 <body class="pf page-uiux">
@@ -151,132 +123,181 @@
   </section>
 
   <!-- ========================================================= À PROPOS -->
-  <section class="bloc bloc--gris" aria-labelledby="t-apropos">
-    <div class="wrap ux-deux">
-      <div>
-        <p class="label">À propos</p>
-        <h2 id="t-apropos" class="ux-h2">Un designer qui sait comment ses écrans seront construits.</h2>
-      </div>
-      <div class="ux-texte">
-        <p class="bloc-desc">Je suis UX/UI designer avec un profil de créateur de logiciels. Je conçois des interfaces web et mobiles, avec une attention particulière aux parcours e-commerce et produit. Mon approche est simple&nbsp;: comprendre le besoin des utilisateurs, le concilier avec les objectifs business et l'identité de marque, puis livrer une interface fluide, cohérente et réalisable techniquement.</p>
-        <p class="bloc-desc">Je travaille dans Figma avec Auto Layout, composants, variantes, variables, modes et tokens de design. Je structure et documente des composants réutilisables, pour que les équipes les adoptent facilement et que les développeurs les intègrent fidèlement. Comme je code moi-même (HTML, CSS, JavaScript, TypeScript, Vue.js), j'anticipe les contraintes d'intégration dès la conception et je réduis les allers-retours.</p>
-        <p class="bloc-desc">J'assume pleinement l'usage de l'IA dans mon travail. Je m'appuie sur Claude Code, Codex, DeepSeek et Perplexity pour prototyper, générer des interfaces à partir de prompts structurés, rechercher et automatiser des tâches répétitives. L'IA accélère l'exécution, mais je garde la main sur les décisions&nbsp;: je rédige des prompts précis, j'impose les composants et les règles du design system, puis j'évalue chaque résultat avant de le retenir.</p>
-      </div>
+  <section class="bloc" id="apropos">
+    <div class="wrap">
+      <p class="label">À propos</p>
+      <h2 class="bloc-titre">Un designer qui sait comment<br>ses écrans seront construits.</h2>
+      <p class="bloc-desc">Je suis UX/UI designer avec un profil de créateur de logiciels. Je conçois des interfaces web et mobiles, avec une attention particulière aux parcours e-commerce et produit. Mon approche est simple&nbsp;: comprendre le besoin des utilisateurs, le concilier avec les objectifs business et l'identité de marque, puis livrer une interface fluide, cohérente et réalisable techniquement.</p>
+      <p class="bloc-desc">Je travaille dans Figma avec Auto Layout, composants, variantes, variables, modes et tokens de design. Je structure et documente des composants réutilisables, pour que les équipes les adoptent facilement et que les développeurs les intègrent fidèlement. Comme je code moi-même (HTML, CSS, JavaScript, TypeScript, Vue.js), j'anticipe les contraintes d'intégration dès la conception et je réduis les allers-retours.</p>
+      <p class="bloc-desc">J'assume pleinement l'usage de l'IA dans mon travail. Je m'appuie sur Claude Code, Codex, DeepSeek et Perplexity pour prototyper, générer des interfaces à partir de prompts structurés, rechercher et automatiser des tâches répétitives. L'IA accélère l'exécution, mais je garde la main sur les décisions&nbsp;: je rédige des prompts précis, j'impose les composants et les règles du design system, puis j'évalue chaque résultat avant de le retenir.</p>
     </div>
   </section>
 
   <!-- ======================================================= COMPÉTENCES -->
-  <section class="bloc" id="competences" aria-labelledby="t-competences">
+  <section class="bloc" id="competences">
     <div class="wrap">
-      <p class="label">Compétences</p>
-      <h2 id="t-competences" class="ux-h2 bloc-titre">Ce que j'apporte à une équipe produit.</h2>
-      <div class="cartes-4 ux-cartes">
-        <article class="ux-carte">
-          <span class="ux-num">01</span>
-          <h3>Conception UX/UI et parcours</h3>
-          <ul>
-            <li>Parcours utilisateurs intuitifs, alignés sur les besoins, le business et la marque</li>
-            <li>Maquettes haute fidélité et prototypes interactifs Figma, desktop et mobile</li>
-            <li>Benchmarks, analyses UX, audits de parcours e-commerce</li>
-            <li>Challenge des besoins métiers et propositions créatives et réalisables</li>
-            <li>Accessibilité, responsive design et ergonomie intégrés dès le départ</li>
-          </ul>
-        </article>
-        <article class="ux-carte">
-          <span class="ux-num">02</span>
-          <h3>Design Systems</h3>
-          <ul>
-            <li>Création, évolution et maintenance de systèmes de design</li>
-            <li>Composants robustes et réutilisables&nbsp;: Auto Layout, variantes, variables, modes, tokens</li>
-            <li>Cohérence des interfaces entre pages et parcours</li>
-            <li>Documentation des composants, de leurs comportements et de leurs règles d'usage</li>
-            <li>Traduction fidèle des composants en code avec les développeurs front-end</li>
-          </ul>
-        </article>
-        <article class="ux-carte">
-          <span class="ux-num">03</span>
-          <h3>Collaboration et qualité</h3>
-          <ul>
-            <li>Collaboration avec développeurs, Product Owners, marketing, SEO et direction artistique</li>
-            <li>Spécifications détaillées, directement exploitables</li>
-            <li>Gestion de projet agile avec Jira</li>
-            <li>Recette UX/UI en préproduction, suivi des anomalies et finitions pixel perfect</li>
-          </ul>
-        </article>
-        <article class="ux-carte">
-          <span class="ux-num">04</span>
-          <h3>IA et workflows</h3>
-          <ul>
-            <li>Prototypage et génération d'interfaces avec Claude Code, Codex, DeepSeek, et recherche avec Perplexity</li>
-            <li>Prompts structurés qui respectent un design system</li>
-            <li>Évaluation critique des résultats&nbsp;: cohérence, accessibilité, faisabilité</li>
-            <li>Automatisation des tâches répétitives et veille sur les nouveaux outils</li>
-          </ul>
-        </article>
-        <article class="ux-carte">
-          <span class="ux-num">05</span>
-          <h3>Développement front-end</h3>
-          <ul>
-            <li>HTML, CSS, JavaScript, TypeScript, Vue.js</li>
-            <li>Composants autonomes, accessibles au clavier, testés et documentés</li>
-          </ul>
-        </article>
-        <article class="ux-carte">
-          <span class="ux-num">06</span>
-          <h3>Transmission</h3>
-          <ul>
-            <li>Accompagnement de profils juniors</li>
-            <li>Partage de bonnes pratiques</li>
-            <li>Amélioration continue des méthodes</li>
-          </ul>
-        </article>
+      <div class="expertise-grille">
+
+        <div class="expertise-texte">
+          <p class="label">Compétences</p>
+          <h2 class="bloc-titre">Ce que j’apporte<br>à une équipe produit.</h2>
+          <p class="bloc-desc">
+            De la réflexion UX au composant en production : je conçois, je documente
+            et je code, pour que l’interface livrée soit celle qui a été dessinée.
+          </p>
+          <a class="btn btn--noir" href="#contact">Parler de votre projet <span class="fleche" aria-hidden="true">↓</span></a>
+        </div>
+
+        <ul class="expertise-cartes">
+          <li class="expertise-carte">
+            <div>
+              <h3>Conception UX/UI et parcours</h3>
+              <p>Parcours utilisateurs · Maquettes haute fidélité · Prototypes Figma desktop et mobile · Benchmarks · Audits de parcours e-commerce · Accessibilité et responsive dès le départ</p>
+            </div>
+          </li>
+          <li class="expertise-carte">
+            <div>
+              <h3>Design Systems</h3>
+              <p>Création et maintenance · Composants réutilisables · Auto Layout · Variantes · Variables · Modes · Tokens · Documentation des règles d’usage</p>
+            </div>
+          </li>
+          <li class="expertise-carte">
+            <div>
+              <h3>Collaboration et qualité</h3>
+              <p>Développeurs · Product Owners · Marketing · SEO · Direction artistique · Spécifications exploitables · Agile avec Jira · Recette pixel perfect</p>
+            </div>
+          </li>
+          <li class="expertise-carte">
+            <div>
+              <h3>IA et workflows</h3>
+              <p>Prototypage avec Claude Code, Codex et DeepSeek · Recherche avec Perplexity · Prompts qui respectent le design system · Évaluation critique des résultats</p>
+            </div>
+          </li>
+          <li class="expertise-carte">
+            <div>
+              <h3>Développement front-end</h3>
+              <p>HTML · CSS · JavaScript · TypeScript · Vue.js · Composants autonomes, accessibles au clavier, testés et documentés</p>
+            </div>
+          </li>
+          <li class="expertise-carte">
+            <div>
+              <h3>Transmission</h3>
+              <p>Accompagnement de profils juniors · Partage de bonnes pratiques · Amélioration continue des méthodes</p>
+            </div>
+          </li>
+        </ul>
+
       </div>
     </div>
   </section>
 
   <!-- ========================================================== MÉTHODE -->
-  <section class="bloc" aria-labelledby="t-methode">
+  <section class="bloc" id="process">
     <div class="wrap">
-      <p class="label">Ma méthode</p>
-      <h2 id="t-methode" class="ux-h2 bloc-titre">Six étapes, du besoin à la mesure.</h2>
-      <ol class="cartes-4 ux-methode">
-        <li><span class="ux-num">01</span><strong>Comprendre</strong>Objectifs business, utilisateurs, contraintes techniques.</li>
-        <li><span class="ux-num">02</span><strong>Explorer</strong>Benchmarks, hypothèses, parcours.</li>
-        <li><span class="ux-num">03</span><strong>Concevoir</strong>Maquettes et prototypes Figma, composants basés sur des tokens.</li>
-        <li><span class="ux-num">04</span><strong>Vérifier</strong>Accessibilité, responsive, états et cas limites.</li>
-        <li><span class="ux-num">05</span><strong>Livrer</strong>Spécifications, collaboration avec les développeurs, recette pixel perfect.</li>
-        <li><span class="ux-num">06</span><strong>Mesurer</strong>Indicateurs, tests A/B, itérations.</li>
+      <p class="label">Méthode</p>
+      <h2 class="bloc-titre">Six étapes,<br>du besoin à la mesure.</h2>
+      <p class="bloc-desc process-intro">De la compréhension du besoin jusqu’à la mesure des résultats, avec une vérification à chaque étape.</p>
+
+      <ol class="process">
+        <li class="etape">
+          <button class="etape-tete" type="button" aria-expanded="false" aria-controls="etape-1">
+            <span class="num">01</span>
+            <h3>Comprendre</h3>
+            <span class="etape-signe" aria-hidden="true"></span>
+          </button>
+          <div class="etape-corps" id="etape-1"><div class="etape-clip"><p>Objectifs business, utilisateurs, contraintes techniques.</p></div></div>
+        </li>
+        <li class="etape">
+          <span class="fl" aria-hidden="true">→</span><button class="etape-tete" type="button" aria-expanded="false" aria-controls="etape-2">
+            <span class="num">02</span>
+            <h3>Explorer</h3>
+            <span class="etape-signe" aria-hidden="true"></span>
+          </button>
+          <div class="etape-corps" id="etape-2"><div class="etape-clip"><p>Benchmarks, hypothèses, parcours.</p></div></div>
+        </li>
+        <li class="etape">
+          <span class="fl" aria-hidden="true">→</span><button class="etape-tete" type="button" aria-expanded="false" aria-controls="etape-3">
+            <span class="num">03</span>
+            <h3>Concevoir</h3>
+            <span class="etape-signe" aria-hidden="true"></span>
+          </button>
+          <div class="etape-corps" id="etape-3"><div class="etape-clip"><p>Maquettes et prototypes Figma, composants basés sur des tokens.</p></div></div>
+        </li>
+        <li class="etape">
+          <span class="fl" aria-hidden="true">→</span><button class="etape-tete" type="button" aria-expanded="false" aria-controls="etape-4">
+            <span class="num">04</span>
+            <h3>Vérifier</h3>
+            <span class="etape-signe" aria-hidden="true"></span>
+          </button>
+          <div class="etape-corps" id="etape-4"><div class="etape-clip"><p>Accessibilité, responsive, états et cas limites.</p></div></div>
+        </li>
+        <li class="etape">
+          <span class="fl" aria-hidden="true">→</span><button class="etape-tete" type="button" aria-expanded="false" aria-controls="etape-5">
+            <span class="num">05</span>
+            <h3>Livrer</h3>
+            <span class="etape-signe" aria-hidden="true"></span>
+          </button>
+          <div class="etape-corps" id="etape-5"><div class="etape-clip"><p>Spécifications, collaboration avec les développeurs, recette pixel perfect.</p></div></div>
+        </li>
+        <li class="etape">
+          <span class="fl" aria-hidden="true">→</span><button class="etape-tete" type="button" aria-expanded="false" aria-controls="etape-6">
+            <span class="num">06</span>
+            <h3>Mesurer</h3>
+            <span class="etape-signe" aria-hidden="true"></span>
+          </button>
+          <div class="etape-corps" id="etape-6"><div class="etape-clip"><p>Indicateurs, tests A/B, itérations.</p></div></div>
+        </li>
       </ol>
     </div>
   </section>
 
-  <!-- ======================================================== IA + VALEURS -->
-  <section class="bloc bloc--gris" aria-labelledby="t-ia">
-    <div class="wrap ux-deux">
-      <div>
-        <p class="label">Mon approche de l'IA</p>
-        <h2 id="t-ia" class="ux-h2">Un accélérateur, pas un pilote automatique.</h2>
-      </div>
-      <div class="ux-texte">
-        <p class="bloc-desc">Je rédige des prompts structurés qui imposent mes composants, mes tokens et mes règles d'accessibilité. Je vérifie ensuite la qualité du résultat. Je documente ce qui est généré et ce qui est décidé par moi.</p>
-        <ul class="pills" aria-label="Outils">
-          <li>Claude Code</li><li>Codex</li><li>DeepSeek</li><li>Perplexity</li><li>Figma</li><li>Jira</li>
+  <!-- ================================================================ IA -->
+  <section class="bloc" id="ia">
+    <div class="wrap">
+      <div class="expertise-grille">
+
+        <div class="expertise-texte">
+          <p class="label">Mon approche de l’IA</p>
+          <h2 class="bloc-titre">Un accélérateur,<br>pas un pilote automatique.</h2>
+          <p class="bloc-desc">
+            Je rédige des prompts structurés qui imposent mes composants, mes tokens et mes règles
+            d’accessibilité. Je vérifie ensuite la qualité du résultat, et je documente ce qui est
+            généré et ce qui est décidé par moi.
+          </p>
+        </div>
+
+        <ul class="expertise-cartes">
+          <li class="expertise-carte">
+            <div>
+              <h3>Outils</h3>
+              <p>Claude Code · Codex · DeepSeek · Perplexity · Figma · Jira</p>
+            </div>
+          </li>
+          <li class="expertise-carte">
+            <div>
+              <h3>Valeurs</h3>
+              <p>Esprit d’équipe · Transparence · Bienveillance · Qualité d’exécution · Satisfaction des utilisateurs</p>
+            </div>
+          </li>
         </ul>
-        <p class="label ux-label-valeurs">Valeurs</p>
-        <p class="bloc-desc">Esprit d'équipe, transparence, bienveillance, qualité d'exécution et orientation vers la satisfaction des utilisateurs.</p>
+
       </div>
     </div>
   </section>
 
-  <!-- ========================================================== CONTACT -->
-  <section class="bloc" aria-labelledby="t-contact">
+  <!-- =========================================================== CONTACT -->
+  <section class="bloc bloc--noir final" id="contact">
     <div class="wrap">
       <p class="label">Contact</p>
-      <h2 id="t-contact" class="ux-h2 bloc-titre">Un projet d'interface, un design system à structurer ou un parcours e-commerce à optimiser&nbsp;? Parlons-en.</h2>
-      <div class="ux-actions">
-        <a class="btn btn--noir" href="mailto:uiuxmesreves@gmail.com">uiuxmesreves@gmail.com <span class="fleche" aria-hidden="true">→</span></a>
-        <a class="btn" href="https://www.linkedin.com/in/dikengadesign/" target="_blank" rel="noopener">LinkedIn <span class="fleche" aria-hidden="true">↗</span></a>
-        <a class="btn" href="https://github.com/Bihem" target="_blank" rel="noopener">GitHub <span class="fleche" aria-hidden="true">↗</span></a>
+      <h2 class="final-titre">Une interface à concevoir&nbsp;?</h2>
+      <p class="bloc-desc bloc-desc--large">
+        Un projet d’interface, un design system à structurer ou un parcours e-commerce
+        à optimiser : décrivez-le en quelques lignes, je vous réponds avec une première piste.
+      </p>
+      <div class="final-actions">
+        <a class="btn btn--clair" href="mailto:uiuxmesreves@gmail.com">uiuxmesreves@gmail.com <span class="fleche" aria-hidden="true">→</span></a>
+        <a class="btn btn--fantome" href="https://www.linkedin.com/in/dikengadesign/" target="_blank" rel="noopener">LinkedIn <span class="fleche" aria-hidden="true">↗</span></a>
+        <a class="btn btn--fantome" href="https://github.com/Bihem" target="_blank" rel="noopener">GitHub <span class="fleche" aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
