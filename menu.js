@@ -6,6 +6,9 @@
   var panneau = document.getElementById('menu-principal');
   if (!bouton || !panneau) return;
 
+  var memoY = 0;
+  function rendreFocus(oui) { if (oui) bouton.focus({ preventScroll: true }); }
+
   var voile = document.createElement('div');
   voile.className = 'menu-voile';
   document.body.appendChild(voile);
@@ -16,7 +19,14 @@
     bouton.classList.add('actif');
     bouton.setAttribute('aria-expanded', 'true');
     bouton.setAttribute('aria-label', 'Fermer le menu');
-    document.body.style.overflow = 'hidden';
+    /* Page figée sans saut : on mémorise la position et on fixe le body. */
+    memoY = window.scrollY || window.pageYOffset || 0;
+    document.documentElement.classList.add('menu-ouvert');
+    document.body.style.position = 'fixed';
+    document.body.style.top = (-memoY) + 'px';
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.width = '100%';
     var premier = panneau.querySelector('button, a');
     if (premier) premier.focus({ preventScroll: true });
   }
@@ -27,7 +37,17 @@
     bouton.classList.remove('actif');
     bouton.setAttribute('aria-expanded', 'false');
     bouton.setAttribute('aria-label', 'Ouvrir le menu');
-    document.body.style.overflow = '';
+    if (!document.documentElement.classList.contains('menu-ouvert')) return rendreFocus(rendreLeFocus);
+    document.documentElement.classList.remove('menu-ouvert');
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.width = '';
+    var html = document.documentElement, avant = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';            /* retour instantané à la même place */
+    window.scrollTo(0, memoY);
+    html.style.scrollBehavior = avant;
     if (rendreLeFocus) bouton.focus({ preventScroll: true });
   }
 
