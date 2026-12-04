@@ -3041,3 +3041,45 @@
 .pf input[type=radio], .pf input[type=checkbox] { width: 24px; height: 24px; flex: 0 0 auto; accent-color: var(--encre); }
 /* Liens du pied de page : zone cliquable de 24 px de haut */
 .pf .pied-bas a { display: inline-flex; align-items: center; min-height: 24px; }
+
+/* ==========================================================================
+   04/12/2026 — GRANDS ÉCRANS (27 et 32 pouces, de 1600 à 3840 px)
+   La maquette est dessinée pour 1440 px. Sur grand écran, on ne se contente
+   pas d'agrandir : le container s'élargit pour exploiter l'espace, la
+   colonne de lecture s'ouvre, le hero et les visuels grandissent, et une
+   légère mise à l'échelle garde des tailles de texte confortables à la
+   distance d'un grand moniteur. Préfixe « html » : passe devant les styles
+   écrits directement dans les pages.
+   ========================================================================== */
+@media (min-width: 1600px) {
+  html { zoom: 1.08; }
+  html .pf { --wrap: 1240px; --mesure: 600px; --h-montage: 660px; }
+}
+@media (min-width: 1920px) {
+  html { zoom: 1.15; }
+  html .pf { --wrap: 1380px; --mesure: 640px; --h-montage: 740px; }
+  html .pf .hero-texte { max-width: 820px; }
+  html .pf .hero-promesse { font-size: 62px; }
+  html .pf .hero-desc { font-size: 19px; max-width: 50ch; }
+  html .pf .hero-photo { width: min(100%, 460px); }
+  html .pf h2 { font-size: 50px; }
+}
+@media (min-width: 2240px) {
+  html { zoom: 1.25; }
+  html .pf { --wrap: 1460px; --mesure: 660px; --h-montage: 800px; }
+}
+@media (min-width: 2560px) {
+  html { zoom: 1.35; }
+  html .pf { --wrap: 1540px; --mesure: 680px; --h-montage: 840px; }
+  html .pf .hero-texte { max-width: 860px; }
+  html .pf .hero-promesse { font-size: 66px; }
+  html .pf .hero-photo { width: min(100%, 500px); }
+  html .pf h2 { font-size: 54px; }
+}
+@media (min-width: 3200px) {
+  html { zoom: 1.6; }
+  html .pf { --wrap: 1600px; --mesure: 700px; --h-montage: 880px; }
+}
+@media (min-width: 3800px) {
+  html { zoom: 1.9; }
+}
