@@ -3043,35 +3043,70 @@
 .pf .pied-bas a { display: inline-flex; align-items: center; min-height: 24px; }
 
 /* ==========================================================================
-   04/12/2026 — GRANDS ÉCRANS (de 1600 à 3840 px : iMac, écrans 27 et 32 pouces)
-   Au-delà de 1600 px, la page passe en pleine largeur : le container n'est
-   plus plafonné, seules des marges latérales fines (qui grandissent avec
-   l'écran) le séparent des bords. Le hero et les visuels grandissent, la
-   colonne de lecture s'ouvre, et une légère mise à l'échelle garde des
-   tailles de texte confortables. Préfixe « html » : passe devant les styles
-   écrits directement dans les pages.
+   04/12/2026 — GRANDS ÉCRANS : AGRANDISSEMENT PROPORTIONNEL
+   La page est dessinée pour 1440 px. Au-delà, elle est agrandie exactement
+   en proportion de l'écran (par paliers de 40 px) : sur un iMac, un 27 ou un
+   32 pouces, on voit la même mise en page que sur un portable, simplement
+   plus grande (mêmes marges relatives, même placement).
    ========================================================================== */
-@media (min-width: 1600px) {
-  html .pf { --wrap: 4000px; --pad: clamp(48px, 4.5vw, 120px); --mesure: 640px; --h-montage: 720px; }
-  html .pf .hero-texte { max-width: 820px; }
-  html .pf .hero-promesse { font-size: 62px; }
-  html .pf .hero-desc { font-size: 19px; max-width: 50ch; }
-  html .pf .hero-photo { width: min(100%, 460px); }
-  html .pf h2 { font-size: 50px; }
-}
-@media (min-width: 1920px) {
-  html { zoom: 1.06; }
-  html .pf { --mesure: 680px; --h-montage: 780px; }
-}
-@media (min-width: 2240px) {
-  html { zoom: 1.14; }
-  html .pf { --mesure: 700px; --h-montage: 840px; }
-  html .pf .hero-promesse { font-size: 68px; }
-  html .pf .hero-photo { width: min(100%, 520px); }
-}
-@media (min-width: 2560px) {
-  html { zoom: 1.22; }
-  html .pf { --mesure: 720px; --h-montage: 900px; }
-}
-@media (min-width: 3200px) { html { zoom: 1.45; } }
-@media (min-width: 3800px) { html { zoom: 1.7; } }
+@media (min-width:1480px){html{zoom:1.028}}
+@media (min-width:1520px){html{zoom:1.056}}
+@media (min-width:1560px){html{zoom:1.083}}
+@media (min-width:1600px){html{zoom:1.111}}
+@media (min-width:1640px){html{zoom:1.139}}
+@media (min-width:1680px){html{zoom:1.167}}
+@media (min-width:1720px){html{zoom:1.194}}
+@media (min-width:1760px){html{zoom:1.222}}
+@media (min-width:1800px){html{zoom:1.25}}
+@media (min-width:1840px){html{zoom:1.278}}
+@media (min-width:1880px){html{zoom:1.306}}
+@media (min-width:1920px){html{zoom:1.333}}
+@media (min-width:1960px){html{zoom:1.361}}
+@media (min-width:2000px){html{zoom:1.389}}
+@media (min-width:2040px){html{zoom:1.417}}
+@media (min-width:2080px){html{zoom:1.444}}
+@media (min-width:2120px){html{zoom:1.472}}
+@media (min-width:2160px){html{zoom:1.5}}
+@media (min-width:2200px){html{zoom:1.528}}
+@media (min-width:2240px){html{zoom:1.556}}
+@media (min-width:2280px){html{zoom:1.583}}
+@media (min-width:2320px){html{zoom:1.611}}
+@media (min-width:2360px){html{zoom:1.639}}
+@media (min-width:2400px){html{zoom:1.667}}
+@media (min-width:2440px){html{zoom:1.694}}
+@media (min-width:2480px){html{zoom:1.722}}
+@media (min-width:2520px){html{zoom:1.75}}
+@media (min-width:2560px){html{zoom:1.778}}
+@media (min-width:2600px){html{zoom:1.806}}
+@media (min-width:2640px){html{zoom:1.833}}
+@media (min-width:2680px){html{zoom:1.861}}
+@media (min-width:2720px){html{zoom:1.889}}
+@media (min-width:2760px){html{zoom:1.917}}
+@media (min-width:2800px){html{zoom:1.944}}
+@media (min-width:2840px){html{zoom:1.972}}
+@media (min-width:2880px){html{zoom:2.0}}
+@media (min-width:2920px){html{zoom:2.028}}
+@media (min-width:2960px){html{zoom:2.056}}
+@media (min-width:3000px){html{zoom:2.083}}
+@media (min-width:3040px){html{zoom:2.111}}
+@media (min-width:3080px){html{zoom:2.139}}
+@media (min-width:3120px){html{zoom:2.167}}
+@media (min-width:3160px){html{zoom:2.194}}
+@media (min-width:3200px){html{zoom:2.222}}
+@media (min-width:3240px){html{zoom:2.25}}
+@media (min-width:3280px){html{zoom:2.278}}
+@media (min-width:3320px){html{zoom:2.306}}
+@media (min-width:3360px){html{zoom:2.333}}
+@media (min-width:3400px){html{zoom:2.361}}
+@media (min-width:3440px){html{zoom:2.389}}
+@media (min-width:3480px){html{zoom:2.417}}
+@media (min-width:3520px){html{zoom:2.444}}
+@media (min-width:3560px){html{zoom:2.472}}
+@media (min-width:3600px){html{zoom:2.5}}
+@media (min-width:3640px){html{zoom:2.528}}
+@media (min-width:3680px){html{zoom:2.556}}
+@media (min-width:3720px){html{zoom:2.583}}
+@media (min-width:3760px){html{zoom:2.611}}
+@media (min-width:3800px){html{zoom:2.639}}
+@media (min-width:3840px){html{zoom:2.667}}
+@media (min-width:3880px){html{zoom:2.694}}
