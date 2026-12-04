@@ -933,6 +933,7 @@ figure.pleine.angles-droits > img { border-radius: 0; }
    est agrandie proportionnellement (container, typo, images, espacements),
    pour garder exactement les mêmes proportions sur un écran 1920 ou 2560 px
    au lieu d'une colonne étroite perdue au milieu.
+   Couvre les écrans 27 et 32 pouces : de 1920 à 3840 px de large.
    ========================================================================== */
 @media (min-width: 1600px) { html { zoom: 1.1; } }
 @media (min-width: 1760px) { html { zoom: 1.2; } }
@@ -941,3 +942,6 @@ figure.pleine.angles-droits > img { border-radius: 0; }
 @media (min-width: 2240px) { html { zoom: 1.5; } }
 @media (min-width: 2400px) { html { zoom: 1.6; } }
 @media (min-width: 2880px) { html { zoom: 1.8; } }
+@media (min-width:3200px){html{zoom:2}}
+@media (min-width:3520px){html{zoom:2.2}}
+@media (min-width:3800px){html{zoom:2.4}}
