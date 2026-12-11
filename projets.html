@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="styles.css?v=dc0312">
 <link rel="stylesheet" href="entete-pf.css?v=2">
 <link rel="stylesheet" href="styles-portfolio.css?v=dc0412b">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "@id": "https://dikengadesign.fr/projets.html", "name": "Projets — Mes-Reves Bouzanga, designer d'interfaces", "inLanguage": "fr-FR", "url": "https://dikengadesign.fr/projets.html", "isPartOf": {"@type": "WebSite", "name": "Dikenga Design", "url": "https://dikengadesign.fr/"}, "about": {"@type": "Person", "name": "Mes-Reves Bouzanga", "url": "https://dikengadesign.fr/"}, "hasPart": [{"@type": "CreativeWork", "name": "Talseume, boutique streetwear éco-responsable", "url": "https://talseume.com"}, {"@type": "CreativeWork", "name": "StudioBooking, SaaS de réservation pour les lieux culturels", "url": "https://studiobooking.fr"}, {"@type": "CreativeWork", "name": "Zoran Abaz Décoration, site vitrine d’un artisan peintre", "url": "https://abazdeco.fr"}, {"@type": "CreativeWork", "name": "Automatisations n8n en service", "url": "https://dikengadesign.fr/automatisation.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "@id": "https://dikengadesign.fr/projets.html", "name": "Projets — Mes-Reves Bouzanga, designer d'interfaces", "inLanguage": "fr-FR", "url": "https://dikengadesign.fr/projets.html", "isPartOf": {"@type": "WebSite", "name": "Dikenga Design", "url": "https://dikengadesign.fr/"}, "about": {"@type": "Person", "name": "Mes-Reves Bouzanga", "url": "https://dikengadesign.fr/"}, "hasPart": [{"@type": "CreativeWork", "name": "Talseume, boutique streetwear éco-responsable", "url": "https://talseume.com"}, {"@type": "CreativeWork", "name": "Design system Talseume (Figma)", "url": "https://dikengadesign.fr/projets.html#talseume-design-system"}, {"@type": "CreativeWork", "name": "StudioBooking, SaaS de réservation pour les lieux culturels", "url": "https://studiobooking.fr"}, {"@type": "CreativeWork", "name": "Zoran Abaz Décoration, site vitrine d’un artisan peintre", "url": "https://abazdeco.fr"}, {"@type": "CreativeWork", "name": "Automatisations n8n en service", "url": "https://dikengadesign.fr/automatisation.html"}]}</script>
 <meta property="og:site_name" content="Dikenga Design">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -97,6 +97,9 @@
 .sb-video-son:hover { transform: translateY(-1px); background: #3ECF8E; color: #06120c; }
 .sb-video-son.on span { display: none; }
 @media (max-width: 760px) { .sb-video { width: 100%; } .sb-video-son { right: 10px; bottom: 10px; padding: 8px 12px; } }
+/* 11/12/2026 : design system Talseume */
+.ds-talseume .faits { margin-bottom: 0; }
+.slider-piste figcaption { color: #6E6E73; }
 </style>
 <style>/* 02/10/2026 : vidéos StudioBooking en 4:5 sur mobile */ @media (max-width:760px){ .sb-video video{ aspect-ratio:4/5 !important; } }</style>
 <style>/* 08/10/2026 : mention « Vidéo créée avec Opus 5.5 », alignée sur la colonne de texte */ .sb-credit{ font-size:10px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:#6e6e73; margin:0 0 18px; }</style>
@@ -193,6 +196,84 @@
       </div>
 
       <p><a class="bouton bouton--clair" href="https://talseume.com" target="_blank" rel="noopener">Voir la boutique ↗</a></p>
+    </div>
+
+    <!-- Talseume — design system (11/12/2026) -->
+    <div class="colonne reveler ds-talseume" id="talseume-design-system" style="margin-top:4.5rem">
+      <span class="sur-titre">Talseume · Design system · Figma · 2026</span>
+      <h3>Le design system de la boutique</h3>
+      <p>
+        Pour que le site reste cohérent à chaque nouveau drop, j’ai extrait de son code
+        un design system complet dans Figma : les couleurs, la typographie Suisse Intl,
+        les espacements, les ombres et les animations deviennent des variables reliées
+        aux noms CSS du site.
+      </p>
+      <p>
+        Chaque composant, du bouton au panier en passant par la recherche, le chat et le
+        paiement, existe avec tous ses états : survol, focus clavier, chargement, erreur, rupture.
+        Il a sa fiche spec pour le développement, et les écrans sont reliés en prototype cliquable.
+      </p>
+
+      <div class="faits">
+        <div><span class="cle">Variables</span><span class="valeur">187, clair et sombre</span></div>
+        <div><span class="cle">Composants</span><span class="valeur">89 · 205 variantes</span></div>
+        <div><span class="cle">Fiches specs</span><span class="valeur">89, une par composant</span></div>
+        <div><span class="cle">Écrans</span><span class="valeur">32, prototypés</span></div>
+        <div><span class="cle">Accessibilité</span><span class="valeur">WCAG 2.2 AA</span></div>
+      </div>
+    </div>
+
+    <div class="slider reveler" data-slider aria-roledescription="carrousel" aria-label="Planches du design system Talseume">
+      <div class="slider-piste" tabindex="0">
+          <figure>
+            <img src="media/talseume-ds/talseume-design-system-01-couverture-960.webp" srcset="media/talseume-ds/talseume-design-system-01-couverture-960.webp 960w, media/talseume-ds/talseume-design-system-01-couverture.webp 1600w" sizes="(max-width: 840px) 100vw, 50rem" width="1600" height="1000" loading="lazy" decoding="async" alt="Talseume Design System : 187 variables, 89 composants, 89 fiches specs, 32 écrans.">
+            <figcaption>Talseume Design System : 187 variables, 89 composants, 89 fiches specs, 32 écrans.</figcaption>
+          </figure>
+          <figure>
+            <img src="media/talseume-ds/talseume-design-system-02-couleurs-960.webp" srcset="media/talseume-ds/talseume-design-system-02-couleurs-960.webp 960w, media/talseume-ds/talseume-design-system-02-couleurs.webp 1600w" sizes="(max-width: 840px) 100vw, 50rem" width="1600" height="1000" loading="lazy" decoding="async" alt="Couleurs : noir, off-white, crème, or et bleu nuit ; la hiérarchie passe par l’opacité.">
+            <figcaption>Couleurs : noir, off-white, crème, or et bleu nuit ; la hiérarchie passe par l’opacité.</figcaption>
+          </figure>
+          <figure>
+            <img src="media/talseume-ds/talseume-design-system-03-typographie-960.webp" srcset="media/talseume-ds/talseume-design-system-03-typographie-960.webp 960w, media/talseume-ds/talseume-design-system-03-typographie.webp 1600w" sizes="(max-width: 840px) 100vw, 50rem" width="1600" height="1000" loading="lazy" decoding="async" alt="Typographie : Suisse Intl Light et Regular, 27 styles de texte fluides.">
+            <figcaption>Typographie : Suisse Intl Light et Regular, 27 styles de texte fluides.</figcaption>
+          </figure>
+          <figure>
+            <img src="media/talseume-ds/talseume-design-system-04-composants-960.webp" srcset="media/talseume-ds/talseume-design-system-04-composants-960.webp 960w, media/talseume-ds/talseume-design-system-04-composants.webp 1600w" sizes="(max-width: 840px) 100vw, 50rem" width="1600" height="1000" loading="lazy" decoding="async" alt="Composants : boutons, badges, recherche, champs, tailles, stock, paiement, carte produit.">
+            <figcaption>Composants : boutons, badges, recherche, champs, tailles, stock, paiement, carte produit.</figcaption>
+          </figure>
+          <figure>
+            <img src="media/talseume-ds/talseume-design-system-05-fiche-spec-960.webp" srcset="media/talseume-ds/talseume-design-system-05-fiche-spec-960.webp 960w, media/talseume-ds/talseume-design-system-05-fiche-spec.webp 1600w" sizes="(max-width: 840px) 100vw, 50rem" width="1600" height="1000" loading="lazy" decoding="async" alt="Une fiche spec par composant : anatomie, cotes, tokens, accessibilité.">
+            <figcaption>Une fiche spec par composant : anatomie, cotes, tokens, accessibilité.</figcaption>
+          </figure>
+          <figure>
+            <img src="media/talseume-ds/talseume-design-system-06-ecrans-960.webp" srcset="media/talseume-ds/talseume-design-system-06-ecrans-960.webp 960w, media/talseume-ds/talseume-design-system-06-ecrans.webp 1600w" sizes="(max-width: 840px) 100vw, 50rem" width="1600" height="1000" loading="lazy" decoding="async" alt="Écrans desktop, tablette et mobile reliés en prototype cliquable.">
+            <figcaption>Écrans desktop, tablette et mobile reliés en prototype cliquable.</figcaption>
+          </figure>
+          <figure>
+            <img src="media/talseume-ds/talseume-design-system-07-accessibilite-960.webp" srcset="media/talseume-ds/talseume-design-system-07-accessibilite-960.webp 960w, media/talseume-ds/talseume-design-system-07-accessibilite.webp 1600w" sizes="(max-width: 840px) 100vw, 50rem" width="1600" height="1000" loading="lazy" decoding="async" alt="Accessibilité WCAG 2.2 AA : contrastes calculés et correction du contour des champs.">
+            <figcaption>Accessibilité WCAG 2.2 AA : contrastes calculés et correction du contour des champs.</figcaption>
+          </figure>
+          <figure>
+            <img src="media/talseume-ds/talseume-design-system-08-livrables-960.webp" srcset="media/talseume-ds/talseume-design-system-08-livrables-960.webp 960w, media/talseume-ds/talseume-design-system-08-livrables.webp 1600w" sizes="(max-width: 840px) 100vw, 50rem" width="1600" height="1000" loading="lazy" decoding="async" alt="Livrables : tokens.css, tokens.json, gouvernance et correspondance avec le code.">
+            <figcaption>Livrables : tokens.css, tokens.json, gouvernance et correspondance avec le code.</figcaption>
+          </figure>
+      </div>
+      <div class="slider-commandes">
+        <button class="slider-bouton" type="button" data-precedent aria-label="Planche précédente">←</button>
+        <button class="slider-bouton" type="button" data-suivant aria-label="Planche suivante">→</button>
+        <span class="slider-compteur" data-compteur aria-live="polite">1 / 8</span>
+      </div>
+    </div>
+
+    <div class="colonne reveler">
+      <h3>Ce que ça change</h3>
+      <p>
+        Un développeur peut intégrer une nouvelle page sans me demander une seule valeur :
+        les tokens sont exportés en CSS et en JSON, chaque composant renvoie à sa classe
+        dans le code, et l’audit d’accessibilité a corrigé un contour de champ trop pâle
+        (1,5:1 au lieu de 3:1 minimum).
+      </p>
+      <p><a class="bouton bouton--clair" href="media/talseume-ds/talseume-tokens.css" download>Télécharger les tokens CSS ↓</a></p>
     </div>
   </article>
 

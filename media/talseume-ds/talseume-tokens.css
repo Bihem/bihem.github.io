@@ -1,0 +1,239 @@
+/* ==========================================================
+   Talseume Design System — tokens.css  v1.1 (11 déc. 2026)
+   Généré depuis Figma « Talseume — Design System ».
+   Ne pas éditer à la main : régénérer depuis Figma.
+   ========================================================== */
+
+@font-face{font-family:'Suisse Intl';src:url('/fonts/SuisseIntl-Light.woff2') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Suisse Intl';src:url('/fonts/SuisseIntl-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+
+:root{
+  /* — Primitives (ne pas utiliser directement dans les composants) — */
+  --black: #0a0a0a;
+  --pure-black: #000000;
+  --ink: #080808;
+  --grey-700: #505050;
+  --grey-100: #f0f0f0;
+  --white: #ffffff;
+  --off: #faf9f6;
+  --paper: #fafaf7;
+  --cream: #f4f2ec;
+  --gold: #a8916a;
+  --navy: #1b2a6b;
+  --green: #1d8055;
+  --red: #b3261e;
+  --black-a4: rgba(0,0,0,0.04);
+  --black-a6: rgba(0,0,0,0.06);
+  --black-a8: rgba(0,0,0,0.08);
+  --black-a10: rgba(0,0,0,0.1);
+  --black-a12: rgba(0,0,0,0.12);
+  --black-a15: rgba(0,0,0,0.15);
+  --black-a18: rgba(0,0,0,0.18);
+  --black-a35: rgba(0,0,0,0.35);
+  --black-a40: rgba(0,0,0,0.4);
+  --black-a50: rgba(0,0,0,0.5);
+  --black-a55: rgba(0,0,0,0.55);
+  --black-a60: rgba(0,0,0,0.6);
+  --black-a65: rgba(0,0,0,0.65);
+  --black-a70: rgba(0,0,0,0.7);
+  --black-a85: rgba(0,0,0,0.85);
+  --white-a8: rgba(255,255,255,0.08);
+  --white-a10: rgba(255,255,255,0.1);
+  --white-a20: rgba(255,255,255,0.2);
+  --white-a45: rgba(255,255,255,0.45);
+  --white-a50: rgba(255,255,255,0.5);
+  --white-a55: rgba(255,255,255,0.55);
+  --white-a58: rgba(255,255,255,0.58);
+  --white-a85: rgba(255,255,255,0.85);
+  --white-a95: rgba(255,255,255,0.95);
+  --white-a96: rgba(255,255,255,0.96);
+  --ink-a55: rgba(10,10,10,0.55);
+  --ink-a88: rgba(10,10,10,0.88);
+  --ink-a96: rgba(10,10,10,0.96);
+  --gold-a60: rgba(168,145,106,0.6);
+
+  /* — Couleurs sémantiques (thème clair) — */
+  --bg-page: var(--off); /* bg/page — Fond de page */
+  --bg-surface: var(--white); /* bg/surface — Cartes, drawers, modales */
+  --bg-subtle: var(--cream); /* bg/subtle — Visuels, sections alternées */
+  --bg-muted: var(--grey-100); /* bg/muted — Skeletons */
+  --bg-inverse: var(--black); /* bg/inverse — Footer, annonce */
+  --bg-overlay: var(--black-a50); /* bg/overlay — Voile modale/drawer */
+  --bg-glass: var(--white-a96); /* bg/glass — Nav scrollée */
+  --text-primary: var(--black); /* text/primary — Texte principal */
+  --text-secondary: var(--black-a60); /* text/secondary — Eyebrows, descriptions */
+  --text-tertiary: var(--black-a55); /* text/tertiary — Méta, prix barré */
+  --text-disabled: var(--black-a35); /* text/disabled — Désactivé (décoratif) */
+  --text-inverse: var(--white); /* text/inverse — Texte sur fond inversé */
+  --text-accent: var(--gold); /* text/accent — Or (grand texte / fond sombre) */
+  --border-subtle: var(--black-a6); /* border/subtle — Séparateurs légers */
+  --line-l: var(--black-a8); /* border/default — Bordures standard */
+  --border-strong: var(--black-a18); /* border/strong — Boutons secondaires (décoratif) */
+  --border-input: var(--black-a50); /* border/input — Champs de formulaire ≥ 3:1 */
+  --border-focus: var(--black); /* border/focus — Focus clavier */
+  --accent: var(--black); /* action/primary — CTA principal */
+  --action-primary-hover: var(--black-a85); /* action/primary-hover — Survol CTA */
+  --action-on-primary: var(--white); /* action/on-primary — Texte sur CTA */
+  --action-secondary-hover: var(--black-a4); /* action/secondary-hover — Survol ghost */
+  /* accent/gold → --gold (primitive) — Or Talseume */
+  --accent2: var(--navy); /* accent/navy — Bleu nuit */
+  --ok: var(--green); /* status/success — Succès */
+  --error: var(--red); /* status/error — Erreur */
+  --line-d: var(--white-a8); /* rétro-compatibilité */
+
+  /* — Espacement — */
+  --space-0: 0px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-18: 18px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-36: 36px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-56: 56px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --space-96: 96px;
+  --space-120: 120px;
+  --space-160: 160px;
+
+  /* — Rayons — */
+  --radius-none: 0px;
+  --radius-xs: 1px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+  --radius-full: 50%;
+
+  /* — Typographie — */
+  --F: 'Suisse Intl', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --fs-micro: 8px;
+  --fs-2xs: 9px;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-base: 13px;
+  --fs-md: 14px;
+  --fs-lg: 15px;
+  --fs-xl: 16px;
+  --fs-2xl: clamp(17px, 16.63px + 0.095vw, 18px); /* mobile 17 → desktop 18 */
+  --fs-3xl: clamp(20px, 18.51px + 0.381vw, 24px); /* mobile 20 → desktop 24 */
+  --fs-4xl: clamp(26px, 22.29px + 0.952vw, 36px); /* mobile 26 → desktop 36 */
+  --fs-5xl: clamp(32px, 26.06px + 1.524vw, 48px); /* mobile 32 → desktop 48 */
+  --fs-display: clamp(48px, 36.11px + 3.048vw, 80px); /* mobile 48 → desktop 80 */
+  --fs-hero: clamp(56px, 24.80px + 8.000vw, 140px); /* mobile 56 → desktop 140 */
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+  --lh-tight: 1.05;
+  --lh-snug: 1.2;
+  --lh-normal: 1.4;
+  --lh-relaxed: 1.6;
+  --lh-loose: 1.75;
+
+  /* — Ombres & effets — */
+  --shadow-xs: 0 4px 24px rgba(0,0,0,.04);
+  --shadow-sm: 0 8px 24px rgba(0,0,0,.06);
+  --shadow-md: 0 12px 40px rgba(0,0,0,.14);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,.12);
+  --shadow-xl: 0 24px 64px rgba(0,0,0,.14);
+  --shadow-layered: 0 8px 24px rgba(0,0,0,.06), 0 32px 80px rgba(0,0,0,.14);
+  --shadow-drawer-right: -2px 0 40px rgba(0,0,0,.1);
+  --shadow-drawer-left: 12px 0 48px rgba(0,0,0,.08);
+  --shadow-badge: 0 4px 16px rgba(0,0,0,.18);
+  --blur-glass: blur(20px);
+
+  /* — Motion — */
+  --duration-instant: 150ms;
+  --duration-fast: 200ms;
+  --duration-base: 250ms;
+  --duration-medium: 300ms;
+  --duration-slow: 350ms;
+  --duration-slower: 450ms;
+  --duration-reveal: 800ms;
+  --ease-expo: cubic-bezier(.76,0,.24,1);
+  --ease-out: cubic-bezier(.22,1,.36,1);
+  --ease-standard: ease;
+
+  /* — Layout & z-index — */
+  --layout-gutter-desktop: 48px;
+  --layout-gutter-mobile: 20px;
+  --layout-max-width: 1440px;
+  --layout-nav-height: 72px;
+  --layout-announce-height: 36px;
+  --z-nav: 100;
+  --z-drawer: 200;
+  --z-modal: 300;
+  --z-cookie: 400;
+}
+
+/* Contexte sombre : hero, footer, nav transparente, newsletter */
+[data-theme="dark"]{
+  --bg-page: var(--black);
+  --bg-surface: var(--ink);
+  --bg-subtle: var(--white-a8);
+  --bg-muted: var(--white-a10);
+  --bg-inverse: var(--white);
+  --bg-overlay: var(--black-a70);
+  --bg-glass: var(--ink-a96);
+  --text-primary: var(--white);
+  --text-secondary: var(--white-a58);
+  --text-tertiary: var(--white-a55);
+  --text-disabled: var(--white-a45);
+  --text-inverse: var(--black);
+  --border-subtle: var(--white-a8);
+  --line-l: var(--white-a10);
+  --border-strong: var(--white-a20);
+  --border-input: var(--white-a50);
+  --border-focus: var(--white);
+  --accent: var(--white);
+  --action-primary-hover: var(--white-a85);
+  --action-on-primary: var(--black);
+  --action-secondary-hover: var(--white-a10);
+}
+
+/* Breakpoints (référence — les custom properties ne marchent pas dans @media)
+   mobile-s: 480px
+   mobile: 768px
+   tablet: 1024px
+   desktop: 1200px
+   wide: 1440px
+   Bascule principale : max-width 768px */
+
+/* — Styles de texte — */
+.t-display-hero{font-family:var(--F);font-weight:300;font-size:var(--fs-hero);line-height:0.95;letter-spacing:-0.03em;}
+.t-display-xl{font-family:var(--F);font-weight:300;font-size:var(--fs-display);line-height:1.0;letter-spacing:-0.03em;}
+.t-h1{font-family:var(--F);font-weight:300;font-size:var(--fs-5xl);line-height:1.05;letter-spacing:-0.03em;}
+.t-h2{font-family:var(--F);font-weight:300;font-size:var(--fs-4xl);line-height:1.1;letter-spacing:-0.02em;}
+.t-h3{font-family:var(--F);font-weight:300;font-size:var(--fs-3xl);line-height:1.2;letter-spacing:-0.01em;}
+.t-h4{font-family:var(--F);font-weight:400;font-size:var(--fs-2xl);line-height:1.3;letter-spacing:0em;}
+.t-body-lg{font-family:var(--F);font-weight:300;font-size:var(--fs-xl);line-height:1.6;letter-spacing:0em;}
+.t-body{font-family:var(--F);font-weight:400;font-size:var(--fs-md);line-height:1.4;letter-spacing:0em;}
+.t-body-sm{font-family:var(--F);font-weight:400;font-size:var(--fs-base);line-height:1.5;letter-spacing:0em;}
+.t-body-xs{font-family:var(--F);font-weight:400;font-size:var(--fs-sm);line-height:1.5;letter-spacing:0.01em;}
+.t-eyebrow{font-family:var(--F);font-weight:400;font-size:var(--fs-xs);line-height:1.4;letter-spacing:0.32em;text-transform:uppercase;}
+.t-button{font-family:var(--F);font-weight:400;font-size:var(--fs-xs);line-height:1;letter-spacing:0.24em;text-transform:uppercase;}
+.t-nav{font-family:var(--F);font-weight:400;font-size:var(--fs-xs);line-height:1;letter-spacing:0.18em;text-transform:uppercase;}
+.t-accordion{font-family:var(--F);font-weight:400;font-size:var(--fs-xs);line-height:1.4;letter-spacing:0.22em;text-transform:uppercase;}
+.t-badge{font-family:var(--F);font-weight:500;font-size:var(--fs-2xs);line-height:1;letter-spacing:0.2em;text-transform:uppercase;}
+.t-micro{font-family:var(--F);font-weight:500;font-size:var(--fs-micro);line-height:1;letter-spacing:0.28em;text-transform:uppercase;}
+.t-price{font-family:var(--F);font-weight:500;font-size:var(--fs-base);line-height:1.2;letter-spacing:0.02em;}
+.t-price-old{font-family:var(--F);font-weight:400;font-size:var(--fs-sm);line-height:1.2;letter-spacing:0em;text-decoration:line-through;}
+.t-price-lg{font-family:var(--F);font-weight:500;font-size:var(--fs-2xl);line-height:1.2;letter-spacing:0.01em;}
+.t-counter{font-family:var(--F);font-weight:700;font-size:var(--fs-2xs);line-height:1;letter-spacing:0em;}
+.t-caption{font-family:var(--F);font-weight:300;font-size:var(--fs-xs);line-height:1.4;letter-spacing:0.01em;}
+
+/* — Accessibilité — */
+:focus-visible{outline:3px solid var(--border-focus);outline-offset:1.5px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
