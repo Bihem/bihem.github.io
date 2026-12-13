@@ -734,3 +734,11 @@ body.sc .nav.ovl .pan b{background:var(--n);color:#fff}
 body.sc .bar{top:72px}
 @media (max-width:860px){.bar{top:72px}body.sc .bar{top:64px}}
 
+/* En-tête : vraie barre pleine, même au-dessus du grand visuel */
+.nav.ovl,body.sc .nav.ovl{position:sticky!important;top:0;background:#fff!important;color:var(--n)!important;max-width:none;box-shadow:0 1px 0 rgba(14,14,14,.08)}
+.nav.ovl .logo img{filter:brightness(0)!important}
+.nav.ovl .btn.w{background:var(--n);color:#fff}
+.nav.ovl .btn.w:hover{background:#fff;color:var(--n);border-color:var(--n)}
+.nav.ovl .pan b{background:var(--n);color:#fff}
+.ph2 .t{padding-top:96px}
+.hero{height:min(780px,calc(100vh - 84px))}
