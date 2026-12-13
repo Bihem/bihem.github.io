@@ -455,9 +455,11 @@ window.addEventListener('hashchange', () => { document.body.classList.remove('me
 majMbar();
 
 
-/* ---------- Mouvement premium ----------
-   Défilement fluide (Lenis), transitions natives entre pages, titres révélés,
-   icônes qui arrivent une par une, boutons magnétiques et survols sur tout le site. */
+/* ---------- Mouvement premium (sur le modèle d'abazdeco.fr, sans flou ni rideau) ----------
+   Entrées longues et amples (courbe expo), titres par la gauche, titres sur photo par le bas,
+   surtitres lettre par lettre, mots qui s'allument au défilement, icônes une par une,
+   photos qui suivent la souris, onde au clic, boutons magnétiques, défilement fluide (Lenis)
+   et transitions natives entre les pages (View Transitions). */
 (() => {
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const souris = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -473,14 +475,16 @@ majMbar();
     new MutationObserver(() => (document.body.classList.contains('menu-on') ? lenis.stop() : lenis.start())).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   }
 
-  /* 2. Ce qui s'anime, et comment */
-  const SUR_PHOTO = '.hero h1, .ph2 h1, .gam h3, .engag .big h2';               // titres posés sur une photo : arrivent par le bas
-  const TITRES = 'h1, h2, .trio h3, .rse h3, .lab h3, .steps4 h3, .engag .lst h3, .pros h3, .rgrid h3, .jg h3'; // les autres : arrivent par la gauche
-  const ICONES = '.icb, .ass svg, .note svg, .foot .soc a, .gam .rd, .lk svg';      // arrivent une par une
-  const APPARAIT = ['.ey', '.fil', '.hero p', '.ph2 p', '.acts .btn', '.kpi>div', '.facts>div', '.stats>div', '.chefb .t p', '.chefb .btn', '.split .t>*:not(h2):not(.ey)',
+  /* 2. Qui s'anime, et comment */
+  const MASQUE = '.hero h1';                                       // titre du hero : sort par le bas, ligne par ligne
+  const DU_BAS = '.ph2 h1, .gam h3, .engag .big h2';               // titres posés sur une photo : montent depuis le bas
+  const TITRES = 'h1, h2, .trio h3, .rse h3, .lab h3, .steps4 h3, .engag .lst h3, .pros h3, .rgrid h3, .jg h3, .foot .c>div:first-child .logo'; // arrivent par la gauche
+  const ICONES = '.icb, .ass svg, .note svg, .gam .rd, .lk svg';    // arrivent une par une
+  const MOTS = '.chefb .t>p:not(.nick), .split.chef .t>p:not(.nick), .engag .big .t>p';  // s'allument au défilement
+  const APPARAIT = ['.fil', '.hero p', '.ph2 p', '.acts .btn', '.kpi>div', '.facts>div', '.stats>div', '.chefb .t p', '.chefb .btn', '.split .t>*:not(h2):not(.ey)',
     '.tete .lk', '.intro2 p', '.intro2 .btn', '.pc', '.rgrid small', '.rgrid p', '.jg small', '.jg p', '.jf', '.trio p', '.lab p', '.lab img', '.rse p', '.pros p', '.steps4 p', '.var>*', '.faq details',
-    '.us .t>*:not(h2)', '.engag .big .t>*:not(h2):not(.ey)', '.engag .lst p', '.reas p', '.club p', '.club form', '.ct .co>*:not(h2)', '.ct form', '.news a',
-    '.legal p', '.fp .inf>*:not(h1)', '.fp .main', '.bar', '.feat .t>*', '.info>*', '.tl2>*', '.duo .t>*', '.chefc', '.foot .c h5', '.foot .c a', '.foot .c p', '.foot .b>*'];
+    '.us .t>*:not(h2):not(.ey)', '.engag .big .t>*:not(h2):not(.ey)', '.engag .lst p', '.reas p', '.club p', '.club form', '.ct .co>*:not(h2):not(.ey)', '.ct form', '.news a',
+    '.legal p', '.fp .inf>*:not(h1):not(.ey)', '.fp .main', '.bar', '.feat .t>*:not(.ey)', '.info>*', '.tl2>*', '.duo .t>*:not(.ey)', '.chefc', '.foot .c h5', '.foot .c>div:not(:first-child) a', '.foot .c p', '.foot .b>*'];
   const PHOTOS = '.gam a, .chefb .im, .split .im, .engag .big, .us .im, .rgrid .im, .jg .im, .jf .im, .duo .ims>div, .ct .co .im';
   const PARALLAXE = [['.hero>img', .1], ['.ph2>img', .08], ['.engag .big>img', .06], ['.chefb .im>img', .05], ['.split .im img', .05]];
   let io = null, dernier = null, premiere = true;
@@ -493,45 +497,49 @@ majMbar();
     const nouvellePage = location.hash !== dernier;
     dernier = location.hash;
     const cibles = [];
-    const ajoute = (e, cls) => { e.classList.add(cls); cibles.push(e); };
-    app.querySelectorAll(TITRES).forEach((h) => {
-      if (h.closest('.pc, .mnav, .box, .sum, .nav')) return;
-      if (h.matches(SUR_PHOTO)) {
-        if (!h.querySelector(':scope > .rl')) h.innerHTML = `<span class="rl"><span>${h.innerHTML}</span></span>`;
-        ajoute(h, 'a-bas');
-      } else ajoute(h, 'a-gauche');
+    const pris = new Set();
+    const ajoute = (e, cls) => { if (pris.has(e)) return; pris.add(e); e.classList.add(cls); cibles.push(e); };
+    const exclu = (e) => e.closest('.pc, .mnav, .box, .sum, .nav');
+    app.querySelectorAll(MASQUE).forEach((h) => { if (!h.querySelector(':scope > .rl')) h.innerHTML = `<span class="rl"><span>${h.innerHTML}</span></span>`; ajoute(h, 'a-masque'); });
+    app.querySelectorAll(DU_BAS).forEach((h) => ajoute(h, 'a-bas'));
+    app.querySelectorAll(TITRES).forEach((h) => { if (!exclu(h)) ajoute(h, 'a-gauche'); });
+    // surtitres : lettre par lettre (le petit trait se dessine d'abord)
+    app.querySelectorAll('.ey').forEach((e) => {
+      if (exclu(e)) return;
+      if (!e.querySelector('.ey-t')) { const t = e.textContent; e.innerHTML = `<span class="ey-t" aria-label="${t.replace(/"/g, '&quot;')}">${[...t].map((c, i) => `<span aria-hidden="true" style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</span>`; }
+      ajoute(e, 'a-lettres');
     });
-    app.querySelectorAll(SUR_PHOTO).forEach((h) => { if (!h.classList.contains('a-bas')) { h.innerHTML = `<span class="rl"><span>${h.innerHTML}</span></span>`; ajoute(h, 'a-bas'); } });
-    const pris = new Set(cibles);
+    // grandes phrases : les mots s'allument avec le défilement
+    app.querySelectorAll(MOTS).forEach((p) => {
+      if (!p.querySelector('.mot')) p.innerHTML = p.innerHTML.split(/(\s+)/).map((w) => (/\S/.test(w) && !/[<>]/.test(w) ? `<span class="mot">${w}</span>` : w)).join('');
+      p.classList.add('a-mots'); pris.add(p);
+    });
     APPARAIT.forEach((sel) => app.querySelectorAll(sel).forEach((e) => {
-      if (pris.has(e) || e.closest('.a-a, details, .nav') || e.matches('.a-bas, .a-gauche')) return;
-      pris.add(e); ajoute(e, 'a-a');
+      if (pris.has(e) || e.closest('.a-a, details, .nav, .a-mots')) return;
+      ajoute(e, 'a-a');
     }));
     app.querySelectorAll(ICONES).forEach((e) => { if (!e.closest('.nav, .mnav, .box')) ajoute(e, 'a-i'); });
     app.querySelectorAll(PHOTOS).forEach((e) => ajoute(e, 'a-p'));
-    // cascades : éléments frères, et icônes une par une dans chaque bloc
+    // cascades : éléments frères ; icônes une par une dans chaque bloc
     const groupes = new Map();
     cibles.forEach((e) => {
-      const cle = e.classList.contains('a-i') ? (e.closest('section, footer, .lst, .reas, .ass, .soc') || e.parentElement) : e.parentElement;
-      const k = (e.classList.contains('a-i') ? 'i' : 'x');
+      const ic = e.classList.contains('a-i');
+      const cle = ic ? (e.closest('section, footer, .lst, .reas, .ass, .soc') || e.parentElement) : e.parentElement;
       if (!groupes.has(cle)) groupes.set(cle, { i: [], x: [] });
-      groupes.get(cle)[k].push(e);
+      groupes.get(cle)[ic ? 'i' : 'x'].push(e);
     });
     groupes.forEach((g) => {
-      g.x.forEach((e, n) => e.style.setProperty('--d', Math.min(n * 0.08, 0.48).toFixed(2) + 's'));
-      g.i.forEach((e, n) => e.style.setProperty('--d', (0.15 + n * 0.12).toFixed(2) + 's'));
+      g.x.forEach((e, n) => e.style.setProperty('--d', Math.min(n * 0.1, 0.6).toFixed(2) + 's'));
+      g.i.forEach((e, n) => e.style.setProperty('--d', (0.2 + n * 0.15).toFixed(2) + 's'));
     });
     PARALLAXE.forEach(([sel, f]) => app.querySelectorAll(sel).forEach((img) => { img.dataset.px = f; img.classList.add('a-x'); }));
     // en-tête : entrée orchestrée au premier chargement (liens, icônes, bouton Boutique par la droite)
     const nav = app.querySelector('.nav');
-    if (nav && premiere) { nav.classList.add('a-nav'); requestAnimationFrame(() => setTimeout(() => nav.classList.add('vu'), 80)); }
-    else if (nav) nav.classList.add('vu');
+    if (nav && premiere) { nav.classList.add('a-nav'); requestAnimationFrame(() => setTimeout(() => nav.classList.add('vu'), 80)); setTimeout(() => nav.classList.add('nav-fini'), 3200); }
     premiere = false;
-    if (!nouvellePage) { // mise à jour sur place (quantité, poids…) : pas de nouvelle animation
-      app.classList.add('anim-instant');
-      cibles.forEach((e) => e.classList.add('vu'));
-      requestAnimationFrame(() => requestAnimationFrame(() => app.classList.remove('anim-instant')));
-      parallaxe(); aimants(); return;
+    if (!nouvellePage) { // mise à jour sur place (quantité, poids…) : rien ne se rejoue
+      cibles.forEach((e) => e.classList.add('vu', 'fini'));
+      parallaxe(); mots(); aimants(); return;
     }
     if (io) io.disconnect();
     io = new IntersectionObserver((es) => es.forEach((en) => {
@@ -540,25 +548,22 @@ majMbar();
       (g ? [...g.querySelectorAll('.a-p, .a-bas, .a-i')] : [en.target]).forEach(montrer);
     }), { rootMargin: '0px 0px -8% 0px' });
     cibles.forEach((e) => { if (e.closest('.hero, .ph2')) setTimeout(() => montrer(e), 60); else io.observe(e); });
-    parallaxe(); aimants();
+    parallaxe(); mots(); aimants(); photosSouris();
   };
-
-  // une fois l'entrée jouée, on retire le délai pour que les survols réagissent tout de suite
-  function montrer(t) {
-    t.classList.add('vu'); if (io) io.unobserve(t);
-    const d = parseFloat(getComputedStyle(t).getPropertyValue('--d')) || 0;
-    setTimeout(() => t.classList.add('fini'), 1500 + d * 1000);
-  }
-
-  // tout en bas de page, on affiche ce qui reste (la dernière ligne n'entre jamais dans la zone d'observation)
+  function montrer(t) { t.classList.add('vu'); if (io) io.unobserve(t); }
+  // une fois l'entrée terminée, l'élément retrouve son état normal (les survols reprennent la main)
+  document.addEventListener('animationend', (e) => {
+    const t = e.target.closest('.a-masque, .a-bas, .a-gauche, .a-a, .a-i, .a-p, .a-lettres');
+    if (t && t.classList.contains('vu')) setTimeout(() => t.classList.add('fini'), 2200);
+  });
+  // tout en bas de page, on affiche ce qui reste (la dernière ligne n'entre jamais dans la zone observée)
   addEventListener('scroll', () => {
-    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) document.querySelectorAll('#app .foot .a-a:not(.vu), #app .foot .a-i:not(.vu)').forEach(montrer);
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) document.querySelectorAll('#app .foot [class*="a-"]:not(.vu)').forEach(montrer);
   }, { passive: true });
 
-  /* 3. Parallaxe douce des grandes images (ordinateur) */
+  /* 3. Parallaxe douce des grandes images (ordinateur) et mots qui s'allument */
   let attente = false;
   function parallaxe() {
-    attente = false;
     if (calme || innerWidth < 961) return;
     const vh = innerHeight;
     document.querySelectorAll('#app .a-x').forEach((img) => {
@@ -567,10 +572,21 @@ majMbar();
       img.style.setProperty('--py', ((r.top + r.height / 2 - vh / 2) * -img.dataset.px).toFixed(1) + 'px');
     });
   }
-  addEventListener('scroll', () => { if (!attente) { attente = true; requestAnimationFrame(parallaxe); } }, { passive: true });
-  addEventListener('resize', parallaxe);
+  function mots() {
+    if (calme) return;
+    const vh = innerHeight;
+    document.querySelectorAll('#app .a-mots').forEach((p) => {
+      const r = p.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > vh + 50) return;
+      const k = Math.min(1, Math.max(0, (vh * 0.88 - r.top) / (vh * 0.48)));
+      const m = p.querySelectorAll('.mot'), n = m.length;
+      m.forEach((w, i) => { const v = Math.min(1, Math.max(0, k * (n + 6) / 6 - i / 6)); w.style.opacity = (0.18 + 0.82 * v).toFixed(3); });
+    });
+  }
+  addEventListener('scroll', () => { if (!attente) { attente = true; requestAnimationFrame(() => { attente = false; parallaxe(); mots(); }); } }, { passive: true });
+  addEventListener('resize', () => { parallaxe(); mots(); });
 
-  /* 4. Boutons et icônes magnétiques : ils suivent légèrement le curseur */
+  /* 4. Boutons et icônes magnétiques */
   function aimants() {
     if (calme || !souris) return;
     document.querySelectorAll('#app .btn, #app .rd, #app .icb, #app .add, #app .hrt, .nav .pan, .nav .d>a, .haut, .burger').forEach((b) => {
@@ -579,11 +595,59 @@ majMbar();
       const force = b.classList.contains('btn') ? 0.22 : 0.35;
       b.addEventListener('pointermove', (e) => {
         const r = b.getBoundingClientRect();
-        const x = (e.clientX - r.left - r.width / 2) * force, y = (e.clientY - r.top - r.height / 2) * force;
-        b.style.setProperty('--mx', x.toFixed(1) + 'px'); b.style.setProperty('--my', y.toFixed(1) + 'px'); b.classList.add('aim');
+        b.style.setProperty('--mx', ((e.clientX - r.left - r.width / 2) * force).toFixed(1) + 'px');
+        b.style.setProperty('--my', ((e.clientY - r.top - r.height / 2) * force).toFixed(1) + 'px'); b.classList.add('aim');
       });
-      b.addEventListener('pointerleave', () => { b.style.setProperty('--mx', '0px'); b.style.setProperty('--my', '0px'); setTimeout(() => b.classList.remove('aim'), 500); });
+      b.addEventListener('pointerleave', () => { b.style.setProperty('--mx', '0px'); b.style.setProperty('--my', '0px'); });
     });
   }
+
+  /* 5. Cartes photo (trois gammes) : la photo suit la souris, le texte part à l'opposé */
+  function photosSouris() {
+    if (calme || !souris) return;
+    document.querySelectorAll('#app .gam a').forEach((c) => {
+      if (c.dataset.suit) return;
+      c.dataset.suit = '1';
+      c.addEventListener('pointermove', (e) => {
+        const r = c.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width - 0.5, dy = (e.clientY - r.top) / r.height - 0.5;
+        c.style.setProperty('--gx', (-dx * 26).toFixed(1) + 'px'); c.style.setProperty('--gy', (-dy * 18).toFixed(1) + 'px');
+        c.style.setProperty('--gtx', (dx * 10).toFixed(1) + 'px'); c.style.setProperty('--gty', (dy * 6).toFixed(1) + 'px');
+      });
+      c.addEventListener('pointerleave', () => ['--gx', '--gy', '--gtx', '--gty'].forEach((k) => c.style.setProperty(k, '0px')));
+    });
+  }
+
+  /* 6. Onde au clic / au toucher sur les boutons */
+  if (!calme) document.addEventListener('pointerdown', (e) => {
+    const b = e.target.closest && e.target.closest('.btn, .ppb, .mbar a, .mbuy button, .bar .ch button, .wts button, .seg button');
+    if (!b) return;
+    const r = b.getBoundingClientRect(), t = Math.max(r.width, r.height) * 2.2, o = document.createElement('span');
+    o.className = 'p-onde'; o.setAttribute('aria-hidden', 'true');
+    o.style.width = o.style.height = t + 'px';
+    o.style.left = (e.clientX - r.left - t / 2) + 'px'; o.style.top = (e.clientY - r.top - t / 2) + 'px';
+    b.appendChild(o); setTimeout(() => o.remove(), 800);
+  }, { passive: true });
+
+  /* 7. FAQ : ouverture et fermeture fluides (hauteur animée, réponse en fondu) */
+  if (!calme) document.addEventListener('click', (e) => {
+    const s = e.target.closest && e.target.closest('.faq summary');
+    if (!s || !s.parentElement.animate) return;
+    const d = s.parentElement, rep = d.lastElementChild;
+    if (!rep || rep === s) return;
+    e.preventDefault();
+    if (d.__a) d.__a.cancel();
+    const h0 = d.offsetHeight; d.style.overflow = 'hidden';
+    if (!d.open) {
+      d.open = true; const h1 = d.offsetHeight;
+      d.__a = d.animate({ height: [h0 + 'px', h1 + 'px'] }, { duration: 460, easing: 'cubic-bezier(.33,1,.68,1)' });
+      rep.animate({ opacity: [0, 1], transform: ['translateY(-8px)', 'none'] }, { duration: 460, easing: 'cubic-bezier(.33,1,.68,1)' });
+      d.__a.onfinish = () => { d.style.overflow = ''; d.__a = null; };
+    } else {
+      const hf = h0 - rep.offsetHeight;
+      d.__a = d.animate({ height: [h0 + 'px', hf + 'px'] }, { duration: 420, easing: 'cubic-bezier(.33,1,.68,1)' });
+      rep.animate({ opacity: [1, 0] }, { duration: 260, easing: 'ease-out', fill: 'forwards' });
+      d.__a.onfinish = () => { d.open = false; d.style.overflow = ''; d.__a = null; };
+    }
+  });
   animer();
 })();
