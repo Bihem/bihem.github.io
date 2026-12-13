@@ -1034,3 +1034,12 @@ body.menu-on .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45de
 
 @media (max-width:440px){.buy .bp{display:none}}
 @media (min-width:861px) and (max-width:1320px){.bar .ch{gap:4px 18px}}
+
+/* v64 · Cœurs sans cercle ; colonnes du pied de page calées à droite, espacement régulier */
+.pc .hrt,.pc .hrt.on{background:none!important;border:0!important;box-shadow:none;width:36px;height:36px;top:6px!important;right:6px!important}
+.pc .hrt .ic{width:19px;height:19px;stroke-width:1.5}
+.pc .hrt.on{color:var(--n)}.pc .hrt.on .ic{fill:currentColor}
+.pc .hrt:hover{opacity:.6}
+@media (min-width:961px){
+  .foot .c{grid-template-columns:1fr auto auto auto;column-gap:clamp(56px,7vw,112px)}
+}
