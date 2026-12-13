@@ -775,3 +775,17 @@ body.navback .nav.ovl{animation:navBack .5s ease both}
 .dd-l li:hover,.dd-l li:focus-visible{background:#F7F5F2;outline:0}
 .dd-l li.on{background:var(--n);color:#fff}
 .dd-l li.on::after{content:"✓";font-size:12px}
+/* Menu déroulant dans les formulaires (Pays) */
+.dd-f{position:relative}
+.dd-f .dd-b{width:100%;justify-content:space-between;border:1px solid var(--bd);border-radius:10px;padding:24px 14px 8px;font-size:15px;background:#fff;color:var(--n)}
+.dd-f .dd-b b{font-weight:500}
+.dd-f .dd-b:hover{background:#fff;color:var(--n);border-color:var(--n)}
+.dd-f.open .dd-b{border:1.5px solid var(--n)}
+.dd-f .dd-l{left:0;right:0;min-width:0}
+.dd-f>span{pointer-events:none;z-index:1}
+/* Barres de défilement aux couleurs du site */
+html{scrollbar-color:#0E0E0E #F7F5F2;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#F7F5F2}
+::-webkit-scrollbar-thumb{background:#0E0E0E;border-radius:999px;border:2px solid #F7F5F2}
+::-webkit-scrollbar-thumb:hover{background:#3A3A3A}
