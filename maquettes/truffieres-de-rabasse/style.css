@@ -550,3 +550,34 @@ h2{line-height:1.08}
 .art p{color:var(--tx);margin-bottom:28px}
 @media (max-width:860px){.jf,.jg{grid-template-columns:1fr}.jf .im{height:300px}.news a{grid-template-columns:1fr auto}.news .dt{grid-column:1/-1}}
 @media (max-width:1100px) and (min-width:861px){.jg{grid-template-columns:1fr 1fr}}
+/* ---- v6 : descriptions en noir ---- */
+:root{--tx:#0E0E0E;--gr:#0E0E0E}
+.fld span,.cart .hd,.it span,.tl{color:#0E0E0E}
+input::placeholder,textarea::placeholder{color:#8A8A8A}
+
+/* ---- Survol : tous les boutons changent de couleur ---- */
+.btn,.btn i,.add,.ppb,.promo button,.sujets button,.seg button,.wts button,.opt,.bar .ch button,.icb,.rd,.lk,.hrt,.qty button,.cart .x,.nav nav a{transition:background-color .25s,color .25s,border-color .25s,transform .2s}
+.btn{border:1px solid transparent}
+.btn.n:hover{background:#fff;color:var(--n);border-color:var(--n)}
+.btn.n:hover i{background:var(--n);color:#fff}
+.btn.w:hover{background:var(--n);color:#fff;border-color:#fff}
+.btn.w:hover i{background:#fff;color:var(--n)}
+.btn.o:hover{background:var(--n);color:#fff;border-color:var(--n)}
+.ppb:hover{background:var(--n);color:#fff}.ppb:hover em,.ppb:hover em i{color:#fff}
+.promo button:hover{background:var(--n);color:#fff}
+.sujets button:hover,.seg button:hover,.wts button:hover{border-color:var(--n)}
+.sujets button:not(.on):hover{background:var(--n);color:#fff}
+.bar .ch button:hover{color:var(--n);border-color:var(--n)}
+.pc .l .add:hover,.pc:hover .l .add{background:var(--n);color:#fff;border-color:var(--n)}
+.hrt:hover{background:var(--n)!important;color:#fff;border-color:var(--n)!important}
+.gam a:hover .rd{background:var(--n);color:#fff!important}
+.lk:hover{opacity:.6}
+.icb:not(.fill):not(.dk):hover{background:var(--n);color:#fff;border-color:var(--n)}
+.icb.fill:hover{background:#fff;color:var(--n)!important}
+.icb.dk:hover{background:#fff;color:var(--n);border-color:#fff}
+.qty button:hover,.cart .x:hover{opacity:.5}
+.club .btn.w:hover{background:transparent;border-color:#fff;color:#fff}
+.nav .pan:hover,.nav .d>a:hover{opacity:.6}
+.burger:hover{opacity:.6}
+.chefb .btn.n:hover,.split.dk .btn.w:hover,.chefc .btn.w:hover{background:transparent;color:#fff;border-color:#fff}
+.chefb .btn.n:hover i{background:#fff;color:var(--n)}
