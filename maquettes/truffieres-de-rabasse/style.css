@@ -476,3 +476,33 @@ body,#app{background:#fff}
 .pc:hover .im img{transform:scale(1.035)}
 .pc:hover h4{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .pc .im img.b3{filter:brightness(1.1) contrast(1.04)}
+/* ---- v4 : Inter sur tout le site, empattement seulement sur le hero et le chef ---- */
+h1,h2,h3,h4{font-family:Inter,system-ui,sans-serif;font-weight:500;letter-spacing:-.035em}
+h1{line-height:1.02!important}
+h2{line-height:1.08}
+.hero h1,.serif{font-family:'Bodoni Moda',serif!important;font-weight:400!important;letter-spacing:-.015em!important}
+.nick{font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(22px,2.2vw,30px);line-height:1.2;color:#BDB6AD!important;margin:-6px 0 22px!important}
+.chefb h2.serif,.split.chef h2.serif{font-size:clamp(46px,5vw,68px);line-height:1;margin-bottom:10px}
+.split.chef h2.serif + p:not(.nick){margin-top:6px}
+.ph2 h1,.bh h1,.okh h1{letter-spacing:-.04em;font-weight:500}
+.tete h2,.intro2 h2,.split h2,.duo h2,.chefb h2,.dark h2,.club h2,.feat h2,.engag .big h2,.empty h2,.ct .co h2,.box h2{font-weight:500;letter-spacing:-.035em}
+
+/* Icônes : trait fin, pastilles cerclées */
+.ic{stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.icb{width:46px;height:46px;border-radius:50%;border:1px solid #E3DED6;display:inline-flex!important;align-items:center;justify-content:center;flex:none;color:var(--n);background:#fff}
+.icb .ic{width:19px;height:19px}
+.icb.dk{border-color:#3A3632;background:transparent;color:#EDE8E1}
+.engag .lst div{align-items:center}
+.ct .co .l{gap:16px}
+.ct .co .l p{line-height:1.4}
+/* Pied de page */
+.foot .reas{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-bottom:56px;margin-bottom:56px;border-bottom:1px solid #2A2724}
+.foot .reas div{display:flex;gap:16px;align-items:center}
+.foot .reas b{display:block;color:var(--bl);font-weight:500;font-size:14.5px}
+.foot .reas span{font-size:13px;color:#8C867F}
+.foot .fl{display:flex;align-items:center;gap:12px;margin-bottom:10px;color:#C9C4BD}
+.foot .fl .ic{width:17px;height:17px;color:#8C867F}
+.foot .pay{display:flex;gap:6px}
+.foot .pay em{font-style:normal;font-size:10px;font-weight:600;letter-spacing:.04em;border:1px solid #3A3632;border-radius:4px;padding:3px 7px;color:#A7A099}
+.club+.foot{padding-top:56px}
+@media (max-width:860px){.foot .reas{grid-template-columns:1fr 1fr}}
