@@ -77,7 +77,7 @@ const foot = `<section class="reasw"><div class="reas">${[['truck', 'Livraison o
 <div><h5>Boutique</h5><a href="#/boutique/fraiche">Truffe fraîche</a><a href="#/boutique/verrine">Truffes en verrine</a><a href="#/boutique/condiments">Huiles et condiments</a><a href="#/boutique/coffrets">Coffrets cadeaux</a></div>
 <div><h5>La maison</h5><a href="#/a-propos">Notre histoire</a><a href="#/a-propos">Le chef</a><a href="#/la-truffe">Notre terroir</a><a href="#/recettes">Recettes</a><a href="#/journal">Journal</a></div>
 <div><h5>Service client</h5><a href="#/contact">Livraison et retours</a><a href="#/les-usages">Espace professionnel</a><a href="#/contact">Contact</a><a>Mon compte</a></div></div>
-<div class="b"><span>© 2026 Truffières de Rabasse</span><span class="pay"><em>CB</em><em>VISA</em><em>MASTERCARD</em><em>PAYPAL</em></span></div></footer>`;
+<div class="b"><span>© 2026 Truffières de Rabasse</span><a class="credit" href="https://dikengadesign.fr" target="_blank" rel="noopener">Conçu par Dikenga Design</a></div></footer>`;
 const page = (dark, act, body) => nav(dark, act) + body + club + foot;
 
 const card = (p) => `<article class="pc"><a class="im" href="#/produit/${p.id}">${p.tag ? `<span class="tag">${p.tag}</span>` : ''}<img class="${p.fx}" src="${p.img}" alt="${esc(p.nm)}" loading="lazy"></a>
