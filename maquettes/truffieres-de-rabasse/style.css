@@ -691,3 +691,4 @@ html,body{overflow-x:clip}
 .foot .credit b{font-family:Inter,sans-serif;font-weight:700;font-size:14px;letter-spacing:-.02em;color:#fff}
 .foot .credit sup{font-size:.55em;vertical-align:top;position:relative;top:-.1em}
 .foot .credit:hover{color:#fff}
+.proto{right:auto;left:16px}
