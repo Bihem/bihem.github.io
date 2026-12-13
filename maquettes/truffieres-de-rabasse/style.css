@@ -762,3 +762,16 @@ body.navback .nav.ovl{animation:navBack .5s ease both}
 @keyframes navBack{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){body.sc .nav.ovl,body.sc.navout .nav.ovl,body.navback .nav.ovl{animation:none}}
 .tag{display:none!important}
+/* Menu « Trier par » aux couleurs du site */
+.dd{position:relative}
+.dd-b{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--n);border:1px solid var(--n);border-radius:999px;padding:9px 16px;background:#fff;transition:background-color .25s,color .25s}
+.dd-b b{font-weight:600}
+.dd-b svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.dd-b:hover{background:var(--n);color:#fff}
+.dd.open .dd-b svg{transform:rotate(180deg)}
+.dd-l{list-style:none;position:absolute;right:0;top:calc(100% + 8px);min-width:220px;background:#fff;border:1px solid var(--n);border-radius:14px;padding:6px;box-shadow:0 16px 40px rgba(14,14,14,.12);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .25s,transform .25s;z-index:20}
+.dd.open .dd-l{opacity:1;transform:none;pointer-events:auto}
+.dd-l li{font-size:14px;padding:10px 14px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.dd-l li:hover,.dd-l li:focus-visible{background:#F7F5F2;outline:0}
+.dd-l li.on{background:var(--n);color:#fff}
+.dd-l li.on::after{content:"✓";font-size:12px}

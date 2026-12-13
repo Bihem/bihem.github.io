@@ -187,7 +187,7 @@ R['boutique'] = (cat) => {
   const shown = cat ? groups.filter((g) => g[0] === cat) : groups;
   return page(false, '', `
 <section class="bh"><div><div class="fil"><a href="#/">Accueil</a> / Boutique</div><h1>La boutique</h1></div><div><p>Truffe noire fraîche de Provence, truffes en verrine, huiles, sauces, apéritifs et coffrets : toutes les créations de Truffières de Rabasse, imaginées avec le chef Christian Étienne.</p><div class="liv"><span>${I.truck}Livraison offerte dès 75 €</span><span>${I.lock}Paiement sécurisé</span><span>${I.check}Certifié IFS Food</span></div></div></section>
-<div class="bar"><div class="ch"><button class="${cat ? '' : 'on'}" data-go="#/boutique">Tout<small>${PRODUCTS.length}</small></button>${groups.map(([k, l, ps]) => `<button class="${cat === k ? 'on' : ''}" data-go="#/boutique/${k}">${l}<small>${ps.length}</small></button>`).join('')}</div><label class="tri">Trier par <select data-a="sort"><option>Popularité</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select></label></div>
+<div class="bar"><div class="ch"><button class="${cat ? '' : 'on'}" data-go="#/boutique">Tout<small>${PRODUCTS.length}</small></button>${groups.map(([k, l, ps]) => `<button class="${cat === k ? 'on' : ''}" data-go="#/boutique/${k}">${l}<small>${ps.length}</small></button>`).join('')}</div><div class="tri dd"><button type="button" class="dd-b" data-a="dd" aria-haspopup="listbox" aria-expanded="false">Trier par <b>Popularité</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="dd-l" role="listbox">${[['', 'Popularité'], ['asc', 'Prix croissant'], ['desc', 'Prix décroissant']].map(([v, l], i) => `<li role="option" tabindex="0" class="${i ? '' : 'on'}" data-a="tri" data-v="${v}">${l}</li>`).join('')}</ul></div></div>
 ${!cat || cat === 'fraiche' ? `<section class="feat"><div class="im"><img src="${IMG.MAINS2}" alt="Truffes noires fraîches"></div><div class="t"><div class="ey">Saison de mi-novembre à mars</div><h2>La truffe noire fraîche est arrivée</h2><p>Tuber melanosporum de Provence, choisie une à une. Le prix suit le cours du marché.</p><div class="px"><div><b>1,69 € / g</b><span>Entière, catégorie I</span></div><div><b>1,49 € / g</b><span>En morceaux, catégorie II</span></div></div>${btn('Choisir mon poids', '#/produit/truffes-noires-fraiches-entieres', 'w')}</div></section>` : ''}
 <div id="groups">${shown.map(([k, l, ps]) => `<section class="grp" id="g-${k}"><div class="gh"><h2>${l}</h2><span>${ps.length} produit${ps.length > 1 ? 's' : ''}</span></div><div class="grid">${ps.map(card).join('')}</div></section>`).join('')}</div>
 <section class="pro"><div><b>Vous êtes un professionnel ?</b><span>Restaurants, épiceries fines, industriels et export : formats et tarifs dédiés.</span></div>${btn('Espace professionnel', '#/les-usages')}</section>`);
@@ -325,6 +325,18 @@ document.addEventListener('click', (e) => {
   else if (act === 'pm') { payMode = d.m; keep(); }
   else if (act === 'seg') { const b = e.target.closest('button'); if (b) { a.querySelectorAll('button').forEach((x) => x.classList.remove('on')); b.classList.add('on'); } }
 });
+function trier(v) {
+  document.querySelectorAll('.grp .grid').forEach((gr) => { const cards = [...gr.children]; const pr = (c) => P[c.querySelector('.im').getAttribute('href').split('/').pop()].pr; cards.sort((x, y) => (v === 'asc' ? pr(x) - pr(y) : v === 'desc' ? pr(y) - pr(x) : PRODUCTS.indexOf(P[x.querySelector('.im').getAttribute('href').split('/').pop()]) - PRODUCTS.indexOf(P[y.querySelector('.im').getAttribute('href').split('/').pop()]))); cards.forEach((c) => gr.appendChild(c)); });
+}
+document.addEventListener('click', (e) => {
+  const dd = document.querySelector('.dd');
+  if (!dd) return;
+  const b = e.target.closest('[data-a="dd"]'), o = e.target.closest('[data-a="tri"]');
+  if (b) { const on = dd.classList.toggle('open'); b.setAttribute('aria-expanded', on); return; }
+  if (o) { dd.querySelectorAll('li').forEach((li) => li.classList.toggle('on', li === o)); dd.querySelector('.dd-b b').textContent = o.textContent; trier(o.dataset.v); }
+  dd.classList.remove('open'); dd.querySelector('.dd-b').setAttribute('aria-expanded', 'false');
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelector('.dd')?.classList.remove('open'); if (e.key === 'Enter' && e.target.matches('.dd-l li')) e.target.click(); });
 document.addEventListener('change', (e) => {
   if (e.target.matches('[data-a="sort"]')) {
     const v = e.target.value;
