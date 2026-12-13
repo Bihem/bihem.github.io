@@ -232,7 +232,7 @@ h1,h2,h3,h4{font-family:"Bodoni Moda",serif;font-weight:400;letter-spacing:-.015
 .buy .btn{height:52px}
 .ppb{display:block;text-align:center;border:1px solid var(--n);border-radius:999px;padding:16px;font-weight:600;font-size:14.5px;margin-top:8px;width:100%}
 .ppb em{font-style:normal;font-weight:700;color:#003087}
-.ppb em i{font-style:normal;color:#009cde}
+.ppb em i{font-style:normal;color:#0070BA}
 .ass{display:grid;gap:8px;margin:24px 0;font-size:14px;color:var(--tx)}
 .ass div{display:flex;gap:8px;align-items:center}
 .acc{border-top:1px solid var(--n);margin-top:8px}
@@ -1326,18 +1326,20 @@ body.sc .nav.ovl .d .btn.w{background-size:100% 100%!important;color:#fff!import
 @media (max-width:960px){.engag .lst .lst-lien{margin-top:8px}}
 
 /* ---- Newsletter : champ, bouton, messages ---- */
-.club-f{display:flex;flex-direction:column;gap:10px}
+.club-f{display:flex;flex-direction:column;gap:0}
+.club{align-items:center!important}
 .club form{height:62px;padding:6px 6px 6px 26px!important;transition:border-color .3s}
 .club form:focus-within{border-color:var(--n)!important;box-shadow:0 0 0 3px rgba(14,14,14,.08)}
 .club input{font-size:15px!important}
 .club form .btn{height:48px;padding:0 6px 0 22px!important}
 .club form.err{border-color:#A4322A!important}
 .club form.ok{border-color:var(--n)!important}
-.club .club-msg{min-height:1.4em;font-size:13.5px!important;padding-left:26px;margin:0!important;color:var(--n)}
+.club .club-msg{font-size:13.5px!important;padding-left:26px;margin:12px 0 0!important;color:var(--n)}
+.club .club-msg:empty{margin:0!important}
 .club .club-msg.err{color:#A4322A}
 .club .club-msg.ok{color:var(--n);font-weight:500}
 .club .club-msg.ok::before{content:"✓ "}
-.club .club-rgpd{font-size:12.5px!important;line-height:1.5;color:var(--gr)!important;padding-left:26px;margin:0!important;max-width:52ch}
+.club .club-rgpd{font-size:12.5px!important;line-height:1.5;color:var(--gr)!important;padding-left:26px;margin:14px 0 0!important;max-width:52ch}
 .club .club-rgpd a{text-decoration:underline;text-underline-offset:2px}
 @media (max-width:640px){.club form{height:56px;padding-left:20px!important}.club form .btn{height:44px}.club .club-msg,.club .club-rgpd{padding-left:4px}}
 
@@ -1351,3 +1353,15 @@ body.sc .nav.ovl .d .btn.w{background-size:100% 100%!important;color:#fff!import
 .foot .c>div:not(:first-child) a:hover{color:#fff}
 .foot .b{font-size:13px!important}
 @media (max-width:640px){.foot .coord a{font-size:14px}}
+/* Titres équilibrés (pas de mot seul en fin de titre) ; « en haute couture » reste sur une ligne */
+h1,h2,.gam h3,.engag .lst h3{text-wrap:balance}
+.nw{white-space:nowrap}
+/* Mobile : informations du chef en liste lisible plutôt que 3 colonnes serrées */
+@media (max-width:640px){
+  .chefb .facts{grid-template-columns:1fr!important;grid-template-rows:none!important;row-gap:12px!important;column-gap:0!important}
+  .chefb .facts>div{display:flex!important;grid-row:auto!important;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding-bottom:12px;border-bottom:1px solid #2A2A2A}
+  .chefb .facts>div:last-child{border-bottom:0;padding-bottom:0}
+  .chefb .facts b{font-size:17px!important}
+  .chefb .facts span{font-size:14px!important;margin:0}
+  .engag .big::after{background:linear-gradient(0deg,rgba(14,14,14,.9) 0%,rgba(14,14,14,.6) 55%,rgba(14,14,14,.25) 100%)!important}
+}
