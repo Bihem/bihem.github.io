@@ -789,3 +789,9 @@ html{scrollbar-color:#0E0E0E #F7F5F2;scrollbar-width:thin}
 ::-webkit-scrollbar-track{background:#F7F5F2}
 ::-webkit-scrollbar-thumb{background:#0E0E0E;border-radius:999px;border:2px solid #F7F5F2}
 ::-webkit-scrollbar-thumb:hover{background:#3A3A3A}
+/* Bouton transparent (hero) */
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.btn.ghost i{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.85)}
+.btn.ghost:hover{background:#fff;color:var(--n);border-color:#fff}
+.btn.ghost:hover i{background:var(--n);color:#fff;border-color:var(--n)}
+.hero .acts{gap:12px}
