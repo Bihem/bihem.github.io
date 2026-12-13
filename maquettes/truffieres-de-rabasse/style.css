@@ -1046,3 +1046,6 @@ body.menu-on .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45de
 
 /* v65 · Icônes décoratives (engagements, réassurance) : pas d'effet au survol */
 span.icb.fill:hover,a:not(:hover)>span.icb.fill:hover{background:var(--n)!important;color:#fff!important;border-color:var(--n)!important}
+
+/* v66 · Bouton Boutique de l’en-tête plus long */
+.nav .d .btn.sm{padding-left:30px;padding-right:30px}
