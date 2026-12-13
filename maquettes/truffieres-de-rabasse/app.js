@@ -499,7 +499,8 @@ majMbar();
     }
     if (io) io.disconnect();
     io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { const g = en.target.closest('.gam'); (g ? [...g.querySelectorAll('.a-p')] : [en.target]).forEach((t) => { t.classList.add('vu'); io.unobserve(t); }); } }), { rootMargin: '0px 0px -8% 0px' });
-    cibles.forEach((e) => io.observe(e));
+    const entree = document.querySelector('.rideau') ? 900 : 60;
+    cibles.forEach((e) => { if (e.closest('.hero, .ph2')) setTimeout(() => e.classList.add('vu'), entree); else io.observe(e); });
     parallaxe();
   };
 
