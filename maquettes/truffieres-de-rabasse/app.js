@@ -61,7 +61,7 @@ function toast(msg) {
 /* ---------- Gabarits communs ---------- */
 const LINKS = [['La truffe', '#/la-truffe'], ['Les usages', '#/les-usages'], ['À propos', '#/a-propos'], ['Recettes', '#/recettes'], ['Contact', '#/contact']];
 const logo = (w) => `<a class="logo${w ? ' w' : ''}" href="#/" aria-label="Truffières de Rabasse, accueil"><img src="${IMG.LOGO}" alt="Truffières de Rabasse"></a>`;
-const nav = (dark, act) => `<header class="nav${dark ? ' dark' : ''}">${logo(dark)}
+const nav = (dark, act) => `<header class="nav${dark ? ' ovl' : ''}">${logo(dark)}
 <nav>${LINKS.map(([l, h]) => `<a href="${h}" class="${l === act ? 'on' : ''}">${l}</a>`).join('')}</nav>
 <div class="d"><a class="hide-m" aria-label="Rechercher" href="#/boutique">${I.search}</a><a class="hide-m" aria-label="Mon compte">${I.user}</a><a class="pan" href="#/panier" aria-label="Panier">${I.bag}<b>${totals().n}</b></a><a class="btn ${dark ? 'w' : 'n'} sm" href="#/boutique">Boutique</a><button class="burger" aria-label="Menu" data-a="menu">${I.menu}</button></div></header>
 <div class="mnav"><button class="x" data-a="menu">Fermer</button><a href="#/boutique">Boutique</a>${LINKS.map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</div>`;

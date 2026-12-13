@@ -35,14 +35,14 @@ h1,h2,h3,h4{font-family:'Bodoni Moda',serif;font-weight:400;letter-spacing:-.015
 
 /* Navigation */
 .nav{display:grid;grid-template-columns:200px 1fr auto;align-items:center;padding:22px var(--px);font-size:14px;font-weight:500;position:relative;z-index:20}
-.nav.dark{position:absolute;top:0;left:0;right:0;color:var(--bl)}
+.nav.ovl{position:absolute;top:0;left:0;right:0;color:var(--bl)}
 .nav nav{display:flex;gap:30px;justify-content:center}
 .nav nav a{padding-bottom:3px;border-bottom:1px solid transparent}
 .nav nav a.on,.nav nav a:hover{border-color:currentColor}
 .nav .d{display:flex;gap:20px;align-items:center}
 .nav .pan{position:relative;display:flex}
 .nav .pan b{position:absolute;top:-7px;right:-9px;font-size:10px;background:var(--n);color:var(--bl);width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.nav.dark .pan b{background:var(--bl);color:var(--n)}
+.nav.ovl .pan b{background:var(--bl);color:var(--n)}
 .burger{display:none}
 .mnav{display:none}
 
@@ -357,7 +357,7 @@ h1,h2,h3,h4{font-family:'Bodoni Moda',serif;font-weight:400;letter-spacing:-.015
   .fp{grid-template-columns:1fr minmax(0,440px)}.fp .th{display:none}
 }
 @media (max-width:860px){
-  .nav,.nav.dark{grid-template-columns:1fr auto}
+  .nav,.nav.ovl{grid-template-columns:1fr auto}
   .nav nav,.nav .d .btn,.nav .d .hide-m{display:none}
   .burger{display:flex}
   .mnav.on{display:flex;flex-direction:column;position:fixed;inset:0;background:var(--n);color:#fff;z-index:50;padding:90px 28px;gap:18px;font-family:'Bodoni Moda';font-size:32px}
