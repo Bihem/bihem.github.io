@@ -752,3 +752,12 @@ body.sc .nav.ovl{background:rgba(255,255,255,.97);color:var(--n);box-shadow:0 1p
 body.sc .nav.ovl .logo img{filter:brightness(0)}
 .nav{transition:background-color .5s,color .5s,box-shadow .4s}
 @media (min-width:861px){.hero{height:max(760px,100vh);max-height:900px;min-height:760px}}
+/* Barre premium : descend du haut au défilement, remonte et disparaît en revenant en haut */
+.nav.ovl{transition:color .3s}
+body.sc .nav.ovl{transition:none;animation:navIn .75s cubic-bezier(.22,1,.36,1) both}
+body.sc.navout .nav.ovl{animation:navOut .48s cubic-bezier(.55,0,.75,.2) both}
+body.navback .nav.ovl{animation:navBack .5s ease both}
+@keyframes navIn{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+@keyframes navOut{from{transform:translateY(0)}to{transform:translateY(-100%)}}
+@keyframes navBack{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){body.sc .nav.ovl,body.sc.navout .nav.ovl,body.navback .nav.ovl{animation:none}}

@@ -359,7 +359,23 @@ const majHaut = () => haut && haut.classList.toggle('on', scrollY > 600);
 window.addEventListener('scroll', majHaut, { passive: true }); majHaut();
 haut && haut.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 /* En-tête fixe : bascule en blanc dès qu'on défile */
-const majNav = () => document.body.classList.toggle('sc', scrollY > 40);
+const NAV_SEUIL = 160;
+let navMinuteur;
+const majNav = () => {
+  const b = document.body, ovl = !!document.querySelector('.nav.ovl');
+  if (!ovl) { b.classList.remove('navout', 'navback'); b.classList.toggle('sc', scrollY > 40); return; }
+  const veut = scrollY > NAV_SEUIL;
+  if (veut && (!b.classList.contains('sc') || b.classList.contains('navout'))) {
+    clearTimeout(navMinuteur); b.classList.remove('navout', 'navback'); b.classList.add('sc');
+  } else if (!veut && b.classList.contains('sc') && !b.classList.contains('navout')) {
+    b.classList.add('navout');
+    navMinuteur = setTimeout(() => {
+      if (scrollY <= NAV_SEUIL) { b.classList.remove('sc', 'navout'); b.classList.add('navback'); navMinuteur = setTimeout(() => b.classList.remove('navback'), 500); }
+      else b.classList.remove('navout');
+    }, 480);
+  }
+};
+window.addEventListener('hashchange', () => { clearTimeout(navMinuteur); document.body.classList.remove('sc', 'navout', 'navback'); setTimeout(majNav, 0); });
 window.addEventListener('scroll', majNav, { passive: true }); majNav();
 /* Hauteur réelle de l'en-tête, pour décaler la page */
 const majNavh = () => { const n = document.querySelector('header.nav'); document.body.classList.toggle('ovlp', !!document.querySelector('.nav.ovl')); if (n) document.documentElement.style.setProperty('--navh', n.offsetHeight + 'px'); };
