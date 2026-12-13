@@ -470,3 +470,9 @@ body,#app{background:#fff}
 .chefb .facts span{color:#A7A099}
 .chefb .ins{border-color:var(--n)}
 .chefb .btn.n{background:var(--bl);color:var(--n)}.chefb .btn.n i{background:var(--n);color:var(--bl)}
+/* Survol des cartes : pas d'ombre ni de cadre, seule la photo réagit */
+.pc,.pc:hover{box-shadow:none!important;border:0!important;background:none!important}
+.pc .im{background:#fff}
+.pc:hover .im img{transform:scale(1.035)}
+.pc:hover h4{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.pc .im img.b3{filter:brightness(1.1) contrast(1.04)}
