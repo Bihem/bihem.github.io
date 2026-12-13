@@ -977,7 +977,8 @@ body.menu-on .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45de
 
 /* Trois gammes : titres alignés même si le sous-titre passe sur deux lignes */
 @media (max-width:1100px){.gam .c>div span{display:block;min-height:2lh}}
-@media (max-width:600px){.gam .rd{display:none}.gam h3{font-size:20px!important;white-space:nowrap}}
+@media (max-width:1100px){.gam .rd{display:none}.gam h3{font-size:20px!important;white-space:nowrap}}
+@media (max-width:960px){.foot .leg a{padding:8px 0}}
 
 /* Zones tactiles d'au moins 44 px */
 .nav .pan,.nav .d>a:not(.btn),.burger{position:relative}
@@ -1032,3 +1033,4 @@ body.menu-on .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45de
 @media (prefers-reduced-motion:reduce){.mbuy,.mbuy.on{transition:opacity .2s,visibility 0s}}
 
 @media (max-width:440px){.buy .bp{display:none}}
+@media (min-width:861px) and (max-width:1320px){.bar .ch{gap:4px 18px}}
