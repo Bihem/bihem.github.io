@@ -66,14 +66,14 @@ const LINKS = [['La truffe', '#/la-truffe'], ['Les usages', '#/les-usages'], ['�
 const logo = (w) => `<a class="logo${w ? ' w' : ''}" href="#/" aria-label="Truffières de Rabasse, accueil"><img src="${IMG.LOGO}" alt="Truffières de Rabasse"></a>`;
 const nav = (dark, act) => `<header class="nav${dark ? ' ovl' : ''}">${logo(dark)}
 <nav>${LINKS.map(([l, h]) => `<a href="${h}" class="${l === act ? 'on' : ''}">${l}</a>`).join('')}</nav>
-<div class="d"><a class="hide-m" aria-label="Rechercher" href="#/boutique">${I.search}</a><a class="hide-m" aria-label="Mon compte">${I.user}</a><a class="pan" href="#/panier" aria-label="Panier">${I.bag}<b>${totals().n}</b></a><a class="btn ${dark ? 'w' : 'n'} sm" href="#/boutique">Boutique</a><button class="burger" aria-label="Menu" data-a="menu">${I.menu}</button></div></header>
+<div class="d"><a class="hide-m" aria-label="Nous trouver sur la carte" title="Nous trouver" href="#/contact/carte">${I.pin}</a><a class="hide-m" aria-label="Mon compte">${I.user}</a><a class="pan" href="#/panier" aria-label="Panier">${I.bag}<b>${totals().n}</b></a><a class="btn ${dark ? 'w' : 'n'} sm" href="#/boutique">Boutique</a><button class="burger" aria-label="Menu" data-a="menu">${I.menu}</button></div></header>
 <div class="mnav"><button class="x" data-a="menu">Fermer</button><a href="#/boutique">Boutique</a>${LINKS.map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</div>`;
 const club = `<section class="club"><div><div class="ey">Le club des amateurs</div><h2>Recettes du chef et ouverture des récoltes</h2><p>Une lettre par mois, rien de plus. Désinscription en un clic.</p></div>
 <form data-a="club"><input type="email" required placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail"><button class="btn n" style="padding:6px 6px 6px 22px">S’inscrire <i>${I.arrow}</i></button></form></section>`;
 const foot = `<section class="reasw"><div class="reas">${[['truck', 'Livraison offerte', 'dès 75 € d’achat'], ['lock', 'Paiement sécurisé', 'carte bancaire ou PayPal'], ['check', 'Certifié IFS Food', 'sécurité et qualité'], ['award', 'Depuis 1996', 'truffe de Provence']].map(([k, t, p]) => `<div>${icb(k, false, true)}<p><b>${t}</b><span>${p}</span></p></div>`).join('')}</div></section>
 <footer class="foot">
 <div class="c"><div>${logo(true)}<p style="margin:18px 0 18px;max-width:30ch">Expert de la truffe en Provence depuis 1996.</p>
-<div class="soc"><a class="icb dk" href="tel:+33490020120" aria-label="Appeler le 04 90 02 01 20" title="04 90 02 01 20">${I.phone}</a><a class="icb dk" href="mailto:contact@truffieresderabasse.com" aria-label="Écrire à contact@truffieresderabasse.com" title="contact@truffieresderabasse.com">${I.mail}</a><a class="icb dk" href="#/contact" aria-label="Nous trouver, Vaucluse" title="Vaucluse, Provence">${I.pin}</a></div></div>
+<div class="soc"><a class="icb dk" href="tel:+33490020120" aria-label="Appeler le 04 90 02 01 20" title="04 90 02 01 20">${I.phone}</a><a class="icb dk" href="mailto:contact@truffieresderabasse.com" aria-label="Écrire à contact@truffieresderabasse.com" title="contact@truffieresderabasse.com">${I.mail}</a><a class="icb dk" href="#/contact/carte" aria-label="Nous trouver sur la carte" title="140 impasse les Archers, 84130 Morières-lès-Avignon">${I.pin}</a></div></div>
 <div><h5>Boutique</h5><a href="#/boutique/fraiche">Truffe fraîche</a><a href="#/boutique/verrine">Truffes en verrine</a><a href="#/boutique/condiments">Huiles et condiments</a><a href="#/boutique/coffrets">Coffrets cadeaux</a></div>
 <div><h5>La maison</h5><a href="#/a-propos">Notre histoire</a><a href="#/a-propos">Le chef</a><a href="#/la-truffe">Notre terroir</a><a href="#/recettes">Recettes</a><a href="#/journal">Journal</a></div>
 <div><h5>Service client</h5><a href="#/contact">Livraison et retours</a><a href="#/les-usages">Espace professionnel</a><a href="#/contact">Contact</a><a>Mon compte</a></div></div>
@@ -147,11 +147,14 @@ R['recettes'] = () => page(true, 'Recettes', `
 R['contact'] = () => page(false, 'Contact', `
 <section class="ph2" style="min-height:420px"><img src="${IMG.CONTACT}" alt=""><div class="t"><div class="fil"><a href="#/">Accueil</a> / Contact</div><div class="ey">Nous contacter</div><h1>Du ramassage à l’assiette, il n’y a qu’un pas</h1></div></section>
 <section class="ct"><div class="co"><div class="ey" style="color:#A3A3A3">Où nous trouver ?</div><h2>Au cœur du Vaucluse</h2><p>L’entreprise est située dans le berceau séculaire du diamant noir de Provence, là où se tiennent les plus importants marchés aux truffes de France, à Carpentras et Richerenches, non loin de la ville d’Avignon où officie Christian Étienne.</p>
-<a class="l" href="tel:+33490020120">${icb('phone', true)}<p><span>Téléphone</span>04 90 02 01 20</p></a><a class="l" href="mailto:contact@truffieresderabasse.com">${icb('mail', true)}<p><span>E-mail</span>contact@truffieresderabasse.com</p></a><div class="im"><img src="${IMG.TRUFFIERE}" alt="" loading="lazy"></div></div>
+<a class="l" href="tel:+33490020120">${icb('phone', true)}<p><span>Téléphone</span>04 90 02 01 20</p></a><a class="l" href="mailto:contact@truffieresderabasse.com">${icb('mail', true)}<p><span>E-mail</span>contact@truffieresderabasse.com</p></a><a class="l" href="#/contact/carte">${icb('pin', true)}<p><span>Adresse</span>140 impasse les Archers, 84130 Morières-lès-Avignon</p></a><div class="im"><img src="${IMG.TRUFFIERE}" alt="" loading="lazy"></div></div>
 <div class="box" style="margin:0;padding:40px"><h2 style="font-size:34px">Écrivez-nous</h2><p style="color:var(--tx);margin:6px 0 20px">Particulier ou professionnel, nous vous répondons rapidement.</p>
 <div class="sujets" data-a="seg">${['Une commande', 'Espace professionnel', 'Export', 'Autre demande'].map((s, i) => `<button type="button" class="${i ? '' : 'on'}">${s}</button>`).join('')}</div>
 <form data-a="form" data-msg="Merci, votre message a bien été envoyé. Nous vous répondons rapidement."><div class="r2"><label class="fld"><span>Nom</span><input required></label><label class="fld"><span>E-mail</span><input type="email" required></label></div><div class="r2"><label class="fld"><span>Téléphone</span><input type="tel"></label><label class="fld"><span>Objet</span><input></label></div><label class="fld"><span>Message</span><textarea required></textarea></label><label class="chk"><input type="checkbox" required>J’accepte que mes données soient utilisées pour répondre à ma demande.</label><button class="btn n" style="margin-top:10px">Envoyer le message <i>${I.arrow}</i></button></form></div></section>
-<section class="sec" style="padding-top:20px"><div class="trio" style="margin-top:0">${[['Particuliers', 'Une question sur une commande, la livraison réfrigérée ou la conservation de vos truffes.'], ['Restaurants et épiceries', 'Formats professionnels, tarifs, truffe fraîche et aides culinaires.'], ['Industriels et export', 'Produits alimentaires intermédiaires et marque de distributeur.']].map(([t, p]) => `<div><h3>${t}</h3><p>${p}</p></div>`).join('')}</div></section>`);
+<section class="sec" style="padding-top:20px"><div class="trio" style="margin-top:0">${[['Particuliers', 'Une question sur une commande, la livraison réfrigérée ou la conservation de vos truffes.'], ['Restaurants et épiceries', 'Formats professionnels, tarifs, truffe fraîche et aides culinaires.'], ['Industriels et export', 'Produits alimentaires intermédiaires et marque de distributeur.']].map(([t, p]) => `<div><h3>${t}</h3><p>${p}</p></div>`).join('')}</div></section>
+<section class="sec carte" id="carte"><div class="tete"><div><div class="ey">Nous trouver</div><h2>Morières-lès-Avignon, Vaucluse</h2></div><p>140 impasse les Archers, 84130 Morières-lès-Avignon. À quelques minutes d’Avignon, entre les marchés aux truffes de Carpentras et de Richerenches.</p></div>
+<div class="map"><iframe title="Carte : Truffières de Rabasse, Morières-lès-Avignon" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=140+impasse+les+Archers,+84130+Mori%C3%A8res-l%C3%A8s-Avignon&z=15&output=embed"></iframe></div>
+<div class="mapa">${btn('Itinéraire', 'https://www.google.com/maps/dir/?api=1&destination=140+impasse+les+Archers+84130+Morieres-les-Avignon', 'n', 'target="_blank" rel="noopener"')}</div></section>`);
 
 
 /* Journal (blog) : guides vers les contenus du site + annonces réelles publiées sur le blog */
@@ -299,7 +302,8 @@ function render() {
   document.title = (r === 'produit' && P[arg] ? P[arg].nm : TITLES[r] || TITLES['']) + ' | Truffières de Rabasse';
   if (r === 'boutique' && arg && render.scroll !== false) { /* catégorie : on remonte en haut de liste */ }
 }
-window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); goCarte(); });
+function goCarte() { if (location.hash === '#/contact/carte') setTimeout(() => { const c = document.getElementById('carte'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
 
 /* ---------- Interactions ---------- */
 document.addEventListener('click', (e) => {
@@ -347,3 +351,4 @@ document.addEventListener('submit', (e) => {
 });
 
 render();
+goCarte();
