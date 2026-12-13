@@ -1365,3 +1365,10 @@ h1,h2,.gam h3,.engag .lst h3{text-wrap:balance}
   .chefb .facts span{font-size:14px!important;margin:0}
   .engag .big::after{background:linear-gradient(0deg,rgba(14,14,14,.9) 0%,rgba(14,14,14,.6) 55%,rgba(14,14,14,.25) 100%)!important}
 }
+/* Bouton Boutique (hero) : balayage par position plutôt que par taille, aucun filet noir au repos */
+.nav.ovl .d .btn.w{background-size:100% 100%!important;background-position:-160px 0!important;transition:background-position .95s cubic-bezier(.77,0,.18,1),color .5s cubic-bezier(.4,0,.2,1),border-color .6s,box-shadow .5s var(--ease),translate .5s var(--ease)!important}
+body.sc .nav.ovl .d .btn.w{background-position:0 0!important}
+@media (hover:hover) and (pointer:fine){
+  body:not(.sc) .nav.ovl .d .btn.w:hover{background-size:100% 100%!important;background-position:0 0!important}
+  body.sc .nav.ovl .d .btn.w:hover{background-size:100% 100%!important;background-position:160px 0!important}
+}
