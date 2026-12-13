@@ -600,3 +600,47 @@ html,body{overflow-x:clip}
   .ct .co p{overflow-wrap:anywhere}
   .btn{max-width:100%}
 }
+@media (max-width:860px){
+  .hero{height:auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 24px}
+  .hero .t{position:relative;z-index:3;left:auto;right:auto;bottom:auto;padding:0 var(--px)}
+  .hero h1{font-size:44px}
+  .hero p{font-size:16px;margin:16px 0 24px}
+  .hero .kpi{position:relative;z-index:3;left:auto;right:auto;bottom:auto;margin:40px var(--px) 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;padding-top:16px}
+  .hero .kpi b{font-size:17px}
+  .hero .kpi span{font-size:11.5px;line-height:1.4;display:block}
+  .proto{display:none}
+}
+@media (max-width:860px){
+  .club{grid-template-columns:1fr;gap:32px;padding:64px var(--px)}
+  .club h2{max-width:none;font-size:30px}
+  .club form{padding-left:20px}
+  .facts{grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .facts b{font-size:16px}
+  .pros{grid-template-columns:1fr;gap:24px}
+  .foot .c{gap:32px}
+  .foot .b{gap:16px}
+  .engag{gap:16px}
+  .engag .big .t{left:24px;right:24px;bottom:24px}
+  .engag .big{min-height:480px}
+  .engag .lst{padding:24px}
+  .chefb .t,.split .t{padding:48px var(--px)}
+  .sec{padding-top:80px}
+  .split,.chefb,.dark,.engag{margin-top:80px}
+  .dark{padding:64px var(--px)}
+  .tete{margin-bottom:24px;gap:16px}
+}
+.lat,.fp .lat{font-family:Inter,system-ui,sans-serif!important;font-style:normal!important}
+@media (max-width:860px){
+  .fp .main{position:relative!important;height:360px}
+  .fp .main img{padding:32px}
+  .lbl{flex-wrap:wrap;gap:4px 12px}
+  .bar{flex-direction:column;align-items:stretch;gap:12px;padding:12px var(--px)}
+  .bar .ch{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:24px;margin:0 calc(var(--px)*-1);padding:0 var(--px)}
+  .bar .ch::-webkit-scrollbar{display:none}
+  .bar .ch button{white-space:nowrap;flex:none}
+  .bar .tri{align-self:flex-end}
+  .bh{padding:40px var(--px) 24px;gap:16px}
+  .bh .liv{gap:8px 16px}
+  .feat{margin:32px var(--px) 0}
+  .grp{padding-top:56px}
+}
