@@ -659,3 +659,19 @@ html,body{overflow-x:clip}
 .rse div{padding:24px 20px}
 .lab>div{align-items:center}
 @media (min-width:861px) and (max-width:1100px){.rse{grid-template-columns:repeat(3,1fr)}.foot .reas{grid-template-columns:1fr 1fr}.jg{grid-template-columns:1fr 1fr}}
+/* ---- Newsletter et garanties en blanc : le noir commence au pied de page (logo) ---- */
+.club{background:#fff!important;color:var(--n);border-top:1px solid var(--bd)!important;margin-top:112px}
+.club .ey{color:var(--n)}
+.club p{color:var(--n)}
+.club form{border-color:#D6D6D6}
+.club input{color:var(--n)}
+.club input::placeholder{color:#8A8A8A}
+.club .btn.n:hover{background:#fff;color:var(--n);border-color:var(--n)}
+.dark+.club,.split.dk+.club,.chefb+.club{margin-top:0;border-top:0!important}
+.reasw{background:#fff;padding:0 var(--px)}
+.reasw .reas{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:40px 0 56px;border-top:1px solid var(--bd)}
+.reasw .reas div{display:flex;gap:16px;align-items:center}
+.reasw .reas b{display:block;color:var(--n);font-weight:500;font-size:14.5px}
+.reasw .reas span{font-size:13px;color:var(--n)}
+.foot,.club+.foot{padding-top:72px}
+@media (max-width:860px){.reasw .reas{grid-template-columns:1fr 1fr;gap:24px 16px;padding:32px 0 48px}.club{margin-top:80px}}
