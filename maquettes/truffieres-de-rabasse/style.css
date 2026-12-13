@@ -748,3 +748,5 @@ body.sc .bar{top:72px}
 body[data-r="livraison"] #app,body[data-r="paiement"] #app,body[data-r="confirmation"] #app{padding-top:0}
 .bar{top:var(--navh,84px)!important}
 .mnav{z-index:90}
+body.sc .nav{padding-top:22px;padding-bottom:22px}
+.nav{transition:box-shadow .3s}
