@@ -45,7 +45,7 @@ const totals = () => {
   const ship = sub >= 7500 || sub === 0 ? 0 : 990;
   return { sub, ship, tot: sub + ship, n: cart.reduce((a, l) => a + l.q, 0) };
 };
-const saveCart = () => { store.set('cart', cart); const b = $('.pan b'); if (b) b.textContent = totals().n; };
+const saveCart = () => { store.set('cart', cart); const b = $('.pan b'); if (b) b.textContent = totals().n; const m = document.querySelector('.mbar-n'); if (m) m.textContent = totals().n; };
 function addToCart(id, q = 1, w) {
   const key = id + (w ? '-' + w : '');
   const l = cart.find((x) => x.key === key);
@@ -66,8 +66,8 @@ const LINKS = [['La truffe', '#/la-truffe'], ['Les usages', '#/les-usages'], ['�
 const logo = (w) => `<a class="logo${w ? ' w' : ''}" href="#/" aria-label="Truffières de Rabasse, accueil"><img src="${IMG.LOGO}" alt="Truffières de Rabasse"></a>`;
 const nav = (dark, act) => `<header class="nav${dark ? ' ovl' : ''}">${logo(dark)}
 <nav>${LINKS.map(([l, h]) => `<a href="${h}" class="${l === act ? 'on' : ''}">${l}</a>`).join('')}</nav>
-<div class="d"><a class="hide-m" aria-label="Nous trouver sur la carte" title="Nous trouver" href="#/contact/carte">${I.pin}</a><a class="hide-m" aria-label="Mon compte">${I.user}</a><a class="pan" href="#/panier" aria-label="Panier">${I.bag}<b>${totals().n}</b></a><a class="btn ${dark ? 'w' : 'n'} sm" href="#/boutique">Boutique</a><button class="burger" aria-label="Menu" data-a="menu">${I.menu}</button></div></header>
-<div class="mnav"><button class="x" data-a="menu">Fermer</button><a href="#/boutique">Boutique</a>${LINKS.map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</div>`;
+<div class="d"><a class="hide-m" aria-label="Nous trouver sur la carte" title="Nous trouver" href="#/contact/carte">${I.pin}</a><a class="hide-m" aria-label="Mon compte">${I.user}</a><a class="pan" href="#/panier" aria-label="Panier">${I.bag}<b>${totals().n}</b></a><a class="btn ${dark ? 'w' : 'n'} sm" href="#/boutique">Boutique</a><button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mnav" data-a="menu"><span></span><span></span><span></span></button></div></header>
+<div class="mnav" id="mnav"><a href="#/boutique">Boutique</a>${LINKS.map(([l, h]) => `<a href="${h}" class="${l === act ? 'on' : ''}">${l}</a>`).join('')}<div class="mnav-b"><a class="icb" href="tel:+33490020120" aria-label="Appeler">${I.phone}</a><a class="icb" href="mailto:contact@truffieresderabasse.com" aria-label="Écrire">${I.mail}</a><a class="icb" href="#/contact/carte" aria-label="Nous trouver">${I.pin}</a></div></div>`;
 const club = `<section class="club"><div><div class="ey">Le club des amateurs</div><h2>Recettes du chef et ouverture des récoltes</h2><p>Tests produits, expériences culinaires, astuces de professionnels et bien d’autres surprises.</p></div>
 <form data-a="club"><input type="email" required placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail"><button class="btn n" style="padding:6px 6px 6px 22px">S’inscrire <i>${I.arrow}</i></button></form></section>`;
 const foot = `<section class="reasw"><div class="reas">${[['truck', 'Livraison offerte', 'dès 75 € d’achat'], ['lock', 'Paiement sécurisé', 'carte bancaire ou PayPal'], ['check', 'Certifié IFS Food', 'sécurité et qualité'], ['award', 'Depuis 1996', 'truffe de Provence']].map(([k, t, p]) => `<div>${icb(k, false, true)}<p><b>${t}</b><span>${p}</span></p></div>`).join('')}</div></section>
@@ -313,7 +313,7 @@ document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-a]'); if (!a) return;
   const d = a.dataset, act = d.a;
   const keep = () => { const y = scrollY; render(); scrollTo(0, y); };
-  if (act === 'menu') { $('.mnav').classList.toggle('on'); }
+  if (act === 'menu') { const on = $('.mnav').classList.toggle('on'); document.body.classList.toggle('menu-on', on); a.setAttribute('aria-expanded', on); a.setAttribute('aria-label', on ? 'Fermer le menu' : 'Ouvrir le menu'); }
   else if (act === 'add') { addToCart(d.id); }
   else if (act === 'fav') { fav = fav.includes(d.id) ? fav.filter((x) => x !== d.id) : [...fav, d.id]; store.set('fav', fav); a.classList.toggle('on'); }
   else if (act === 'gal') { gal = +d.i; keep(); }
@@ -396,3 +396,19 @@ window.addEventListener('scroll', majNav, { passive: true }); majNav();
 /* Hauteur réelle de l'en-tête, pour décaler la page */
 const majNavh = () => { const n = document.querySelector('header.nav'); document.body.classList.toggle('ovlp', !!document.querySelector('.nav.ovl')); if (n) document.documentElement.style.setProperty('--navh', n.offsetHeight + 'px'); };
 window.addEventListener('resize', majNavh); window.addEventListener('hashchange', () => setTimeout(majNavh, 0)); window.addEventListener('scroll', majNavh, { passive: true }); majNavh();
+
+/* Mobile façon abazdeco.fr : barre d'actions en bas, menu fermé à chaque page */
+const mbar = document.createElement('div');
+mbar.className = 'mbar';
+mbar.innerHTML = `<a class="mbar-p" href="#/panier">${I.bag}Panier <span class="mbar-n">${totals().n}</span></a><a class="mbar-s" href="#/boutique">Boutique${I.arrow}</a>`;
+document.body.appendChild(mbar);
+const majMbar = () => {
+  const r = location.hash.replace(/^#\/?/, '').split('/')[0];
+  const exclu = ['panier', 'livraison', 'paiement', 'confirmation', 'produit'].includes(r);
+  const f = document.querySelector('.foot');
+  const pres = f && f.getBoundingClientRect().top < innerHeight - 40;
+  mbar.classList.toggle('on', !exclu && scrollY > 240 && !pres);
+};
+window.addEventListener('scroll', majMbar, { passive: true });
+window.addEventListener('hashchange', () => { document.body.classList.remove('menu-on'); setTimeout(majMbar, 50); });
+majMbar();
