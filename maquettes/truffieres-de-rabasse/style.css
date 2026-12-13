@@ -1073,51 +1073,132 @@ body.menu-on .mbuy{opacity:0!important;pointer-events:none}}
 .hero .kpi b{font-weight:400!important;letter-spacing:-.01em}
 @media (min-width:961px){.hero .kpi b{font-size:22px!important}}
 
-/* ===== v71 · Animations premium (façon abazdeco.fr) ===== */
-:root{--ease:cubic-bezier(.16,1,.3,1);--ressort:cubic-bezier(.22,1.28,.36,1)}
-/* Titres : révélation par masque */
-.a-t .rl{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
-.a-t .rl>span{display:block;transform:translateY(105%);transition:transform 1.2s var(--ease);transition-delay:var(--d,0s)}
-.a-t.vu .rl>span{transform:none}
-/* Apparitions en fondu (propriété « translate » : n'interfère pas avec les survols) */
-.a-a{opacity:0;translate:0 24px;transition:opacity 1.1s var(--ease),translate 1.1s var(--ease);transition-delay:var(--d,0s)}
+/* ===== v74 · Mouvement premium : défilement fluide, transitions de page, entrées orchestrées, survols et boutons magnétiques ===== */
+:root{--ease:cubic-bezier(.16,1,.3,1);--ressort:cubic-bezier(.22,1.28,.36,1);--doux:cubic-bezier(.65,0,.35,1)}
+/* Défilement fluide (Lenis) */
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:clip}
+.lenis.lenis-smooth iframe{pointer-events:none}
+
+/* Transition native entre les pages */
+@view-transition{navigation:auto}
+.nav{view-transition-name:entete}
+::view-transition-old(root){animation:vt-sort .35s var(--doux) both}
+::view-transition-new(root){animation:vt-entre .7s var(--ease) both}
+@keyframes vt-sort{to{opacity:0;transform:translateY(-14px);filter:blur(4px)}}
+@keyframes vt-entre{from{opacity:0;transform:translateY(22px);filter:blur(6px)}}
+
+/* Titres du hero et titres posés sur une photo : sortent par le bas, derrière un masque */
+.a-bas .rl{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.a-bas .rl>span{display:block;transform:translateY(108%) rotate(2deg);transform-origin:0 100%;transition:transform 1.3s var(--ease);transition-delay:var(--d,0s)}
+.a-bas.vu .rl>span{transform:none}
+/* Autres titres : arrivent par la gauche, avec une mise au point */
+.a-gauche{opacity:0;translate:-64px 0;filter:blur(8px);transition:opacity 1.1s var(--ease),translate 1.3s var(--ease),filter 1.1s var(--ease);transition-delay:var(--d,0s)}
+.a-gauche.vu{opacity:1;translate:none;filter:none}
+/* Textes et blocs : fondu vers le haut */
+.a-a{opacity:0;translate:0 28px;transition:opacity 1.1s var(--ease),translate 1.1s var(--ease);transition-delay:var(--d,0s)}
 .a-a.vu{opacity:1;translate:none}
-/* Photos : rideau de bas en haut + léger zoom arrière */
-.a-p{clip-path:inset(100% 0 0 0);transition:clip-path 1.4s var(--ease);transition-delay:var(--d,0s)}
-.a-p.vu{clip-path:inset(0 0 0 0 round var(--r,0px))}
-.a-p img{scale:1.12;transition:scale 2s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0s)}
+/* Icônes : arrivent une par une, avec un rebond */
+.a-i{opacity:0;scale:.35;rotate:-30deg;transition:opacity .6s var(--ease),scale .95s var(--ressort),rotate .95s var(--ressort);transition-delay:var(--d,0s)}
+.a-i.vu{opacity:1;scale:1;rotate:none}
+/* Photos : mise au point et léger zoom arrière (plus de rideau) */
+.a-p{opacity:0;filter:blur(14px);transition:opacity 1.2s var(--ease),filter 1.4s var(--ease);transition-delay:var(--d,0s)}
+.a-p.vu{opacity:1;filter:none}
+.a-p img{scale:1.14;transition:scale 2.2s var(--ease),transform 1.2s var(--ease);transition-delay:var(--d,0s)}
 .a-p.vu img{scale:1}
-.gam a.a-p,.engag .big.a-p{--r:14px}.rgrid .im.a-p,.jg .im.a-p,.jf .im.a-p{--r:12px}
-/* Grandes images : zoom d'ouverture puis parallaxe douce */
-.a-x{translate:0 var(--py,0px);scale:1.1;transition:scale 2.4s var(--ease)}
-.hero>img.a-x,.ph2>img.a-x{animation:ouverture 2.4s var(--ease) both}
-@keyframes ouverture{from{scale:1.2;opacity:.4}to{scale:1.1;opacity:1}}
-.a-p .a-x{transition:scale 2s var(--ease)}
-.a-p:not(.vu) .a-x{scale:1.22}
-@media (max-width:960px){.a-x{translate:none;scale:1}.hero>img.a-x,.ph2>img.a-x{animation:ouverture-m 2s var(--ease) both}.a-p:not(.vu) .a-x{scale:1.12}}
-@keyframes ouverture-m{from{scale:1.12;opacity:.4}to{scale:1;opacity:1}}
-/* Mise à jour sur place (quantité, poids…) : aucune animation */
-.anim-instant .a-t .rl>span,.anim-instant .a-a,.anim-instant .a-p,.anim-instant .a-p img{transition:none!important}
+/* Grandes images : zoom d'ouverture puis parallaxe */
+.a-x{translate:0 var(--py,0px);scale:1.1}
+.hero>img.a-x,.ph2>img.a-x{animation:ouverture 2.6s var(--ease) both}
+@keyframes ouverture{from{scale:1.22;opacity:.3;filter:blur(10px)}to{scale:1.1;opacity:1;filter:none}}
+.a-p .a-x{transition:scale 2.2s var(--ease)}
+.a-p:not(.vu) .a-x{scale:1.24}
+@media (max-width:960px){.a-x{translate:none;scale:1}.hero>img.a-x,.ph2>img.a-x{animation:ouverture-m 2.2s var(--ease) both}.a-p:not(.vu) .a-x{scale:1.14}}
+@keyframes ouverture-m{from{scale:1.14;opacity:.3}to{scale:1;opacity:1}}
+/* Fin d'entrée : plus aucun délai, les survols répondent immédiatement */
+.fini{transition-delay:0s!important}.fini img,.fini .rl>span{transition-delay:0s!important}
+
+/* En-tête : liens qui descendent, icônes une par une, bouton Boutique par la droite */
+.a-nav .logo{opacity:0;translate:0 -14px;transition:opacity .9s var(--ease),translate .9s var(--ease)}
+.a-nav nav a{opacity:0;translate:0 -16px;transition:opacity .8s var(--ease),translate .9s var(--ease)}
+.a-nav .d>a:not(.btn){opacity:0;scale:.3;rotate:-30deg;transition:opacity .5s var(--ease),scale .9s var(--ressort),rotate .9s var(--ressort)}
+.a-nav .d .btn{opacity:0;translate:90px 0;transition:opacity .8s var(--ease) .75s,translate 1.1s var(--ressort) .75s}
+.a-nav nav a:nth-child(1){transition-delay:.15s}.a-nav nav a:nth-child(2){transition-delay:.22s}.a-nav nav a:nth-child(3){transition-delay:.29s}.a-nav nav a:nth-child(4){transition-delay:.36s}.a-nav nav a:nth-child(5){transition-delay:.43s}.a-nav nav a:nth-child(6){transition-delay:.5s}
+.a-nav .d>a:nth-child(1){transition-delay:.45s}.a-nav .d>a:nth-child(2){transition-delay:.57s}.a-nav .d>a:nth-child(3){transition-delay:.69s}
+.a-nav.vu .logo,.a-nav.vu nav a,.a-nav.vu .d>a,.a-nav.vu .d .btn{opacity:1;translate:none;scale:1;rotate:none}
+
+/* Mise à jour sur place (quantité, poids…) : rien ne bouge */
+.anim-instant .a-bas .rl>span,.anim-instant .a-gauche,.anim-instant .a-a,.anim-instant .a-i,.anim-instant .a-p,.anim-instant .a-p img{transition:none!important}
+
+/* ---- Survols : tout réagit (souris uniquement) ---- */
+@media (hover:hover) and (pointer:fine){
+  /* Boutons et icônes magnétiques */
+  .btn,.rd,.icb,.add,.hrt,.nav .pan,.nav .d>a,.haut,.burger{transition:background-color .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),box-shadow .5s var(--ease),transform .5s var(--ease),translate .5s var(--ease),opacity 1s var(--ease),scale .9s var(--ressort),rotate .9s var(--ressort),filter .8s var(--ease)}
+  .aim.aim{translate:var(--mx,0px) var(--my,0px)}
+  .btn:hover{box-shadow:0 18px 36px -16px rgba(14,14,14,.45)}
+  .btn i{transition:transform .5s var(--ressort),background-color .35s,color .35s}
+  .btn:hover i{transform:translateX(4px) rotate(-45deg)}
+  /* Liens de navigation : trait qui se dessine depuis la gauche */
+  .nav nav a{position:relative}
+  .nav nav a,.nav nav a:hover,.nav nav a.on{border-color:transparent!important}
+  .nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease)}
+  .nav nav a:hover::after,.nav nav a.on::after{transform:scaleX(1);transform-origin:left}
+  .nav .logo{transition:opacity .4s}.nav .logo:hover{opacity:.7}
+  /* Liens texte et pied de page */
+  .fil a,.foot .c a,.foot .leg a,.legal .leg-n a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .6s var(--ease),color .3s,translate .5s var(--ease)}
+  .fil a:hover,.foot .c a:hover,.foot .leg a:hover,.legal .leg-n a:hover{background-size:100% 1px}
+  .lk:hover{opacity:1}
+  .foot .c a:hover{translate:5px 0}
+  .lk svg{transition:transform .5s var(--ressort)}.lk:hover svg{transform:translateX(5px)}
+  /* Cartes produit : la carte se soulève, la photo s'approche */
+  .pc{transition:transform .7s var(--ease),opacity 1.1s var(--ease),translate 1.1s var(--ease)}
+  .pc:hover{transform:translateY(-6px)}
+  .pc .im{transition:box-shadow .7s var(--ease)}
+  .pc:hover .im{box-shadow:0 24px 40px -28px rgba(14,14,14,.45)}
+  .pc .im img{transition:transform 1.2s var(--ease)}
+  .pc:hover .im img{transform:scale(1.07)}
+  .pc .hrt:hover .ic{transform:scale(1.2)}.pc .hrt .ic{transition:transform .5s var(--ressort)}
+  /* Trois gammes : zoom, titre qui remonte, flèche qui pivote */
+  .gam a img{transition:transform 1.4s var(--ease),scale 2.2s var(--ease)!important}
+  .gam a:hover img{transform:scale(1.08)}
+  .gam .c>div{transition:transform .7s var(--ease)}
+  .gam a:hover .c>div{transform:translateY(-6px)}
+  .gam .rd .ic{transition:transform .6s var(--ressort)}
+  .gam a:hover .rd .ic{transform:rotate(-45deg)}
+  /* Photos : zoom lent au survol */
+  .chefb .im,.split .im,.us .im,.rgrid .im,.jg .im,.jf .im,.engag .big,.ct .co .im{overflow:hidden}
+  .chefb .im img,.split .im img,.us .im img,.rgrid .im img,.jg .im img,.jf .im img,.engag .big>img,.ct .co .im img{transition:transform 1.6s var(--ease),scale 2.2s var(--ease)}
+  .chefb .im:hover img,.split .im:hover img,.us .row:hover .im img,.rgrid a:hover .im img,.jg a:hover .im img,.jf:hover .im img,.engag .big:hover>img,.ct .co .im:hover img{transform:scale(1.06)}
+  .rgrid a h3,.jg a h3{transition:translate .6s var(--ease),opacity 1.1s var(--ease),filter 1.1s var(--ease)}
+  .rgrid a:hover h3,.jg a:hover h3{translate:6px 0}
+  /* Icônes : rebond et rotation au survol de leur ligne */
+  .icb{transition:transform .6s var(--ressort),background-color .35s,color .35s,opacity .6s,scale .95s var(--ressort),rotate .95s var(--ressort)}
+  .reas>div:hover .icb,.engag .lst>div:hover .icb,.ct .co .l:hover .icb,.foot .soc .icb:hover,.icb:hover{transform:scale(1.12) rotate(-10deg)}
+  .ass>div svg{transition:transform .6s var(--ressort)}.ass>div:hover svg{transform:scale(1.15) rotate(-8deg)}
+  .reas>div p,.engag .lst>div p{transition:translate .6s var(--ease),opacity 1.1s var(--ease)}
+  .reas>div:hover p,.engag .lst>div:hover p{translate:4px 0}
+  /* Sélecteurs de la fiche produit */
+  .wts button,.seg button,.opt{transition:transform .5s var(--ease),border-color .3s,background-color .3s,color .3s}
+  .wts button:hover,.seg button:hover{transform:translateY(-2px)}
+  .faq summary{transition:padding-left .5s var(--ease)}.faq summary:hover{padding-left:8px}
+  .bar .ch button{transition:color .3s,border-color .3s,translate .4s var(--ease)}
+  .bar .ch button:hover{translate:0 -2px}
+}
+
 /* Boutons flottants : apparition à ressort, disparition floutée */
-.haut{transition:opacity .45s var(--ease),transform .9s var(--ressort),filter .5s var(--ease),background-color .25s,color .25s!important;filter:blur(6px);transform:translateY(20px) scale(.85)}
+.haut{filter:blur(6px);transform:translateY(20px) scale(.85)}
 .haut.on{filter:none;transform:none}
 @media (max-width:960px){
   .mbar,.mbuy{filter:blur(8px);transition:transform .9s var(--ressort),opacity .45s var(--ease),filter .5s var(--ease),visibility 0s .9s!important}
   .mbar.on,.mbuy.on{filter:none;transition:transform .9s var(--ressort),opacity .45s var(--ease),filter .5s var(--ease),visibility 0s!important}
 }
-/* Rideau d'ouverture */
-.rideau{position:fixed;inset:0;z-index:200;background:#fff;display:grid;place-items:center;transition:opacity .9s var(--ease) .1s,visibility .9s}
-.rideau .mot{display:flex;flex-direction:column;align-items:center;gap:16px;opacity:0;transform:translateY(12px);animation:monte .9s var(--ease) .05s forwards}
-.rideau img{width:auto;height:58px;object-fit:contain;filter:brightness(0)}
-.rideau span{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#6B6B6B}
-.rideau.fin{opacity:0;visibility:hidden}
-@keyframes monte{to{opacity:1;transform:none}}
 /* Pied de page : crédit calé à droite (le bouton « remonter » s'efface en bas de page) */
 @media (min-width:961px){.foot .b{padding-right:0!important}}
+
 /* Accessibilité : aucun mouvement si l'utilisateur l'a demandé, ni dans le tunnel de commande */
-.anim-off .a-t .rl>span,.anim-off .a-a,.anim-off .a-p,.anim-off .a-p img,.anim-off .a-x{transition:none!important;animation:none!important;transform:none!important;translate:none!important;opacity:1!important;clip-path:none!important;scale:1!important}
+.anim-off .a-bas .rl>span,.anim-off .a-gauche,.anim-off .a-a,.anim-off .a-i,.anim-off .a-p,.anim-off .a-p img,.anim-off .a-x{transition:none!important;animation:none!important;transform:none!important;translate:none!important;opacity:1!important;filter:none!important;scale:1!important;rotate:none!important}
 @media (prefers-reduced-motion:reduce){
-  .a-t .rl>span,.a-a,.a-p,.a-p img,.a-x,.haut,.mbar,.mbuy{transition:none!important;animation:none!important;transform:none!important;translate:none!important;opacity:1!important;clip-path:none!important;scale:1!important;filter:none!important}
+  .a-bas .rl>span,.a-gauche,.a-a,.a-i,.a-p,.a-p img,.a-x,.a-nav *,.haut,.mbar,.mbuy{transition:none!important;animation:none!important;transform:none!important;translate:none!important;opacity:1!important;filter:none!important;scale:1!important;rotate:none!important}
   .haut:not(.on),.mbar:not(.on),.mbuy:not(.on){opacity:0!important}
-  .rideau{display:none}
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
 }

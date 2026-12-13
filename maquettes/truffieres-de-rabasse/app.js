@@ -317,8 +317,12 @@ function render() {
   if (window.animer) animer();
   if (r === 'boutique' && arg && render.scroll !== false) { /* catégorie : on remonte en haut de liste */ }
 }
-window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); goCarte(); });
-function goCarte() { if (location.hash === '#/contact/carte') setTimeout(() => { const c = document.getElementById('carte'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
+window.addEventListener('hashchange', () => {
+  const aller = () => { render(); if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true, force: true }); window.scrollTo(0, 0); goCarte(); };
+  /* Transition native entre les pages (View Transitions API), avec repli simple */
+  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(aller); else aller();
+});
+function goCarte() { if (location.hash === '#/contact/carte') setTimeout(() => { const c = document.getElementById('carte'); if (c) { if (window.__lenis) window.__lenis.scrollTo(c, { offset: -90 }); else c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 60); }
 
 /* ---------- Interactions ---------- */
 document.addEventListener('click', (e) => {
@@ -388,7 +392,7 @@ goCarte();
 const haut = document.querySelector('.haut');
 const majHaut = () => { if (!haut) return; const f = document.querySelector('.foot'); const pres = f && f.getBoundingClientRect().top < innerHeight - 80; haut.classList.toggle('on', scrollY > 600 && !pres); };
 window.addEventListener('scroll', majHaut, { passive: true }); majHaut();
-haut && haut.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+haut && haut.addEventListener('click', () => { if (window.__lenis) window.__lenis.scrollTo(0, { duration: 1.6 }); else window.scrollTo({ top: 0, behavior: 'smooth' }); });
 /* En-tête fixe : bascule en blanc dès qu'on défile */
 const NAV_SEUIL = 160;
 let navMinuteur;
@@ -451,21 +455,35 @@ window.addEventListener('hashchange', () => { document.body.classList.remove('me
 majMbar();
 
 
-/* ---------- Animations premium (inspirées d'abazdeco.fr) ----------
-   Titres révélés ligne par ligne, apparitions en fondu, photos dévoilées de bas en haut,
-   parallaxe douce sur les grandes images, rideau d'ouverture à la première visite. */
+/* ---------- Mouvement premium ----------
+   Défilement fluide (Lenis), transitions natives entre pages, titres révélés,
+   icônes qui arrivent une par une, boutons magnétiques et survols sur tout le site. */
 (() => {
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const souris = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const TUNNEL = ['panier', 'livraison', 'paiement', 'confirmation'];
-  const TITRES = 'h1, h2';
-  const APPARAIT = ['.ey', '.fil', '.hero p', '.ph2 p', '.acts', '.kpi>div', '.facts>div', '.stats>div', '.chefb .t p', '.chefb .btn', '.split .t>*:not(h2):not(.ey)',
-    '.tete .lk', '.intro2 p', '.intro2 .btn', '.pc', '.rgrid>a', '.jg>a', '.jf', '.trio>div', '.lab>div', '.rse>div', '.pros>*', '.steps4>*', '.var>*', '.faq details',
-    '.us .t>*:not(h2)', '.engag .big .t>*:not(h2):not(.ey)', '.engag .lst>div', '.engag .lst h3', '.reas>div', '.club p', '.club form', '.ct .co>*:not(h2)', '.ct form', '.news a',
-    '.legal p', '.fp .inf>*:not(h1)', '.fp .main', '.bar', '.feat .t>*', '.info>*', '.tl2>*', '.duo .t>*', '.chefc', '.foot .c>div'];
+  const route = () => location.hash.replace(/^#\/?/, '').split('/')[0];
+
+  /* 1. Défilement fluide, uniquement à la souris / au pavé tactile */
+  if (!calme && souris && window.Lenis) {
+    const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.95, anchors: false });
+    window.__lenis = lenis;
+    const boucle = (t) => { lenis.raf(t); requestAnimationFrame(boucle); };
+    requestAnimationFrame(boucle);
+    new MutationObserver(() => (document.body.classList.contains('menu-on') ? lenis.stop() : lenis.start())).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  /* 2. Ce qui s'anime, et comment */
+  const SUR_PHOTO = '.hero h1, .ph2 h1, .gam h3, .engag .big h2';               // titres posés sur une photo : arrivent par le bas
+  const TITRES = 'h1, h2, .trio h3, .rse h3, .lab h3, .steps4 h3, .engag .lst h3, .pros h3, .rgrid h3, .jg h3'; // les autres : arrivent par la gauche
+  const ICONES = '.icb, .ass svg, .note svg, .foot .soc a, .gam .rd, .lk svg';      // arrivent une par une
+  const APPARAIT = ['.ey', '.fil', '.hero p', '.ph2 p', '.acts .btn', '.kpi>div', '.facts>div', '.stats>div', '.chefb .t p', '.chefb .btn', '.split .t>*:not(h2):not(.ey)',
+    '.tete .lk', '.intro2 p', '.intro2 .btn', '.pc', '.rgrid small', '.rgrid p', '.jg small', '.jg p', '.jf', '.trio p', '.lab p', '.lab img', '.rse p', '.pros p', '.steps4 p', '.var>*', '.faq details',
+    '.us .t>*:not(h2)', '.engag .big .t>*:not(h2):not(.ey)', '.engag .lst p', '.reas p', '.club p', '.club form', '.ct .co>*:not(h2)', '.ct form', '.news a',
+    '.legal p', '.fp .inf>*:not(h1)', '.fp .main', '.bar', '.feat .t>*', '.info>*', '.tl2>*', '.duo .t>*', '.chefc', '.foot .c h5', '.foot .c a', '.foot .c p', '.foot .b>*'];
   const PHOTOS = '.gam a, .chefb .im, .split .im, .engag .big, .us .im, .rgrid .im, .jg .im, .jf .im, .duo .ims>div, .ct .co .im';
   const PARALLAXE = [['.hero>img', .1], ['.ph2>img', .08], ['.engag .big>img', .06], ['.chefb .im>img', .05], ['.split .im img', .05]];
-  let io = null, dernier = null;
-  const route = () => location.hash.replace(/^#\/?/, '').split('/')[0];
+  let io = null, dernier = null, premiere = true;
 
   window.animer = () => {
     const app = document.getElementById('app');
@@ -475,35 +493,69 @@ majMbar();
     const nouvellePage = location.hash !== dernier;
     dernier = location.hash;
     const cibles = [];
+    const ajoute = (e, cls) => { e.classList.add(cls); cibles.push(e); };
     app.querySelectorAll(TITRES).forEach((h) => {
-      if (h.closest('.pc, .mnav, .box, .sum')) return;
-      if (!h.querySelector(':scope > .rl')) h.innerHTML = `<span class="rl"><span>${h.innerHTML}</span></span>`;
-      h.classList.add('a-t'); cibles.push(h);
+      if (h.closest('.pc, .mnav, .box, .sum, .nav')) return;
+      if (h.matches(SUR_PHOTO)) {
+        if (!h.querySelector(':scope > .rl')) h.innerHTML = `<span class="rl"><span>${h.innerHTML}</span></span>`;
+        ajoute(h, 'a-bas');
+      } else ajoute(h, 'a-gauche');
     });
-    const vus = new Set();
+    app.querySelectorAll(SUR_PHOTO).forEach((h) => { if (!h.classList.contains('a-bas')) { h.innerHTML = `<span class="rl"><span>${h.innerHTML}</span></span>`; ajoute(h, 'a-bas'); } });
+    const pris = new Set(cibles);
     APPARAIT.forEach((sel) => app.querySelectorAll(sel).forEach((e) => {
-      if (vus.has(e) || e.closest('.a-a, details') || e.classList.contains('a-t')) return;
-      vus.add(e); e.classList.add('a-a'); cibles.push(e);
+      if (pris.has(e) || e.closest('.a-a, details, .nav') || e.matches('.a-bas, .a-gauche')) return;
+      pris.add(e); ajoute(e, 'a-a');
     }));
-    app.querySelectorAll(PHOTOS).forEach((e) => { e.classList.add('a-p'); cibles.push(e); });
-    // décalage en cascade entre éléments frères
+    app.querySelectorAll(ICONES).forEach((e) => { if (!e.closest('.nav, .mnav, .box')) ajoute(e, 'a-i'); });
+    app.querySelectorAll(PHOTOS).forEach((e) => ajoute(e, 'a-p'));
+    // cascades : éléments frères, et icônes une par une dans chaque bloc
     const groupes = new Map();
-    cibles.forEach((e) => { const p = e.parentElement; groupes.set(p, (groupes.get(p) || []).concat(e)); });
-    groupes.forEach((l) => l.forEach((e, i) => e.style.setProperty('--d', Math.min(i * 0.08, 0.48).toFixed(2) + 's')));
+    cibles.forEach((e) => {
+      const cle = e.classList.contains('a-i') ? (e.closest('section, footer, .lst, .reas, .ass, .soc') || e.parentElement) : e.parentElement;
+      const k = (e.classList.contains('a-i') ? 'i' : 'x');
+      if (!groupes.has(cle)) groupes.set(cle, { i: [], x: [] });
+      groupes.get(cle)[k].push(e);
+    });
+    groupes.forEach((g) => {
+      g.x.forEach((e, n) => e.style.setProperty('--d', Math.min(n * 0.08, 0.48).toFixed(2) + 's'));
+      g.i.forEach((e, n) => e.style.setProperty('--d', (0.15 + n * 0.12).toFixed(2) + 's'));
+    });
     PARALLAXE.forEach(([sel, f]) => app.querySelectorAll(sel).forEach((img) => { img.dataset.px = f; img.classList.add('a-x'); }));
-    if (!nouvellePage) { // simple mise à jour de la page (quantité, poids…) : pas de nouvelle animation
+    // en-tête : entrée orchestrée au premier chargement (liens, icônes, bouton Boutique par la droite)
+    const nav = app.querySelector('.nav');
+    if (nav && premiere) { nav.classList.add('a-nav'); requestAnimationFrame(() => setTimeout(() => nav.classList.add('vu'), 80)); }
+    else if (nav) nav.classList.add('vu');
+    premiere = false;
+    if (!nouvellePage) { // mise à jour sur place (quantité, poids…) : pas de nouvelle animation
       app.classList.add('anim-instant');
       cibles.forEach((e) => e.classList.add('vu'));
       requestAnimationFrame(() => requestAnimationFrame(() => app.classList.remove('anim-instant')));
-      parallaxe(); return;
+      parallaxe(); aimants(); return;
     }
     if (io) io.disconnect();
-    io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { const g = en.target.closest('.gam'); (g ? [...g.querySelectorAll('.a-p')] : [en.target]).forEach((t) => { t.classList.add('vu'); io.unobserve(t); }); } }), { rootMargin: '0px 0px -8% 0px' });
-    const entree = document.querySelector('.rideau') ? 900 : 60;
-    cibles.forEach((e) => { if (e.closest('.hero, .ph2')) setTimeout(() => e.classList.add('vu'), entree); else io.observe(e); });
-    parallaxe();
+    io = new IntersectionObserver((es) => es.forEach((en) => {
+      if (!en.isIntersecting) return;
+      const g = en.target.closest('.gam');
+      (g ? [...g.querySelectorAll('.a-p, .a-bas, .a-i')] : [en.target]).forEach(montrer);
+    }), { rootMargin: '0px 0px -8% 0px' });
+    cibles.forEach((e) => { if (e.closest('.hero, .ph2')) setTimeout(() => montrer(e), 60); else io.observe(e); });
+    parallaxe(); aimants();
   };
 
+  // une fois l'entrée jouée, on retire le délai pour que les survols réagissent tout de suite
+  function montrer(t) {
+    t.classList.add('vu'); if (io) io.unobserve(t);
+    const d = parseFloat(getComputedStyle(t).getPropertyValue('--d')) || 0;
+    setTimeout(() => t.classList.add('fini'), 1500 + d * 1000);
+  }
+
+  // tout en bas de page, on affiche ce qui reste (la dernière ligne n'entre jamais dans la zone d'observation)
+  addEventListener('scroll', () => {
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) document.querySelectorAll('#app .foot .a-a:not(.vu), #app .foot .a-i:not(.vu)').forEach(montrer);
+  }, { passive: true });
+
+  /* 3. Parallaxe douce des grandes images (ordinateur) */
   let attente = false;
   function parallaxe() {
     attente = false;
@@ -518,15 +570,20 @@ majMbar();
   addEventListener('scroll', () => { if (!attente) { attente = true; requestAnimationFrame(parallaxe); } }, { passive: true });
   addEventListener('resize', parallaxe);
 
-  // Rideau d'ouverture : une seule fois par visite
-  let deja = false; try { deja = sessionStorage.getItem('rideau') === '1'; sessionStorage.setItem('rideau', '1'); } catch (e) {}
-  if (!calme && !deja) {
-    const r = document.createElement('div');
-    r.className = 'rideau';
-    r.innerHTML = `<div class="mot"><img src="${IMG.LOGO}" alt=""><span>Truffe noire de Provence, depuis 1996</span></div>`;
-    document.body.appendChild(r);
-    const fin = () => { if (r.classList.contains('fin')) return; r.classList.add('fin'); setTimeout(() => r.remove(), 1100); };
-    addEventListener('load', () => setTimeout(fin, 650)); setTimeout(fin, 2200);
+  /* 4. Boutons et icônes magnétiques : ils suivent légèrement le curseur */
+  function aimants() {
+    if (calme || !souris) return;
+    document.querySelectorAll('#app .btn, #app .rd, #app .icb, #app .add, #app .hrt, .nav .pan, .nav .d>a, .haut, .burger').forEach((b) => {
+      if (b.dataset.aimant) return;
+      b.dataset.aimant = '1';
+      const force = b.classList.contains('btn') ? 0.22 : 0.35;
+      b.addEventListener('pointermove', (e) => {
+        const r = b.getBoundingClientRect();
+        const x = (e.clientX - r.left - r.width / 2) * force, y = (e.clientY - r.top - r.height / 2) * force;
+        b.style.setProperty('--mx', x.toFixed(1) + 'px'); b.style.setProperty('--my', y.toFixed(1) + 'px'); b.classList.add('aim');
+      });
+      b.addEventListener('pointerleave', () => { b.style.setProperty('--mx', '0px'); b.style.setProperty('--my', '0px'); setTimeout(() => b.classList.remove('aim'), 500); });
+    });
   }
   animer();
 })();
