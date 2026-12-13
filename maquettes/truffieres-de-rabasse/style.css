@@ -706,3 +706,7 @@ html,body{overflow-x:clip}
 .foot .b{padding-right:72px}
 @media (max-width:860px){.foot .b{padding-right:0;padding-bottom:56px}}
 .acc p::first-letter{text-transform:uppercase}
+/* Newsletter + garanties sur fond gris clair */
+.club,.reasw{background:#F4F4F4!important}
+.club form{background:#fff;border-color:#E2E2E2}
+.reasw .reas{padding-top:8px}
