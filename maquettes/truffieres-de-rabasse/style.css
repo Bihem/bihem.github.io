@@ -1069,3 +1069,6 @@ body.menu-on .mbuy{opacity:0!important;pointer-events:none}}
 /* v69 · Chiffres clés du chef : titres plus fins, plus premium */
 .facts b{font-weight:400!important;letter-spacing:-.01em;color:#fff}
 @media (min-width:961px){.facts b{font-size:21px!important;line-height:1.2}}
+/* v70 · Chiffres clés du hero : même finesse */
+.hero .kpi b{font-weight:400!important;letter-spacing:-.01em}
+@media (min-width:961px){.hero .kpi b{font-size:22px!important}}
