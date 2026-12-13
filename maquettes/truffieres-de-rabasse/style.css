@@ -705,3 +705,4 @@ html,body{overflow-x:clip}
 @media (max-width:860px){.haut{right:16px;bottom:16px;width:44px;height:44px}}
 .foot .b{padding-right:72px}
 @media (max-width:860px){.foot .b{padding-right:0;padding-bottom:56px}}
+.acc p::first-letter{text-transform:uppercase}
