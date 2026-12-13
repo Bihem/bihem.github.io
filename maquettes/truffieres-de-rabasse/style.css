@@ -644,3 +644,18 @@ html,body{overflow-x:clip}
   .feat{margin:32px var(--px) 0}
   .grp{padding-top:56px}
 }
+@media (max-width:860px){
+  .cart .row{grid-template-columns:84px minmax(0,1fr) 24px;grid-template-areas:"im info x" "im q q" "im pr pr";gap:8px 16px;align-items:start}
+  .cart .row .im{grid-area:im;grid-row:auto}
+  .cart .row>div:nth-child(2){grid-area:info}
+  .cart .row .q{grid-area:q;max-width:160px;padding:6px 16px}
+  .cart .row .pr{grid-area:pr}
+  .cart .row .x{grid-area:x;justify-self:end;line-height:1}
+  .ckh .sec2{font-size:12.5px;white-space:nowrap}
+  .ckh .logo{width:128px}
+  .club form .btn{padding-left:16px}
+}
+.rse h3{font-size:16px;line-height:1.3;min-height:42px}
+.rse div{padding:24px 20px}
+.lab>div{align-items:center}
+@media (min-width:861px) and (max-width:1100px){.rse{grid-template-columns:repeat(3,1fr)}.foot .reas{grid-template-columns:1fr 1fr}.jg{grid-template-columns:1fr 1fr}}
