@@ -703,3 +703,5 @@ html,body{overflow-x:clip}
 .haut.on{opacity:1;transform:none;pointer-events:auto}
 .haut:hover{background:#fff;color:var(--n)}
 @media (max-width:860px){.haut{right:16px;bottom:16px;width:44px;height:44px}}
+.foot .b{padding-right:72px}
+@media (max-width:860px){.foot .b{padding-right:0;padding-bottom:56px}}
