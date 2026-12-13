@@ -852,3 +852,7 @@ body.menu-on .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45de
   .foot .c>div:first-child{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){.mbar,.mbar.on,.mnav,.mnav.on{transition:opacity .2s,visibility 0s}}
+@media (max-width:960px){
+  .mnav.on,.mnav{background:#fff!important;color:var(--n)!important;font-family:Inter,system-ui,sans-serif!important;font-size:20px!important;inset:auto 0 auto 0!important;top:var(--navh,72px)!important;padding:4px var(--px) 24px!important;gap:0!important}
+  .mnav .x{display:none}
+}
