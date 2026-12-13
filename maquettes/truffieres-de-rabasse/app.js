@@ -2,7 +2,7 @@
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app');
 const ic = (d, extra = '') => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" ${extra}>${d}</svg>`;
-const icb = (k, dark, fill) => `<span class="icb${dark ? ' dk' : ''}">${I[k]}</span>`;
+const icb = (k, dark, fill) => `<span class="icb${dark ? ' dk' : ''}${fill ? ' fill' : ''}">${I[k]}</span>`;
 const I = {
   arrow: ic('<path d="M4 12h16M14 6l6 6-6 6"/>'),
   search: ic('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
