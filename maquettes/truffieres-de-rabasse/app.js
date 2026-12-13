@@ -358,3 +358,6 @@ const haut = document.querySelector('.haut');
 const majHaut = () => haut && haut.classList.toggle('on', scrollY > 600);
 window.addEventListener('scroll', majHaut, { passive: true }); majHaut();
 haut && haut.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+/* En-tête fixe : bascule en blanc dès qu'on défile */
+const majNav = () => document.body.classList.toggle('sc', scrollY > 40);
+window.addEventListener('scroll', majNav, { passive: true }); majNav();

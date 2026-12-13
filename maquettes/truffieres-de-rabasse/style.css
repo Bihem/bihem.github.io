@@ -721,3 +721,15 @@ html,body{overflow-x:clip}
 /* Fonds crème à la place des gris ; contour du champ e-mail en noir */
 :root{--iv:#F5F2EC;--sf:#F5F2EC}
 .club form{border-color:var(--n)!important}
+/* En-tête toujours visible au défilement */
+.nav{position:sticky;top:0;background:#fff;z-index:60;transition:background-color .3s,color .3s,box-shadow .3s,padding .3s}
+.nav.ovl{position:absolute;background:transparent}
+body.sc .nav{box-shadow:0 1px 0 rgba(14,14,14,.08);padding-top:16px;padding-bottom:16px}
+body.sc .nav.ovl{position:fixed;background:#fff;color:var(--n);max-width:1440px;margin:0 auto}
+body.sc .nav.ovl .logo img{filter:brightness(0)}
+body.sc .nav.ovl .btn.w{background:var(--n);color:#fff}
+body.sc .nav.ovl .btn.w:hover{background:#fff;color:var(--n);border-color:var(--n)}
+body.sc .nav.ovl .pan b{background:var(--n);color:#fff}
+.bar{top:84px}
+body.sc .bar{top:72px}
+@media (max-width:860px){.bar{top:72px}body.sc .bar{top:64px}}
