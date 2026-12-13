@@ -1,4 +1,4 @@
-:root{--iv:#F5F2EC;--bl:#FFFFFF;--n:#0E0E0E;--tx:#333333;--gr:#6B6B6B;--bd:#E5E5E5;--px:clamp(20px,4.4vw,56px)}
+:root{--iv:#F3E9DD;--bl:#FFFFFF;--n:#0E0E0E;--tx:#333333;--gr:#6B6B6B;--bd:#E5E5E5;--px:clamp(20px,4.4vw,56px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--iv);color:var(--n);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.65;letter-spacing:-.006em;-webkit-font-smoothing:antialiased}
@@ -285,7 +285,7 @@ h1,h2,h3,h4{font-family:'Bodoni Moda',serif;font-weight:400;letter-spacing:-.015
 .rec div:last-child{border:0}.rec span{color:var(--gr)}.rec a{font-weight:500;font-size:13.5px;border-bottom:1px solid var(--n);align-self:start}
 .pay{border:1.5px solid var(--n);border-radius:10px;overflow:hidden;margin-bottom:12px}
 .pay .opt{border:0;border-radius:0;margin:0;border-bottom:1px solid var(--bd)}
-.pay .bd2{padding:16px 16px 8px;background:#F5F2EC}
+.pay .bd2{padding:16px 16px 8px;background:#F3E9DD}
 .cards{display:flex;gap:8px}.cards em{font-style:normal;font-size:10.5px;font-weight:700;border:1px solid var(--bd);border-radius:4px;padding:4px 8px;background:#fff}
 .okh{text-align:center;padding:40px var(--px) 8px}
 .okh .big{width:64px;height:64px;border-radius:50%;background:var(--n);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 24px}
@@ -425,7 +425,7 @@ body,#app{background:#fff}
 .bar .ch button{border:0;background:none;border-radius:0;padding:8px 0;color:var(--gr);font-size:14px;border-bottom:1.5px solid transparent}
 .bar .ch button.on{background:none;color:var(--n);border-color:var(--n)}
 .bar .ch button small,.bar .ch button.on small{color:#A6A6A6;font-size:12px}
-.feat{background:#F5F2EC;color:var(--n);border-radius:0;margin-top:48px}
+.feat{background:#F3E9DD;color:var(--n);border-radius:0;margin-top:48px}
 .feat .ey{color:var(--gr)}.feat p,.feat .px span{color:var(--gr)}
 .feat .btn.w{background:var(--n);color:#fff}.feat .btn.w i{background:#fff;color:var(--n)}
 .grp{padding-top:80px}
@@ -448,7 +448,7 @@ body,#app{background:#fff}
 @media (max-width:860px){.pc .im{height:200px}.grid{gap:32px 16px}}
 
 /* ---- v3 : tout le site sur fond blanc, crème en accent ---- */
-:root{--sf:#F5F2EC}
+:root{--sf:#F3E9DD}
 .card,.split:not(.dk),.chefb,.engag .lst,.us .row,.trio div,.lab>div,.rse div,.sum,.rgrid .im,.duo .ims div{background:var(--sf)}
 .engag .lst .rd{background:#fff}
 .box{border-color:#EAEAEA}
@@ -682,7 +682,7 @@ html,body{overflow-x:clip}
 .reasw .reas{border-top:0;padding-top:8px}
 /* Carte (contact) */
 .carte{scroll-margin-top:24px}
-.map{height:480px;border-radius:14px;overflow:hidden;background:#F5F2EC}
+.map{height:480px;border-radius:14px;overflow:hidden;background:#F3E9DD}
 .map iframe{width:100%;height:100%;border:0}
 .mapa{margin-top:24px}
 @media (max-width:860px){.map{height:360px}}
@@ -707,7 +707,7 @@ html,body{overflow-x:clip}
 @media (max-width:860px){.foot .b{padding-right:0;padding-bottom:56px}}
 .acc p::first-letter{text-transform:uppercase}
 /* Newsletter + garanties sur fond gris clair */
-.club,.reasw{background:#F5F2EC!important}
+.club,.reasw{background:#F3E9DD!important}
 .club form{background:#fff;border-color:#E2E2E2}
 .reasw .reas{padding-top:8px}
 /* Contours des cercles : noirs sur fond clair, blancs sur fond noir */
@@ -719,7 +719,7 @@ html,body{overflow-x:clip}
 .rd{border:1px solid var(--n)}
 .gam .rd{border-color:#fff}
 /* Fonds crème à la place des gris ; contour du champ e-mail en noir */
-:root{--iv:#F5F2EC;--sf:#F5F2EC}
+:root{--iv:#F3E9DD;--sf:#F3E9DD}
 .club form{border-color:var(--n)!important}
 /* En-tête toujours visible au défilement */
 .nav{position:sticky;top:0;background:#fff;z-index:60;transition:background-color .3s,color .3s,box-shadow .3s,padding .3s}
