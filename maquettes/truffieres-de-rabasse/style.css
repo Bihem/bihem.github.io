@@ -697,3 +697,9 @@ html,body{overflow-x:clip}
 .foot .pied-marque{font-family:Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;color:#fff;font-size:15px}
 .foot .pied-marque sup{font-size:.55em;top:-.6em;position:relative;vertical-align:baseline}
 .proto{left:50%;right:auto;transform:translateX(-50%)}
+/* Bouton remonter en haut */
+.haut{position:fixed;right:24px;bottom:24px;z-index:90;width:48px;height:48px;border-radius:50%;background:var(--n);color:#fff;border:1px solid var(--n);display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s,background-color .25s,color .25s;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.haut svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.haut.on{opacity:1;transform:none;pointer-events:auto}
+.haut:hover{background:#fff;color:var(--n)}
+@media (max-width:860px){.haut{right:16px;bottom:16px;width:44px;height:44px}}

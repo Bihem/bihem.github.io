@@ -352,3 +352,8 @@ document.addEventListener('submit', (e) => {
 
 render();
 goCarte();
+/* Bouton « remonter en haut » */
+const haut = document.querySelector('.haut');
+const majHaut = () => haut && haut.classList.toggle('on', scrollY > 600);
+window.addEventListener('scroll', majHaut, { passive: true }); majHaut();
+haut && haut.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
