@@ -1065,3 +1065,7 @@ body.menu-on .mbuy{opacity:0!important;pointer-events:none}}
   .toast span{flex:1;min-width:0;line-height:1.35}
   .toast a{flex:none;white-space:nowrap;padding:10px 16px}
 }
+
+/* v69 · Chiffres clés du chef : titres plus fins, plus premium */
+.facts b{font-weight:400!important;letter-spacing:-.01em;color:#fff}
+@media (min-width:961px){.facts b{font-size:21px!important;line-height:1.2}}
