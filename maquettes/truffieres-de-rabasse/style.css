@@ -945,14 +945,16 @@ body.menu-on .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45de
 .bar .ch button small,.bar .ch button.on small{color:#6B6B6B}
 
 /* Cartes produit : photos dans des cadres identiques, prix alignés */
-.grid{align-items:stretch}
+.grid{align-items:stretch;row-gap:0!important}
+.pc{margin-bottom:48px}
+@media (max-width:860px){.pc{margin-bottom:32px}}
 .pc{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
 .pc .im{background:#F4F4F4!important;height:auto!important;aspect-ratio:1/1;border-radius:6px}
 .pc .im img{mix-blend-mode:multiply;object-fit:contain;padding:12%!important}
 .pc .im img.cov{object-fit:cover;padding:0!important;mix-blend-mode:normal}
 .pc h4{align-self:start;min-height:0}
 .pc .s{align-self:start}
-.pc .l{align-self:end;margin-top:0;padding-top:12px}
+.pc .l{align-self:end;margin-top:0;padding-top:10px}
 .pc .hrt{top:10px!important;right:10px!important;width:36px;height:36px}
 .pc .hrt::before,.pc .l .add::before{content:"";position:absolute;inset:-5px}
 .pc .l .add{position:relative;width:40px;height:40px}
@@ -974,7 +976,8 @@ body.menu-on .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45de
 .reasw .reas p{padding-top:2px}
 
 /* Trois gammes : titres alignés même si le sous-titre passe sur deux lignes */
-@media (max-width:1100px){.gam .c>div span{display:block;min-height:2.7em}}
+@media (max-width:1100px){.gam .c>div span{display:block;min-height:2lh}}
+@media (max-width:600px){.gam .rd{display:none}.gam h3{font-size:20px!important;white-space:nowrap}}
 
 /* Zones tactiles d'au moins 44 px */
 .nav .pan,.nav .d>a:not(.btn),.burger{position:relative}
