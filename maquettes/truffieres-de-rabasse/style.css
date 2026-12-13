@@ -751,3 +751,4 @@ body:not(.sc) .nav.ovl .logo img{filter:brightness(0) invert(1)}
 body.sc .nav.ovl{background:rgba(255,255,255,.97);color:var(--n);box-shadow:0 1px 0 rgba(14,14,14,.08);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 body.sc .nav.ovl .logo img{filter:brightness(0)}
 .nav{transition:background-color .5s,color .5s,box-shadow .4s}
+@media (min-width:861px){.hero{height:max(760px,100vh);max-height:900px;min-height:760px}}
