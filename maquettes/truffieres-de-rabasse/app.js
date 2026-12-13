@@ -54,10 +54,10 @@ function addToCart(id, q = 1, w) {
   toast(`${P[id].nm}${w ? ', ' + w + ' g' : ''} ajouté au panier`);
 }
 let tt;
-function toast(msg) {
+function toast(msg, cartLink = true) {
   let t = $('.toast');
   if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
-  t.innerHTML = `<span>${esc(msg)}</span><a href="#/panier">Voir le panier</a>`;
+  t.innerHTML = `<span>${esc(msg)}</span>${cartLink ? '<a href="#/panier">Voir le panier</a>' : ''}`;
   t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 3200);
 }
 
@@ -66,7 +66,7 @@ const LINKS = [['La truffe', '#/la-truffe'], ['Les usages', '#/les-usages'], ['�
 const logo = (w) => `<a class="logo${w ? ' w' : ''}" href="#/" aria-label="Truffières de Rabasse, accueil"><img src="${IMG.LOGO}" alt="Truffières de Rabasse"></a>`;
 const nav = (dark, act) => `<header class="nav${dark ? ' ovl' : ''}">${logo(dark)}
 <nav>${LINKS.map(([l, h]) => `<a href="${h}" class="${l === act ? 'on' : ''}">${l}</a>`).join('')}</nav>
-<div class="d"><a class="hide-m" aria-label="Nous trouver sur la carte" title="Nous trouver" href="#/contact/carte">${I.pin}</a><a class="hide-m" aria-label="Mon compte">${I.user}</a><a class="pan" href="#/panier" aria-label="Panier">${I.bag}<b>${totals().n}</b></a><a class="btn ${dark ? 'w' : 'n'} sm" href="#/boutique">Boutique</a><button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mnav" data-a="menu"><span></span><span></span><span></span></button></div></header>
+<div class="d"><a class="hide-m" aria-label="Nous trouver sur la carte" title="Nous trouver" href="#/contact/carte">${I.pin}</a><a class="hide-m" href="#/compte" data-a="soon" aria-label="Mon compte">${I.user}</a><a class="pan" href="#/panier" aria-label="Panier">${I.bag}<b>${totals().n}</b></a><a class="btn ${dark ? 'w' : 'n'} sm" href="#/boutique">Boutique</a><button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mnav" data-a="menu"><span></span><span></span><span></span></button></div></header>
 <div class="mnav" id="mnav"><span class="mnav-t">Menu</span>${LINKS.map(([l, h]) => `<a href="${h}" class="${l === act ? 'on' : ''}">${l}</a>`).join('')}<div class="mnav-f">${btn('Découvrir la boutique', '#/boutique', 'n full')}</div><div class="mnav-b"><span>04 90 02 01 20</span><a class="icb" href="tel:+33490020120" aria-label="Appeler">${I.phone}</a><a class="icb" href="mailto:contact@truffieresderabasse.com" aria-label="Écrire">${I.mail}</a><a class="icb" href="#/contact/carte" aria-label="Nous trouver">${I.pin}</a></div></div>`;
 const club = `<section class="club"><div><div class="ey">Le club des amateurs</div><h2>Recettes du chef et ouverture des récoltes</h2><p>Tests produits, expériences culinaires, astuces de professionnels et bien d’autres surprises.</p></div>
 <form data-a="club"><input type="email" required placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail"><button class="btn n" style="padding:6px 6px 6px 22px">S’inscrire <i>${I.arrow}</i></button></form></section>`;
@@ -76,13 +76,13 @@ const foot = `<section class="reasw"><div class="reas">${[['truck', 'Livraison o
 <div class="soc"><a class="icb dk" href="tel:+33490020120" aria-label="Appeler le 04 90 02 01 20" title="04 90 02 01 20">${I.phone}</a><a class="icb dk" href="mailto:contact@truffieresderabasse.com" aria-label="Écrire à contact@truffieresderabasse.com" title="contact@truffieresderabasse.com">${I.mail}</a><a class="icb dk" href="#/contact/carte" aria-label="Nous trouver sur la carte" title="140 impasse les Archers, 84310 Morières-lès-Avignon">${I.pin}</a></div></div>
 <div><h5>Boutique</h5><a href="#/boutique/fraiche">Truffe fraîche</a><a href="#/boutique/verrine">Truffes en verrine</a><a href="#/boutique/condiments">Huiles et condiments</a><a href="#/boutique/coffrets">Coffrets cadeaux</a></div>
 <div><h5>La maison</h5><a href="#/a-propos">Notre histoire</a><a href="#/a-propos">Le chef</a><a href="#/la-truffe">Notre terroir</a><a href="#/recettes">Recettes</a><a href="#/journal">Journal</a></div>
-<div><h5>Service client</h5><a href="#/contact">Livraison et retours</a><a href="#/les-usages">Espace professionnel</a><a href="#/contact">Contact</a><a>Mon compte</a></div></div>
-<div class="b"><span>© 2026 Truffières de Rabasse</span><a class="credit" href="https://dikengadesign.fr" target="_blank" rel="noopener" aria-label="Conçu par Dikenga Design">Conçu par <span class="pied-marque">DIKENGA<sup>®</sup></span></a></div></footer>`;
+<div><h5>Service client</h5><a href="#/contact">Livraison et retours</a><a href="#/les-usages">Espace professionnel</a><a href="#/contact">Contact</a><a href="#/compte" data-a="soon">Mon compte</a></div></div>
+<div class="b"><span>© 2026 Truffières de Rabasse</span><nav class="leg" aria-label="Informations légales"><a href="#/legal/mentions">Mentions légales</a><a href="#/legal/cgv">CGV</a><a href="#/legal/confidentialite">Confidentialité</a><a href="#/legal/cookies">Cookies</a></nav><a class="credit" href="https://dikengadesign.fr" target="_blank" rel="noopener" aria-label="Conçu par Dikenga Design">Conçu par <span class="pied-marque">DIKENGA<sup>®</sup></span></a></div></footer>`;
 const page = (dark, act, body) => nav(dark, act) + body + club + foot;
 
 const card = (p) => `<article class="pc"><a class="im" href="#/produit/${p.id}">${p.tag ? `<span class="tag">${p.tag}</span>` : ''}<img class="${p.fx}" src="${p.img}" alt="${esc(p.nm)}" loading="lazy"></a>
 <button class="hrt${fav.includes(p.id) ? ' on' : ''}" data-a="fav" data-id="${p.id}" aria-label="Ajouter aux favoris">${I.heart}</button>
-<h4><a href="#/produit/${p.id}">${p.nm}</a></h4><div class="s">${p.fmt}</div>
+<h4><a href="#/produit/${p.id}">${p.nm}</a></h4><div class="s">${p.fmt.replace(/ (g|kg|cl|ml|l)\b/g, '&nbsp;$1')}</div>
 <div class="l"><b>${p.fresh ? 'Dès ' : ''}${eur(p.pr)}</b>${p.fresh ? `<a class="add" href="#/produit/${p.id}" aria-label="Choisir le poids">+</a>` : `<button class="add" data-a="add" data-id="${p.id}" aria-label="Ajouter au panier">+</button>`}</div></article>`;
 // le cœur se positionne dans l'image : on le replace après rendu
 const fixHearts = () => document.querySelectorAll('.pc').forEach((c) => { const h = c.querySelector('.hrt'); const im = c.querySelector('.im'); if (h && im && h.parentNode !== im) { h.style.position = ''; h.innerHTML = I.heart; im.appendChild(h); } });
@@ -227,7 +227,7 @@ ${p.fresh ? `<div class="note">${I.cal}<p><b>Prix du marché.</b> Le cours de la
 /* Tunnel */
 const ckHead = (st) => `<header class="ckh">${logo()}<span class="sec2">${I.lock}Paiement 100 % sécurisé</span></header>
 <div class="steps">${[['Panier', '#/panier'], ['Livraison', '#/livraison'], ['Paiement', '#/paiement'], ['Confirmation', '']].map(([s, h], i) => i < st ? `<a class="ok" href="${h}"><i>✓</i>${s}</a>` : `<span class="${i === st ? 'on' : ''}"><i>${st === 4 ? '✓' : i + 1}</i>${s}</span>`).join('')}</div>`;
-const ckFoot = `<footer class="ckf"><span>© 2026 Truffières de Rabasse, 04 90 02 01 20</span><span>Conditions générales de vente · Mentions légales · Confidentialité</span></footer>`;
+const ckFoot = `<footer class="ckf"><span>© 2026 Truffières de Rabasse, 04 90 02 01 20</span><span class="leg"><a href="#/legal/cgv">Conditions générales de vente</a> · <a href="#/legal/mentions">Mentions légales</a> · <a href="#/legal/confidentialite">Confidentialité</a></span></footer>`;
 const summary = (extra = '', items = cart) => { const t = totals(); return `<aside><div class="sum"><h3>Votre commande</h3>${items.map((l) => { const x = lineInfo(l); return `<div class="it"><div class="im"><img src="${x.img}" alt=""><em>${l.q}</em></div><div><b>${x.p.nm}</b><span>${x.d}</span></div><div class="p">${eur(x.unit * l.q)}</div></div>`; }).join('')}
 <div class="tl"><span>Sous-total</span><span>${eur(t.sub)}</span></div><div class="tl"><span>Livraison</span><span style="font-weight:600;color:var(--n)">${t.ship ? eur(t.ship) : 'Offerte'}</span></div>
 <div class="tt"><span>Total<small>TVA incluse</small></span><b>${eur(t.tot)}</b></div>${extra}
@@ -251,7 +251,7 @@ const f = (k, l, type = 'text', extra = '') => `<label class="fld"><span>${l}</s
 R['livraison'] = () => {
   if (!cart.length) return R['panier']();
   return ckHead(1) + `<section class="ck"><form data-a="liv" novalidate>
-<div class="box"><h3>Contact <span>Déjà client ? <a>Se connecter</a></span></h3>${f('email', 'Adresse e-mail', 'email', 'required autocomplete="email"')}<label class="chk"><input type="checkbox" checked>Recevoir les recettes du chef et l’ouverture des récoltes, une fois par mois</label></div>
+<div class="box"><h3>Contact <span>Déjà client ? <a href="#/compte" data-a="soon">Se connecter</a></span></h3>${f('email', 'Adresse e-mail', 'email', 'required autocomplete="email"')}<label class="chk"><input type="checkbox" checked>Recevoir les recettes du chef et l’ouverture des récoltes, une fois par mois</label></div>
 <div class="box"><h3>Adresse de livraison</h3><div class="r2">${f('prenom', 'Prénom', 'text', 'required autocomplete="given-name"')}${f('nom', 'Nom', 'text', 'required autocomplete="family-name"')}</div>${f('adresse', 'Adresse', 'text', 'required autocomplete="street-address"')}${f('cplt', 'Appartement, étage, digicode (facultatif)')}<div class="r3">${f('cp', 'Code postal', 'text', 'required autocomplete="postal-code"')}${f('ville', 'Ville', 'text', 'required autocomplete="address-level2"')}</div><div class="r2"><div class="fld dd dd-f" data-name="pays"><span>Pays</span><input type="hidden" name="pays" value="${esc(client.pays || 'France')}"><button type="button" class="dd-b" data-a="dd" aria-haspopup="listbox" aria-expanded="false"><b>${esc(client.pays || 'France')}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="dd-l" role="listbox">${['France', 'Belgique', 'Suisse', 'Luxembourg'].map((p) => `<li role="option" tabindex="0" class="${p === (client.pays || 'France') ? 'on' : ''}" data-a="tri" data-v="${p}">${p}</li>`).join('')}</ul></div>${f('tel', 'Téléphone', 'tel', 'required autocomplete="tel"')}</div><label class="chk"><input type="checkbox" checked>Utiliser cette adresse pour la facturation</label></div>
 <div class="box"><h3>Livraison <span>Expéditions du lundi au jeudi</span></h3><div class="opt on"><span class="r"></span><div><b>Livraison à domicile</b><span>Truffe fraîche expédiée du lundi au jeudi matin, aucun envoi le week-end</span></div><b>${totals().ship ? eur(totals().ship) : 'Offerte'}</b></div><p style="font-size:13.5px;color:var(--gr);margin-top:6px">À réception, conservez la truffe au réfrigérateur, entre 2 °C et 5 °C.</p></div>
 <div class="box"><h3>Un message à joindre ? <span>Facultatif, idéal pour un cadeau</span></h3><label class="fld"><span>Votre message, imprimé sur une carte</span><textarea name="msg">${esc(client.msg || '')}</textarea></label></div>
@@ -271,7 +271,7 @@ R['paiement'] = () => {
 ${payMode === 'cb' ? `<div class="bd2"><p style="font-size:12.5px;color:var(--gr);margin-bottom:10px">Prototype : aucun paiement réel, n’entrez pas de vraie carte.</p><label class="fld"><span>Numéro de carte</span><input inputmode="numeric" placeholder="4242 4242 4242 4242" autocomplete="off"></label><div class="r2"><label class="fld"><span>Date d’expiration (MM/AA)</span><input placeholder="08 / 28" autocomplete="off"></label><label class="fld"><span>Code de sécurité</span><input placeholder="•••" autocomplete="off"></label></div><label class="fld"><span>Titulaire de la carte</span><input value="${esc((c.prenom + ' ' + c.nom).trim())}"></label></div>` : ''}</div>
 <button type="button" class="opt ${payMode === 'pp' ? 'on' : ''}" data-a="pm" data-m="pp"><span class="r"></span><div><b>PayPal</b><span>Vous serez redirigé vers PayPal pour finaliser le paiement</span></div><b style="color:#003087;font-weight:700"><span style="color:#009cde;font-size:15px">Pay</span>Pal</b></button></div>
 <div class="box"><h3>Adresse de facturation</h3><button type="button" class="opt on"><span class="r"></span><b>Identique à l’adresse de livraison</b><span></span></button><button type="button" class="opt"><span class="r"></span><b>Utiliser une autre adresse</b><span></span></button></div>
-<div class="box"><label class="chk"><input type="checkbox" required><span>J’ai lu et j’accepte les <u>conditions générales de vente</u> et la <u>politique de confidentialité</u>.</span></label>
+<div class="box"><label class="chk"><input type="checkbox" required><span>J’ai lu et j’accepte les <a href="#/legal/cgv" target="_blank"><u>conditions générales de vente</u></a> et la <a href="#/legal/confidentialite" target="_blank"><u>politique de confidentialité</u></a>.</span></label>
 <button class="btn n full" style="margin-top:18px;padding:8px 8px 8px 30px;font-size:16px;font-weight:600">${payMode === 'pp' ? 'Continuer avec PayPal' : 'Payer ' + eur(t.tot)}<i style="width:44px;height:44px">${I.arrow}</i></button>
 <p style="display:flex;justify-content:center;gap:8px;align-items:center;font-size:13px;color:var(--gr);margin-top:14px">${I.lock}Paiement sécurisé, vos données bancaires ne sont jamais conservées</p></div>
 <a class="lk back" href="#/livraison">${I.arrow} Retour à la livraison</a></form>${summary()}</section>` + ckFoot;
@@ -290,8 +290,21 @@ R['confirmation'] = () => {
 };
 function summaryFrom(o) { const keep = cart; cart = o.items; const h = summary(); cart = keep; return h; }
 
+
+/* ---------- Pages légales (contenu définitif fourni par le client) ---------- */
+const LEGAL = {
+  mentions: ['Mentions légales', [['Éditeur du site', 'Truffières de Rabasse, 140 impasse les Archers, 84310 Morières-lès-Avignon. Téléphone&nbsp;: 04 90 02 01 20. E-mail&nbsp;: contact@truffieresderabasse.com. Forme juridique, capital, RCS, numéro de TVA et directeur de la publication&nbsp;: à compléter avec les informations de la société.'], ['Hébergement', 'Nom, adresse et téléphone de l’hébergeur du site&nbsp;: à compléter lors de la mise en ligne.'], ['Propriété intellectuelle', 'Les textes, photographies, logos et marques présents sur ce site sont la propriété de Truffières de Rabasse ou de leurs auteurs. Toute reproduction sans autorisation est interdite.']]],
+  cgv: ['Conditions générales de vente', [['Objet', 'Les présentes conditions régissent les ventes de produits réalisées sur ce site par Truffières de Rabasse auprès des particuliers.'], ['Prix et paiement', 'Les prix sont indiqués en euros TTC. Le prix de la truffe fraîche suit le cours du marché et peut évoluer chaque semaine. Paiement par carte bancaire ou PayPal.'], ['Livraison', 'Livraison en France, Belgique, Suisse et Luxembourg. Livraison offerte dès 75 € d’achat. Délais et tarifs&nbsp;: à compléter.'], ['Droit de rétractation', 'Conformément à l’article L221-28 du Code de la consommation, le droit de rétractation ne s’applique pas aux denrées périssables comme la truffe fraîche. Conditions détaillées&nbsp;: à compléter.']]],
+  confidentialite: ['Politique de confidentialité', [['Données collectées', 'Nom, coordonnées, adresse de livraison et historique de commande, uniquement pour traiter vos commandes, répondre à vos messages et, si vous l’acceptez, vous envoyer la lettre d’information.'], ['Durée de conservation', 'Les données sont conservées pendant la durée nécessaire à la relation commerciale puis archivées selon les obligations légales.'], ['Vos droits', 'Vous pouvez demander l’accès, la rectification ou la suppression de vos données en écrivant à contact@truffieresderabasse.com. Vous pouvez aussi saisir la CNIL.']]],
+  cookies: ['Gestion des cookies', [['Cookies utilisés', 'Le site utilise des cookies nécessaires à son fonctionnement (panier, préférences). Les cookies de mesure d’audience ou publicitaires ne sont déposés qu’avec votre accord.'], ['Modifier vos choix', 'Vous pouvez modifier vos préférences à tout moment depuis le lien « Cookies » en bas de page.']]],
+};
+R['legal'] = (k) => {
+  const [t, secs] = LEGAL[k] || LEGAL.mentions;
+  return page(false, '', `<section class="sec legal"><div class="fil"><a href="#/">Accueil</a> / ${t}</div><h1>${t}</h1><p class="maj">Prototype : textes indicatifs, à valider par Truffières de Rabasse avant la mise en ligne.</p>${secs.map(([h, p]) => `<h2>${h}</h2><p>${p}</p>`).join('')}<nav class="leg-n">${Object.entries(LEGAL).filter(([x]) => x !== k).map(([x, [l]]) => `<a href="#/legal/${x}">${l}</a>`).join('')}</nav></section>`);
+};
+
 /* ---------- Routeur ---------- */
-const TITLES = { '': 'La truffe noire, en haute couture', 'la-truffe': 'La truffe', 'les-usages': 'Les usages', 'a-propos': 'À propos', recettes: 'Recettes', contact: 'Contact', journal: 'Journal', boutique: 'Boutique', panier: 'Panier', livraison: 'Livraison', paiement: 'Paiement', confirmation: 'Confirmation' };
+const TITLES = { '': 'La truffe noire, en haute couture', 'la-truffe': 'La truffe', 'les-usages': 'Les usages', 'a-propos': 'À propos', recettes: 'Recettes', contact: 'Contact', legal: 'Informations légales', journal: 'Journal', boutique: 'Boutique', panier: 'Panier', livraison: 'Livraison', paiement: 'Paiement', confirmation: 'Confirmation' };
 function render() {
   const parts = location.hash.replace(/^#\/?/, '').split('/');
   const [r, arg] = parts;
@@ -313,7 +326,8 @@ document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-a]'); if (!a) return;
   const d = a.dataset, act = d.a;
   const keep = () => { const y = scrollY; render(); scrollTo(0, y); };
-  if (act === 'menu') { const on = $('.mnav').classList.toggle('on'); document.body.classList.toggle('menu-on', on); a.setAttribute('aria-expanded', on); a.setAttribute('aria-label', on ? 'Fermer le menu' : 'Ouvrir le menu'); }
+  if (act === 'menu') { const on = $('.mnav').classList.toggle('on'); document.body.classList.toggle('menu-on', on); a.setAttribute('aria-expanded', on); a.setAttribute('aria-label', on ? 'Fermer le menu' : 'Ouvrir le menu'); if (on) setTimeout(() => { const f = $('.mnav a'); if (f) f.focus(); }, 60); }
+  else if (act === 'soon') { e.preventDefault(); toast('L’espace client sera disponible à la mise en ligne du site', false); }
   else if (act === 'add') { addToCart(d.id); }
   else if (act === 'fav') { fav = fav.includes(d.id) ? fav.filter((x) => x !== d.id) : [...fav, d.id]; store.set('fav', fav); a.classList.toggle('on'); }
   else if (act === 'gal') { gal = +d.i; keep(); }
@@ -340,7 +354,7 @@ document.addEventListener('click', (e) => {
     if (cur.dataset.name) cur.querySelector('input[type="hidden"]').value = o.dataset.v;
   }
 });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.dd.open').forEach((d) => d.classList.remove('open')); if (e.key === 'Enter' && e.target.matches('.dd-l li')) e.target.click(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.dd.open').forEach((d) => d.classList.remove('open')); if (e.key === 'Escape' && document.body.classList.contains('menu-on')) { const b = $('.burger'); if (b) { b.click(); b.focus(); } } if (e.key === 'Tab' && document.body.classList.contains('menu-on')) { const f = [$('.burger'), ...document.querySelectorAll('.mnav a')].filter(Boolean); const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } } if (e.key === 'Enter' && e.target.matches('.dd-l li')) e.target.click(); });
 document.addEventListener('change', (e) => {
   if (e.target.matches('[data-a="sort"]')) {
     const v = e.target.value;
@@ -410,5 +424,27 @@ const majMbar = () => {
   mbar.classList.toggle('on', !exclu && scrollY > 240 && !pres);
 };
 window.addEventListener('scroll', majMbar, { passive: true });
+/* Fiche produit mobile : prix et bouton d'achat toujours à portée de pouce */
+const mbuy = document.createElement('div');
+mbuy.className = 'mbuy';
+document.body.appendChild(mbuy);
+mbuy.addEventListener('click', (e) => { if (e.target.closest('button')) { const b = document.querySelector('.buy [data-a="buy"]'); if (b) b.click(); } });
+const majMbuy = () => {
+  const b = document.querySelector('.buy [data-a="buy"]');
+  if (!b || !location.hash.startsWith('#/produit/')) { mbuy.classList.remove('on'); return; }
+  const r = b.getBoundingClientRect();
+  const f = document.querySelector('.foot');
+  const pres = f && f.getBoundingClientRect().top < innerHeight - 40;
+  const prix = (document.querySelector('.fp .prix b') || {}).textContent || '';
+  const nom = (document.querySelector('.fp h1') || {}).textContent || '';
+  const html = `<p><span>${nom}</span><b>${prix}</b></p><button type="button">Ajouter au panier</button>`;
+  if (mbuy.dataset.h !== html) { mbuy.innerHTML = html; mbuy.dataset.h = html; }
+  mbuy.classList.toggle('on', (r.bottom < 72 || r.top > innerHeight) && !pres);
+};
+window.addEventListener('scroll', majMbuy, { passive: true });
+window.addEventListener('hashchange', () => setTimeout(majMbuy, 80));
+document.addEventListener('click', () => setTimeout(majMbuy, 80));
+majMbuy();
+
 window.addEventListener('hashchange', () => { document.body.classList.remove('menu-on'); setTimeout(majMbar, 50); });
 majMbar();

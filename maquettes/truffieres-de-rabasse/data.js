@@ -52,7 +52,7 @@ const CATS = [
 const RAW = [
   ['truffes-noires-fraiches-entieres', 'Truffes noires fraîches entières', 'Catégorie I, dès 50 g', 8450, IMG.W_FRESH, 'fraiche', 'Récolte en cours'],
   ['truffe-noire-fraiche-en-morceaux', 'Truffe noire fraîche en morceaux', 'Catégorie II, dès 50 g', 7450, IMG.W_MORC, 'fraiche', 'Récolte en cours'],
-  ['rape-a-truffe', 'Râpe à truffe Truffières de Rabasse', 'Inox', 990, U + '2024/09/Rape-a-truffe-Truffieres-de-Rabasse.jpg', 'fraiche'],
+  ['rape-a-truffe', 'Râpe à truffe Truffières de Rabasse', 'Inox', 990, U + '2024/09/Rape-a-truffe-Truffieres-de-Rabasse.jpg', 'fraiche', '', 'cov'],
   ['carpaccio-truffe-ete', 'Carpaccio de truffe d’été', '40 g', 1390, U + '2025/10/3527904430025-Lamelles-de-Truffe-d-ete-40g.webp', 'verrine'],
   ['brisures-truffe-ete', 'Brisures de truffe d’été', '25 g', 1190, U + '2025/11/3527904430032-Brisures-de-Truffes-25g.webp', 'verrine'],
   ['sel-camargue-truffe', 'Sel de Camargue IGP saveur truffe', '50 g', 450, U + '2025/11/3527904430513-Sel-de-Camargue-IGP-saveur-Truffe.webp', 'condiments'],
