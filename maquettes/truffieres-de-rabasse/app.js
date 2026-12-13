@@ -62,7 +62,7 @@ function toast(msg) {
 }
 
 /* ---------- Gabarits communs ---------- */
-const LINKS = [['La truffe', '#/la-truffe'], ['Les usages', '#/les-usages'], ['À propos', '#/a-propos'], ['Recettes', '#/recettes'], ['Contact', '#/contact']];
+const LINKS = [['La truffe', '#/la-truffe'], ['Les usages', '#/les-usages'], ['À propos', '#/a-propos'], ['Recettes', '#/recettes'], ['Journal', '#/journal'], ['Contact', '#/contact']];
 const logo = (w) => `<a class="logo${w ? ' w' : ''}" href="#/" aria-label="Truffières de Rabasse, accueil"><img src="${IMG.LOGO}" alt="Truffières de Rabasse"></a>`;
 const nav = (dark, act) => `<header class="nav${dark ? ' ovl' : ''}">${logo(dark)}
 <nav>${LINKS.map(([l, h]) => `<a href="${h}" class="${l === act ? 'on' : ''}">${l}</a>`).join('')}</nav>
@@ -75,7 +75,7 @@ const foot = `<footer class="foot">
 <div class="c"><div>${logo(true)}<p style="margin:18px 0 18px;max-width:30ch">Expert de la truffe en Provence depuis 1996.</p>
 <div class="soc"><a class="icb dk" href="tel:+33490020120" aria-label="Appeler le 04 90 02 01 20" title="04 90 02 01 20">${I.phone}</a><a class="icb dk" href="mailto:contact@truffieresderabasse.com" aria-label="Écrire à contact@truffieresderabasse.com" title="contact@truffieresderabasse.com">${I.mail}</a><a class="icb dk" href="#/contact" aria-label="Nous trouver, Vaucluse" title="Vaucluse, Provence">${I.pin}</a></div></div>
 <div><h5>Boutique</h5><a href="#/boutique/fraiche">Truffe fraîche</a><a href="#/boutique/verrine">Truffes en verrine</a><a href="#/boutique/condiments">Huiles et condiments</a><a href="#/boutique/coffrets">Coffrets cadeaux</a></div>
-<div><h5>La maison</h5><a href="#/a-propos">Notre histoire</a><a href="#/a-propos">Le chef</a><a href="#/la-truffe">Notre terroir</a><a href="#/recettes">Recettes</a></div>
+<div><h5>La maison</h5><a href="#/a-propos">Notre histoire</a><a href="#/a-propos">Le chef</a><a href="#/la-truffe">Notre terroir</a><a href="#/recettes">Recettes</a><a href="#/journal">Journal</a></div>
 <div><h5>Service client</h5><a href="#/contact">Livraison et retours</a><a href="#/les-usages">Espace professionnel</a><a href="#/contact">Contact</a><a>Mon compte</a></div></div>
 <div class="b"><span>© 2026 Truffières de Rabasse</span><span class="pay"><em>CB</em><em>VISA</em><em>MASTERCARD</em><em>PAYPAL</em></span></div></footer>`;
 const page = (dark, act, body) => nav(dark, act) + body + club + foot;
@@ -152,6 +152,31 @@ R['contact'] = () => page(false, 'Contact', `
 <div class="sujets" data-a="seg">${['Une commande', 'Espace professionnel', 'Export', 'Autre demande'].map((s, i) => `<button type="button" class="${i ? '' : 'on'}">${s}</button>`).join('')}</div>
 <form data-a="form" data-msg="Merci, votre message a bien été envoyé. Nous vous répondons rapidement."><div class="r2"><label class="fld"><span>Nom</span><input required></label><label class="fld"><span>E-mail</span><input type="email" required></label></div><div class="r2"><label class="fld"><span>Téléphone</span><input type="tel"></label><label class="fld"><span>Objet</span><input></label></div><label class="fld"><span>Message</span><textarea required></textarea></label><label class="chk"><input type="checkbox" required>J’accepte que mes données soient utilisées pour répondre à ma demande.</label><button class="btn n" style="margin-top:10px">Envoyer le message <i>${I.arrow}</i></button></form></div></section>
 <section class="sec" style="padding-top:20px"><div class="trio" style="margin-top:0">${[['Particuliers', 'Une question sur une commande, la livraison réfrigérée ou la conservation de vos truffes.'], ['Restaurants et épiceries', 'Formats professionnels, tarifs, truffe fraîche et aides culinaires.'], ['Industriels et export', 'Produits alimentaires intermédiaires et marque de distributeur.']].map(([t, p]) => `<div><h3>${t}</h3><p>${p}</p></div>`).join('')}</div></section>`);
+
+
+/* Journal (blog) : guides vers les contenus du site + annonces réelles publiées sur le blog */
+const GUIDES = [
+  ['Les variétés', 'Truffe noire, d’hiver ou d’été : comment les reconnaître', 'Tuber melanosporum, brumale et aestivum : leurs saisons, leurs parfums et leurs usages en cuisine.', IMG.T_NOIRE, '#/la-truffe'],
+  ['Conseils', 'Bien conserver et cuire la truffe fraîche', 'Lit de riz, bocal hermétique, ajout à la toute dernière minute : les gestes qui préservent ses arômes.', IMG.ZOOM, '#/la-truffe'],
+  ['Terroir', 'Du cavage au marché de Carpentras', 'Au pied du mont Ventoux, le chien marque la cachette et le picouloun déterre la truffe.', IMG.TRUFFIERE, '#/la-truffe'],
+  ['Recettes', 'Les idées du chef Christian Étienne', 'Brouillade, Saint-Jacques, fraises au balsamique truffé : la truffe à la portée de tous.', IMG.EPI, '#/recettes'],
+  ['Savoir-faire', 'La truffe sous toutes ses formes', 'Fraîche, en verrine, en huile ou à l’apéritif : les trois gammes de la maison.', IMG.BAN2, '#/les-usages'],
+];
+const NEWS = [
+  ['avis-de-fusion-truffieres-de-rabasse', 'Avis de fusion – Truffières de Rabasse', '1 août 2023', 'Avis de projet de fusion par voie d’absorption de Le Moulin de Baptiste (société absorbée) par Truffières de Rabasse.'],
+  ['avis-de-fusion-moulin-de-baptiste', 'Avis de fusion – Moulin de Baptiste', '1 août 2023', 'Avis de projet de fusion par voie d’absorption de Le Moulin de Baptiste (société absorbée) par Truffières de Rabasse.'],
+];
+R['journal'] = (slug) => {
+  const n = NEWS.find((x) => x[0] === slug);
+  if (n) return page(false, 'Journal', `<section class="art"><div class="fil"><a href="#/">Accueil</a> / <a href="#/journal">Journal</a> / Annonce</div><span class="pill">Annonce</span><h1>${n[1]}</h1><p class="dt">Publié le ${n[2]}</p><p class="lead2">${n[3]}</p><p>Le texte complet de l’avis légal est reproduit sur cette page dans le site final.</p><a class="lk back" href="#/journal">${I.arrow} Retour au journal</a></section>`);
+  const [f, ...rest] = GUIDES;
+  return page(false, 'Journal', `
+<section class="bh jh"><div><div class="fil"><a href="#/">Accueil</a> / Journal</div><h1>Le journal</h1></div><p>Tout savoir sur l’univers de la truffe : variétés, conseils de conservation, terroir de Provence et recettes du chef Christian Étienne.</p></section>
+<section class="sec" style="padding-top:40px"><a class="jf" href="${f[4]}"><div class="im"><img src="${f[3]}" alt=""></div><div class="t"><span class="pill">${f[0]}</span><h2>${f[1]}</h2><p>${f[2]}</p><span class="lk">Lire le guide ${I.arrow}</span></div></a>
+<div class="jg">${rest.map(([c, t, p, im, h]) => `<a href="${h}"><div class="im"><img src="${im}" alt="" loading="lazy"></div><small>${c}</small><h3>${t}</h3><p>${p}</p></a>`).join('')}</div></section>
+<section class="sec"><div class="tete"><div><div class="ey">Vie de la maison</div><h2>Annonces</h2></div></div>
+<div class="news">${NEWS.map(([sl, t, d, ex]) => `<a href="#/journal/${sl}"><span class="dt">${d}</span><div><h3>${t}</h3><p>${ex}</p></div><span class="icb">${I.arrow}</span></a>`).join('')}</div></section>`);
+};
 
 /* Boutique */
 R['boutique'] = (cat) => {
@@ -262,7 +287,7 @@ R['confirmation'] = () => {
 function summaryFrom(o) { const keep = cart; cart = o.items; const h = summary(); cart = keep; return h; }
 
 /* ---------- Routeur ---------- */
-const TITLES = { '': 'La truffe noire, en haute couture', 'la-truffe': 'La truffe', 'les-usages': 'Les usages', 'a-propos': 'À propos', recettes: 'Recettes', contact: 'Contact', boutique: 'Boutique', panier: 'Panier', livraison: 'Livraison', paiement: 'Paiement', confirmation: 'Confirmation' };
+const TITLES = { '': 'La truffe noire, en haute couture', 'la-truffe': 'La truffe', 'les-usages': 'Les usages', 'a-propos': 'À propos', recettes: 'Recettes', contact: 'Contact', journal: 'Journal', boutique: 'Boutique', panier: 'Panier', livraison: 'Livraison', paiement: 'Paiement', confirmation: 'Confirmation' };
 function render() {
   const parts = location.hash.replace(/^#\/?/, '').split('/');
   const [r, arg] = parts;
