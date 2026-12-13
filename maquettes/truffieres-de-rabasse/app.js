@@ -56,7 +56,7 @@ function addToCart(id, q = 1, w) {
 let tt;
 function toast(msg, cartLink = true) {
   let t = $('.toast');
-  if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+  if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite'); document.body.appendChild(t); }
   t.innerHTML = `<span>${esc(msg)}</span>${cartLink ? '<a href="#/panier">Voir le panier</a>' : ''}`;
   t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 3200);
 }
@@ -68,12 +68,13 @@ const nav = (dark, act) => `<header class="nav${dark ? ' ovl' : ''}">${logo(dark
 <nav>${LINKS.map(([l, h]) => `<a href="${h}" class="${l === act ? 'on' : ''}">${l}</a>`).join('')}</nav>
 <div class="d"><a class="hide-m" aria-label="Nous trouver sur la carte" title="Nous trouver" href="#/contact/carte">${I.pin}</a><a class="hide-m" href="#/compte" data-a="soon" aria-label="Mon compte">${I.user}</a><a class="pan" href="#/panier" aria-label="Panier">${I.bag}<b>${totals().n}</b></a><a class="btn ${dark ? 'w' : 'n'} sm" href="#/boutique">Boutique</a><button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mnav" data-a="menu"><span></span><span></span><span></span></button></div></header>
 <div class="mnav" id="mnav"><span class="mnav-t">Menu</span>${LINKS.map(([l, h]) => `<a href="${h}" class="${l === act ? 'on' : ''}">${l}</a>`).join('')}<div class="mnav-f">${btn('Découvrir la boutique', '#/boutique', 'n full')}</div><div class="mnav-b"><span>04 90 02 01 20</span><a class="icb" href="tel:+33490020120" aria-label="Appeler">${I.phone}</a><a class="icb" href="mailto:contact@truffieresderabasse.com" aria-label="Écrire">${I.mail}</a><a class="icb" href="#/contact/carte" aria-label="Nous trouver">${I.pin}</a></div></div>`;
-const club = `<section class="club"><div><div class="ey">Le club des amateurs</div><h2>Recettes du chef et ouverture des récoltes</h2><p>Tests produits, expériences culinaires, astuces de professionnels et bien d’autres surprises.</p></div>
-<form data-a="club"><input type="email" required placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail"><button class="btn n" style="padding:6px 6px 6px 22px">S’inscrire <i>${I.arrow}</i></button></form></section>`;
+const club = `<section class="club"><div><div class="ey">Le club des amateurs</div><h2>Dans les coulisses de la truffe</h2><p>Découvrez nos recettes, nos conseils de dégustation et les actualités de la saison.</p></div>
+<div class="club-f"><form data-a="club" novalidate><label class="sr" for="club-mail">Votre adresse e-mail</label><input id="club-mail" name="email" type="email" required autocomplete="email" placeholder="Votre adresse e-mail" aria-describedby="club-msg club-rgpd"><button class="btn n" type="submit">S’inscrire <i>${I.arrow}</i></button></form>
+<p class="club-msg" id="club-msg" role="status" aria-live="polite"></p><p class="club-rgpd" id="club-rgpd">Une lettre par mois au plus, désinscription en un clic. Vos données restent chez Truffières de Rabasse : <a href="#/legal/confidentialite">politique de confidentialité</a>.</p></div></section>`;
 const foot = `<section class="reasw"><div class="reas">${[['truck', 'Livraison offerte', 'dès 75 € d’achat'], ['lock', 'Paiement sécurisé', 'carte bancaire ou PayPal'], ['check', 'Certifié IFS Food', 'sécurité et qualité'], ['award', 'Depuis 1996', 'truffe de Provence']].map(([k, t, p]) => `<div>${icb(k, false, true)}<p><b>${t}</b><span>${p}</span></p></div>`).join('')}</div></section>
 <footer class="foot">
 <div class="c"><div>${logo(true)}<p style="margin:18px 0 18px;max-width:30ch">Expert de la truffe en Provence depuis 1996.</p>
-<div class="soc"><a class="icb dk" href="tel:+33490020120" aria-label="Appeler le 04 90 02 01 20" title="04 90 02 01 20">${I.phone}</a><a class="icb dk" href="mailto:contact@truffieresderabasse.com" aria-label="Écrire à contact@truffieresderabasse.com" title="contact@truffieresderabasse.com">${I.mail}</a><a class="icb dk" href="#/contact/carte" aria-label="Nous trouver sur la carte" title="140 impasse les Archers, 84310 Morières-lès-Avignon">${I.pin}</a></div></div>
+<address class="coord"><a href="tel:+33490020120">${I.phone}<span>04 90 02 01 20</span></a><a href="mailto:contact@truffieresderabasse.com">${I.mail}<span>contact@truffieresderabasse.com</span></a><a href="#/contact/carte">${I.pin}<span>140 impasse les Archers<br>84310 Morières-lès-Avignon</span></a></address></div>
 <div><h5>Boutique</h5><a href="#/boutique/fraiche">Truffe fraîche</a><a href="#/boutique/verrine">Truffes en verrine</a><a href="#/boutique/condiments">Huiles et condiments</a><a href="#/boutique/coffrets">Coffrets cadeaux</a></div>
 <div><h5>La maison</h5><a href="#/a-propos">Notre histoire</a><a href="#/a-propos">Le chef</a><a href="#/la-truffe">Notre terroir</a><a href="#/recettes">Recettes</a><a href="#/journal">Journal</a></div>
 <div><h5>Service client</h5><a href="#/contact">Livraison et retours</a><a href="#/les-usages">Espace professionnel</a><a href="#/contact">Contact</a><a href="#/compte" data-a="soon">Mon compte</a></div></div>
@@ -91,12 +92,12 @@ const fixHearts = () => document.querySelectorAll('.pc').forEach((c) => { const 
 const R = {};
 
 R[''] = () => page(true, '', `
-<section class="hero"><img src="${IMG.HERO}" alt="Truffes noires fraîches dans les mains d’un trufficulteur"><div class="t"><div class="ey">Le couturier de la truffe depuis 1996</div>
+<section class="hero"><img fetchpriority="high" decoding="async" src="${IMG.HERO}" alt="Truffes noires fraîches dans les mains d’un trufficulteur"><div class="t"><div class="ey">Le couturier de la truffe depuis 1996</div>
 <h1>La truffe noire, en haute couture</h1><p>Son parfum envoûtant, sa saveur inoubliable : elle fait partie du patrimoine gastronomique français. Truffe de Provence et créations du chef étoilé Christian Étienne.</p>
 <div class="acts">${btn('Choisir ma truffe fraîche', '#/produit/truffes-noires-fraiches-entieres', 'w')}<a class="btn ghost" href="#/boutique/coffrets">Offrir un coffret<i>${I.arrow}</i></a></div></div>
 <div class="kpi"><div><b>1996</b><span>Création de la maison</span></div><div><b>Chef étoilé</b><span>Christian Étienne<em class="m-off">, maître cuisinier de France</em></span></div><div><b>30 %</b><span>à l’export<em class="m-off"> (chiffre d’affaires)</em></span></div><span class="live">Truffe fraîche : récolte de mi-novembre à mars</span></div></section>
 <section class="sec"><div class="tete"><div><div class="ey">L’art de la truffe en cuisine</div><h2>Trois gammes,<br>une même passion</h2></div><a class="lk" href="#/boutique">Découvrir la boutique ${I.arrow}</a></div>
-<div class="gam">${[['La truffe à cuisiner', 'Fraîche, en verrine, entière ou en copeaux', IMG.MAINS2, 'fraiche'], ['Les aides culinaires', 'Huiles, vinaigres, sauces et condiments', IMG.BAN2, 'condiments'], ['Les prêts à déguster', 'Noix, tartinables et omelettes', IMG.CAJOU2, 'aperitif']].map(([t, s, im, c]) => `<a href="#/boutique/${c}"><img src="${im}" alt="" loading="lazy"><div class="c"><div><h3>${t}</h3><span>${s}</span></div><span class="rd">${I.arrow}</span></div></a>`).join('')}</div></section>
+<div class="gam">${[['La truffe à cuisiner', 'Fraîche, en verrine, entière ou en copeaux', IMG.MAINS2, 'fraiche'], ['Les aides culinaires', 'Huiles, vinaigres, sauces et condiments', IMG.BAN2, 'condiments'], ['Les prêts à déguster', 'Noix, tartinables et omelettes', IMG.CAJOU2, 'aperitif']].map(([t, s, im, c]) => `<a href="#/boutique/${c}" aria-label="${t} : ${s}"><img src="${im}" alt="" decoding="async"><div class="c"><div><h3>${t}</h3><span>${s}</span></div><span class="rd">${I.arrow}</span></div></a>`).join('')}</div></section>
 <section class="chefb"><div class="im"><img src="${IMG.PORTRAIT}" alt="Christian Étienne sentant une truffe noire"></div>
 <div class="t"><div class="ey">Le couturier de la truffe</div><h2 class="serif">Christian Étienne</h2><p class="nick">«&nbsp;Le pape de la truffe&nbsp;»</p>
 <p>À l’image d’un créateur de mode, notre chef étoilé excelle dans la confection de recettes originales. Il décline les parfums et les saveurs de la truffe au fil des collections, et devine les goûts de demain.</p>
@@ -105,7 +106,7 @@ R[''] = () => page(true, '', `
 <section class="sec"><div class="tete"><div><div class="ey">Nos coffrets, pour offrir et vous régaler</div><h2>Notre sélection</h2></div><a class="lk" href="#/boutique">Toute la boutique ${I.arrow}</a></div>
 <div class="grid">${['truffes-noires-fraiches-entieres', 'kit-brouillade', 'coffret-indispensable', 'coffret-special-pasta'].map((i) => card(P[i])).join('')}</div></section>
 <section class="engag"><div class="big"><img src="${IMG.TRUFFIERE}" alt="Trufficulteur et son chien cherchant la truffe dans la truffière" style="position:absolute;inset:0;object-position:30% 50%" loading="lazy"><div class="t"><div class="ey" style="color:#C8C8C8">La Rabasse</div><h2>Une truffe d’ici, un goût d’exception</h2><p>À l’ombre du mont Ventoux, la truffe de Provence se récolte de mi-novembre à mars. Elle se vend sur les marchés de Carpentras et de Richerenches.</p>${btn('Tout savoir sur la truffe', '#/la-truffe', 'w')}</div></div>
-<div class="lst"><h3>Nos engagements</h3><div>${icb('check', false, true)}<p><b>Certifié IFS Food</b><span>Sécurité et qualité des aliments</span></p></div><div>${icb('leaf', false, true)}<p><b>Label PME+ depuis 2019</b><span>Démarche RSE évaluée chaque année</span></p></div><div>${icb('award', false, true)}<p><b>Entreprise innovante</b><span>Omelettes à la truffe primées en 2016</span></p></div></div></section>`);
+<div class="lst"><h3>Nos engagements</h3><div>${icb('check', false, true)}<p><b>Certifié IFS Food</b><span>Sécurité et qualité des aliments</span></p></div><div>${icb('leaf', false, true)}<p><b>Label PME+ depuis 2019</b><span>Démarche RSE évaluée chaque année</span></p></div><div>${icb('award', false, true)}<p><b>Entreprise innovante</b><span>Omelettes à la truffe primées en 2016</span></p></div><a class="lk lst-lien" href="#/a-propos/labels">Nos labels et certifications ${I.arrow}</a></div></section>`);
 
 R['la-truffe'] = () => page(true, 'La truffe', `
 <section class="ph2"><img src="${IMG.COUPE}" alt="Truffe noire tranchée"><div class="t"><div class="fil"><a href="#/">Accueil</a> / La truffe</div><div class="ey">Patrimoine gastronomique</div><h1>La truffe</h1><p>Son parfum envoûtant, sa saveur inoubliable : elle fait partie du patrimoine gastronomique français. Si tout le monde la connaît, la déguster était le privilège des initiés. Aujourd’hui, tout le monde peut savourer cette expérience.</p></div></section>
@@ -133,7 +134,7 @@ R['a-propos'] = () => page(true, 'À propos', `
 <section class="split dk chef"><div class="im" style="position:relative"><img src="${IMG.PORTRAIT}" alt="Christian Étienne" style="filter:grayscale(1)"></div><div class="t"><div class="ey">L’art de la truffe</div><h2 class="serif">Christian Étienne</h2><p class="nick">«&nbsp;Le pape de la truffe&nbsp;»</p><p>Chef étoilé, maître cuisinier de France et associé de l’entreprise, figure emblématique de la gastronomie française, il veille sur la transmission de son savoir. Sa passion est l’ingrédient mystère qui donne un supplément d’âme à nos recettes.</p><p>À l’image d’un créateur de mode, il décline les parfums de la truffe au fil des collections. Son fameux « menu tout truffe » a fait sa légende à Avignon.</p><div class="chips"><span>Chef étoilé</span><span>Maître cuisinier de France</span><span>Associé de la maison</span></div></div></section>
 <section class="split rev"><div class="im"><img src="${IMG.AMB}" alt="" loading="lazy"></div><div class="t"><div class="ey">Recherche et qualité</div><h2>L’artisanat et l’innovation, cousus main</h2><p>Toutes les créations du chef sont élaborées avec notre Pôle de Recherche et Développement, pour des produits traditionnels et originaux, adaptés aux gourmets initiés ou non.</p><p>Notre Service Qualité, unique dans le secteur de la truffe, travaille avec les fournisseurs chaque jour. Labellisée entreprise innovante depuis sa création, la maison a été récompensée par de nombreux prix.</p></div></section>
 <section class="sec"><div class="tete"><div><div class="ey">Nos engagements RSE</div><h2>Une responsabilité qui va au-delà de notre activité</h2></div><p>Portée par un comité RSE dédié, notre démarche est mesurée chaque année et partagée avec nos clients, nos collaborateurs et nos partenaires.</p></div>
-<div class="lab"><div><img src="${IMG.PME}" alt="Label PME+"><div><h3>Label PME+ depuis 2019</h3><p>Engagement des PME françaises dans une démarche de responsabilité sociétale, évaluée chaque année par un organisme indépendant.</p></div></div><div><img src="${IMG.IFS}" alt="IFS Food"><div><h3>Certification IFS Food</h3><p>Référentiel international de sécurité et de qualité des aliments et de maîtrise des processus de fabrication.</p></div></div></div>
+<div class="lab" id="labels"><div><img src="${IMG.PME}" alt="Label PME+"><div><h3>Label PME+ depuis 2019</h3><p>Engagement des PME françaises dans une démarche de responsabilité sociétale, évaluée chaque année par un organisme indépendant.</p></div></div><div><img src="${IMG.IFS}" alt="IFS Food"><div><h3>Certification IFS Food</h3><p>Référentiel international de sécurité et de qualité des aliments et de maîtrise des processus de fabrication.</p></div></div></div>
 <div class="rse">${[['Préserver nos ressources', ['Emballages éco-conçus', 'Déchets triés et valorisés', 'Énergie suivie']], ['Prendre soin des collaborateurs', ['Formation', 'Santé et sécurité', 'Échanges et cohésion']], ['Un approvisionnement local', ['Fournisseurs français privilégiés', 'Relations durables', 'Critères RSE dans les achats']], ['Qualité et sécurité', ['Amélioration continue', 'Sécurité alimentaire IFS', 'Nouvelles recettes']], ['Faire vivre le territoire', ['Partenariats locaux', 'Accueil de stagiaires', 'Transmission du savoir-faire']]].map(([t, l], i) => `<div><span class="num">0${i + 1}</span><h3>${t}</h3><ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></section>`);
 
 const RECETTES = [['Truffe à cuisiner', 'La brouillade à la truffe', 'Un classique : quelques lamelles sur des œufs brouillés, ou le Kit Brouillade pour la réussir à coup sûr.', IMG.W_KIT, 'kit-brouillade'], ['Truffe à cuisiner', 'Saint-Jacques et copeaux de truffe', 'Quelques copeaux en touche élégante sur des Saint-Jacques à peine rôties.', IMG.EPI, 'truffes-noires-fraiches-entieres'], ['Prêts à déguster', 'Le « trunch » du week-end', 'Un brunch à la truffe : omelette en brouillade ou nature, en petites bouchées.', IMG.PARTAGE, 'kit-brouillade'], ['Aides culinaires', 'Fraises poêlées au balsamique truffé', 'Une réduction de vinaigre balsamique à la truffe sur une poêlée de fraises : étonnant.', IMG.BAN3, 'huile-olive-truffe'], ['Prêts à déguster', 'Thon en crumble de noix truffées', 'Des noix de cajou à la truffe concassées au pilon, sur une belle tranche de thon.', IMG.CAJOU2, 'noix-cajou-truffe-ete'], ['Le conseil du chef', 'À la dernière minute', 'Ajoutez la truffe sur le plat bien chaud, juste avant de servir : la chaleur suffit à libérer ses parfums.', IMG.ZOOM, 'truffes-noires-fraiches-entieres']];
@@ -322,7 +323,7 @@ window.addEventListener('hashchange', () => {
   /* Transition native entre les pages (View Transitions API), avec repli simple */
   if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(aller); else aller();
 });
-function goCarte() { if (location.hash === '#/contact/carte') setTimeout(() => { const c = document.getElementById('carte'); if (c) { if (window.__lenis) window.__lenis.scrollTo(c, { offset: -90 }); else c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 60); }
+function goCarte() { const ancre = location.hash.split('/')[2]; if (ancre && ancre !== 'carte' && !location.hash.startsWith('#/produit') && !location.hash.startsWith('#/boutique') && !location.hash.startsWith('#/legal') && !location.hash.startsWith('#/journal')) setTimeout(() => { const c = document.getElementById(ancre); if (c) { if (window.__lenis) window.__lenis.scrollTo(c, { offset: -110 }); else c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 400); if (location.hash === '#/contact/carte') setTimeout(() => { const c = document.getElementById('carte'); if (c) { if (window.__lenis) window.__lenis.scrollTo(c, { offset: -90 }); else c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 60); }
 
 /* ---------- Interactions ---------- */
 document.addEventListener('click', (e) => {
@@ -333,7 +334,7 @@ document.addEventListener('click', (e) => {
   const keep = () => { const y = scrollY; render(); scrollTo(0, y); };
   if (act === 'menu') { const on = $('.mnav').classList.toggle('on'); document.body.classList.toggle('menu-on', on); a.setAttribute('aria-expanded', on); a.setAttribute('aria-label', on ? 'Fermer le menu' : 'Ouvrir le menu'); if (on) setTimeout(() => { const f = $('.mnav a'); if (f) f.focus(); }, 60); }
   else if (act === 'soon') { e.preventDefault(); toast('L’espace client sera disponible à la mise en ligne du site', false); }
-  else if (act === 'add') { addToCart(d.id); }
+  else if (act === 'add') { addToCart(d.id); a.classList.add('ajoute'); a.setAttribute('aria-label', 'Ajouté au panier'); clearTimeout(a.__t); a.__t = setTimeout(() => { a.classList.remove('ajoute'); a.setAttribute('aria-label', 'Ajouter au panier'); }, 1800); }
   else if (act === 'fav') { fav = fav.includes(d.id) ? fav.filter((x) => x !== d.id) : [...fav, d.id]; store.set('fav', fav); a.classList.toggle('on'); }
   else if (act === 'gal') { gal = +d.i; keep(); }
   else if (act === 'w') { wSel = +d.w; keep(); }
@@ -368,7 +369,14 @@ document.addEventListener('change', (e) => {
 });
 document.addEventListener('submit', (e) => {
   const fm = e.target, act = fm.dataset.a; e.preventDefault();
-  if (act === 'club') { fm.innerHTML = '<span style="padding:12px 0;color:#D4D4D4">Merci, vous êtes inscrit au club des amateurs.</span>'; }
+  if (act === 'club') {
+    const inp = fm.querySelector('input'), msg = fm.parentElement.querySelector('.club-msg'), v = inp.value.trim();
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    fm.classList.toggle('err', !ok); inp.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    if (!ok) { msg.className = 'club-msg err'; msg.textContent = v ? 'Cette adresse e-mail ne semble pas valide. Vérifiez-la, par exemple prenom@domaine.fr.' : 'Indiquez votre adresse e-mail pour vous inscrire.'; inp.focus(); return; }
+    fm.classList.add('ok'); fm.querySelector('button').disabled = true; inp.readOnly = true;
+    msg.className = 'club-msg ok'; msg.textContent = `Merci ! Un e-mail de confirmation vient d’être envoyé à ${v}.`;
+  }
   else if (act === 'form') { if (!fm.reportValidity()) return; fm.innerHTML = `<p style="padding:20px 0;font-size:17px">${fm.dataset.msg}</p>`; }
   else if (act === 'promo') { const i = fm.querySelector('input'); i.value = ''; i.placeholder = 'Ce code n’est pas valide'; }
   else if (act === 'liv') {
@@ -548,9 +556,16 @@ majMbar();
       (g ? [...g.querySelectorAll('.a-p, .a-bas, .a-i')] : [en.target]).forEach(montrer);
     }), { rootMargin: '0px 0px -8% 0px' });
     cibles.forEach((e) => { if (e.closest('.hero, .ph2')) setTimeout(() => montrer(e), 60); else io.observe(e); });
-    parallaxe(); mots(); aimants(); photosSouris();
+    parallaxe(); mots(); aimants();
   };
-  function montrer(t) { t.classList.add('vu'); if (io) io.unobserve(t); }
+  function montrer(t) {
+    if (io) io.unobserve(t);
+    const img = t.classList.contains('a-p') && t.querySelector('img');
+    if (img && !img.complete) { // jamais de cadre vide : la photo apparaît une fois chargée
+      const go = () => t.classList.add('vu'); img.addEventListener('load', go, { once: true }); img.addEventListener('error', go, { once: true }); setTimeout(go, 4000); return;
+    }
+    t.classList.add('vu');
+  }
   // une fois l'entrée terminée, l'élément retrouve son état normal (les survols reprennent la main)
   document.addEventListener('animationend', (e) => {
     const t = e.target.closest('.a-masque, .a-bas, .a-gauche, .a-a, .a-i, .a-p, .a-lettres');

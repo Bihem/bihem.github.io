@@ -71,9 +71,9 @@ const RAW = [
   ['houmous-truffe-ete', 'Houmous à la truffe d’été', '100 g', 590, U + '2025/11/3527904430483-Houmous-a-la-Truffe-d-ete-100g.webp', 'aperitif'],
   ['gaufrettes-truffe-ete', 'Gaufrettes apéritives à la truffe d’été', '60 g', 590, U + '2025/11/3527904430735-CATGD-Gaufrettes-Truffe-60g.webp', 'aperitif', '', 'b0'],
   ['kit-brouillade', 'Kit Brouillade', 'Coffret cadeau', 1590, IMG.W_KIT, 'coffrets', 'Idée cadeau'],
-  ['coffret-elegance', 'L’Élégance', 'Coffret cadeau', 3790, IMG.W_ELEG, 'coffrets', 'Idée cadeau', 'b3'],
-  ['coffret-special-pasta', 'Le Spécial Pasta', 'Coffret cadeau', 2090, IMG.W_PASTA, 'coffrets', 'Idée cadeau', 'b3'],
-  ['coffret-indispensable', 'L’Indispensable', 'Coffret cadeau', 1790, IMG.W_INDISP, 'coffrets', 'Idée cadeau', 'b3'],
+  ['coffret-elegance', 'L’Élégance', 'Coffret cadeau', 3790, IMG.W_ELEG, 'coffrets', 'Idée cadeau', 'b3 z13'],
+  ['coffret-special-pasta', 'Le Spécial Pasta', 'Coffret cadeau', 2090, IMG.W_PASTA, 'coffrets', 'Idée cadeau', 'b3 z13'],
+  ['coffret-indispensable', 'L’Indispensable', 'Coffret cadeau', 1790, IMG.W_INDISP, 'coffrets', 'Idée cadeau', 'b3 z13'],
 ];
 const PRODUCTS = RAW.map(([id, nm, fmt, pr, img, cat, tag, fx]) => ({ id, nm, fmt, pr, img, cat, tag: tag || '', fx: fx || '', fresh: cat === 'fraiche' && id !== 'rape-a-truffe' }));
 const P = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]));
