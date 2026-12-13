@@ -263,6 +263,7 @@ function render() {
   const fn = R[r] || R[''];
   if (r === 'produit' && arg !== render.last) { gal = 0; qSel = 1; wSel = 100; }
   render.last = arg;
+  document.body.dataset.r = r;
   app.innerHTML = fn(arg);
   document.title = (r === 'produit' && P[arg] ? P[arg].nm : TITLES[r] || TITLES['']) + ' | Truffières de Rabasse';
   if (r === 'boutique' && arg && render.scroll !== false) { /* catégorie : on remonte en haut de liste */ }
