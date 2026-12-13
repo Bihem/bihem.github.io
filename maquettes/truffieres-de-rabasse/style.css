@@ -761,3 +761,4 @@ body.navback .nav.ovl{animation:navBack .5s ease both}
 @keyframes navOut{from{transform:translateY(0)}to{transform:translateY(-100%)}}
 @keyframes navBack{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){body.sc .nav.ovl,body.sc.navout .nav.ovl,body.navback .nav.ovl{animation:none}}
+.tag{display:none!important}
