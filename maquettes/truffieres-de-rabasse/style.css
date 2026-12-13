@@ -710,3 +710,11 @@ html,body{overflow-x:clip}
 .club,.reasw{background:#F4F4F4!important}
 .club form{background:#fff;border-color:#E2E2E2}
 .reasw .reas{padding-top:8px}
+/* Contours des cercles : noirs sur fond clair, blancs sur fond noir */
+.icb{border-color:var(--n)}
+.icb.dk,.foot .soc .icb{border-color:#fff;color:#fff}
+.pc .hrt,.pc .l .add,.qty,.cart .q{border-color:var(--n)!important}
+.chefb .icb,.ct .co .icb{border-color:#fff}
+.haut{border:1px solid #fff}
+.rd{border:1px solid var(--n)}
+.gam .rd{border-color:#fff}
