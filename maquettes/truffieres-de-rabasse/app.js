@@ -216,7 +216,7 @@ R['produit'] = (id) => {
 ${p.fresh ? `<div class="note">${I.cal}<p><b>Prix du marché.</b> Le cours de la truffe fraîche varie chaque semaine selon la récolte.</p></div>
 <div class="lbl">Présentation</div><div class="seg"><button class="${id.includes('entieres') ? 'on' : ''}" data-go="#/produit/truffes-noires-fraiches-entieres">Entière<span>Catégorie I, 1,69 € / g</span></button><button class="${id.includes('morceaux') ? 'on' : ''}" data-go="#/produit/truffe-noire-fraiche-en-morceaux">En morceaux<span>Catégorie II, 1,49 € / g</span></button></div>
 <div class="lbl">Poids <span>Quelques copeaux suffisent à parfumer un plat</span></div><div class="wts">${WEIGHTS.map((w) => `<button class="${w === wSel ? 'on' : ''}" data-a="w" data-w="${w}"><span class="r"></span>${w} g<b>${eur(PER_G[id] * w)}</b></button>`).join('')}</div>` : ''}
-<div class="buy"><div class="qty"><button data-a="q" data-d="-1" aria-label="Moins">−</button><span>${qSel}</span><button data-a="q" data-d="1" aria-label="Plus">+</button></div><button class="btn n" data-a="buy" data-id="${id}">Ajouter au panier, ${eur(unit * qSel)}<i>${I.arrow}</i></button></div>
+<div class="buy"><div class="qty"><button data-a="q" data-d="-1" aria-label="Moins">−</button><span>${qSel}</span><button data-a="q" data-d="1" aria-label="Plus">+</button></div><button class="btn n" data-a="buy" data-id="${id}">Ajouter au panier<span class="bp">, ${eur(unit * qSel)}</span><i>${I.arrow}</i></button></div>
 <button class="ppb" data-a="buynow" data-id="${id}">Payer avec <em><i>Pay</i>Pal</em></button>
 <div class="ass"><div>${I.truck}Livraison offerte dès 75 € d’achat</div><div>${I.lock}Paiement sécurisé par carte ou PayPal</div><div>${I.leaf}${p.fresh ? 'Truffe de Provence, récoltée de mi-novembre à mars' : 'Fabriqué en France, certifié IFS Food'}</div></div>
 <div class="acc"><details open><summary>Description</summary><p>${desc}</p></details>${D[2] ? `<details><summary>${/^Composition/.test(D[2]) ? 'Composition' : 'Ingrédients'}</summary><p>${D[2].replace(/^Composition : /, '')}</p></details>` : ''}${p.fresh ? `<details open><summary>Conservation</summary><p>Conservez la truffe dans une boîte hermétique avec du papier absorbant, à changer tous les deux jours, au réfrigérateur entre 2 °C et 5 °C. Dégustez-la rapidement : les truffes de début de saison sont plus délicates. Elle peut aussi se congeler pour prolonger sa conservation.</p></details>` : ''}<details><summary>Livraison</summary><p>${p.fresh ? 'Nos truffes sont expédiées du lundi au jeudi matin, aucun envoi le week-end. Le prix de la truffe fraîche varie chaque semaine en fonction du marché : nous ne pouvons donc pas différer vos livraisons. Photos non contractuelles.' : 'Livraison à domicile, offerte dès 75 € d’achat.'}</p></details></div></div></section>
@@ -312,7 +312,7 @@ function render() {
   if (r === 'produit' && arg !== render.last) { gal = 0; qSel = 1; wSel = 100; }
   render.last = arg;
   document.body.dataset.r = r;
-  app.innerHTML = fn(arg);
+  app.innerHTML = fn(arg).replace(/« /g, '«&nbsp;').replace(/ »/g, '&nbsp;»').replace(/ ([:;!?])(?=[\s<])/g, '&nbsp;$1');
   document.title = (r === 'produit' && P[arg] ? P[arg].nm : TITLES[r] || TITLES['']) + ' | Truffières de Rabasse';
   if (r === 'boutique' && arg && render.scroll !== false) { /* catégorie : on remonte en haut de liste */ }
 }
