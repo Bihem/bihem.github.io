@@ -892,3 +892,40 @@ body.menu-on .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45de
   .nav .d{gap:14px}
   .nav .logo{width:128px;height:32px}
 }
+.m-off{font-style:normal}
+@media (max-width:960px){
+  .m-off{display:none}
+  /* Gammes : carrousel horizontal au doigt */
+  .gam{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--px)*-1);padding:0 var(--px) 4px;scrollbar-width:none}
+  .gam::-webkit-scrollbar{display:none}
+  .gam a{flex:0 0 82%;height:440px!important;scroll-snap-align:start;scroll-margin-left:var(--px)}
+  .gam .c{left:20px;right:20px;bottom:20px}
+  .gam h3{font-size:21px}
+  /* Chef : portrait mieux cadré */
+  .chefb .im{min-height:0!important;aspect-ratio:4/5}
+  .chefb .im>img{object-position:50% 25%}
+  .chefb .t{padding:40px var(--px) 48px!important}
+  .chefb h2.serif{font-size:clamp(40px,11vw,52px)!important}
+  .facts{grid-template-columns:repeat(3,1fr)!important;gap:12px!important}
+  .facts b{font-size:15px!important;line-height:1.25}
+  .facts span{font-size:11.5px}
+  /* Produits : images moins hautes */
+  .pc .im{height:180px!important}
+  .pc h4{font-size:14px;line-height:1.35}
+  .pc .l b{font-size:14.5px}
+  /* Garanties : 2 x 2, icône au-dessus du texte */
+  .reasw .reas{grid-template-columns:1fr 1fr!important;gap:28px 16px!important;padding:8px 0 40px!important}
+  .reasw .reas div{flex-direction:column;align-items:flex-start;gap:12px}
+  .reasw .reas .icb{width:42px;height:42px}
+  .reasw .reas b{font-size:14.5px}
+  .reasw .reas span{font-size:13px}
+  /* Engagements */
+  .engag .big{min-height:440px!important}
+  .engag .big h2{font-size:32px}
+  .engag .lst h3{font-size:20px}
+  /* Rythme vertical */
+  .tete{margin-bottom:20px}
+  .tete h2{font-size:34px!important}
+  .club{padding:56px var(--px) 40px!important}
+  .club h2{font-size:28px!important}
+}
