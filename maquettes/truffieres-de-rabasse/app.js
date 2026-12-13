@@ -362,5 +362,5 @@ haut && haut.addEventListener('click', () => window.scrollTo({ top: 0, behavior:
 const majNav = () => document.body.classList.toggle('sc', scrollY > 40);
 window.addEventListener('scroll', majNav, { passive: true }); majNav();
 /* Hauteur réelle de l'en-tête, pour décaler la page */
-const majNavh = () => { const n = document.querySelector('header.nav'); if (n) document.documentElement.style.setProperty('--navh', n.offsetHeight + 'px'); };
+const majNavh = () => { const n = document.querySelector('header.nav'); document.body.classList.toggle('ovlp', !!document.querySelector('.nav.ovl')); if (n) document.documentElement.style.setProperty('--navh', n.offsetHeight + 'px'); };
 window.addEventListener('resize', majNavh); window.addEventListener('hashchange', () => setTimeout(majNavh, 0)); window.addEventListener('scroll', majNavh, { passive: true }); majNavh();

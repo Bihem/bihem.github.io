@@ -734,14 +734,7 @@ body.sc .nav.ovl .pan b{background:var(--n);color:#fff}
 body.sc .bar{top:72px}
 @media (max-width:860px){.bar{top:72px}body.sc .bar{top:64px}}
 
-/* En-tête : vraie barre pleine, même au-dessus du grand visuel */
-.nav.ovl,body.sc .nav.ovl{position:sticky!important;top:0;background:#fff!important;color:var(--n)!important;max-width:none;box-shadow:0 1px 0 rgba(14,14,14,.08)}
-.nav.ovl .logo img{filter:brightness(0)!important}
-.nav.ovl .btn.w{background:var(--n);color:#fff}
-.nav.ovl .btn.w:hover{background:#fff;color:var(--n);border-color:var(--n)}
-.nav.ovl .pan b{background:var(--n);color:#fff}
-.ph2 .t{padding-top:96px}
-.hero{height:min(780px,calc(100vh - 84px))}
+
 /* En-tête fixe (compatible tous navigateurs) */
 .nav,.nav.ovl,body.sc .nav,body.sc .nav.ovl{position:fixed!important;top:0;left:0;right:0;max-width:1440px;margin:0 auto;z-index:80}
 #app{padding-top:var(--navh,84px)}
@@ -750,3 +743,11 @@ body[data-r="livraison"] #app,body[data-r="paiement"] #app,body[data-r="confirma
 .mnav{z-index:90}
 body.sc .nav{padding-top:22px;padding-bottom:22px}
 .nav{transition:box-shadow .3s}
+
+/* En-tête comme abazdeco.fr : transparent sur le grand visuel, barre blanche dès qu'on défile */
+body.ovlp #app{padding-top:0}
+body:not(.sc) .nav.ovl{background:transparent;color:#fff;box-shadow:none}
+body:not(.sc) .nav.ovl .logo img{filter:brightness(0) invert(1)}
+body.sc .nav.ovl{background:rgba(255,255,255,.97);color:var(--n);box-shadow:0 1px 0 rgba(14,14,14,.08);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+body.sc .nav.ovl .logo img{filter:brightness(0)}
+.nav{transition:background-color .5s,color .5s,box-shadow .4s}
