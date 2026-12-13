@@ -742,3 +742,9 @@ body.sc .bar{top:72px}
 .nav.ovl .pan b{background:var(--n);color:#fff}
 .ph2 .t{padding-top:96px}
 .hero{height:min(780px,calc(100vh - 84px))}
+/* En-tête fixe (compatible tous navigateurs) */
+.nav,.nav.ovl,body.sc .nav,body.sc .nav.ovl{position:fixed!important;top:0;left:0;right:0;max-width:1440px;margin:0 auto;z-index:80}
+#app{padding-top:var(--navh,84px)}
+body[data-r="livraison"] #app,body[data-r="paiement"] #app,body[data-r="confirmation"] #app{padding-top:0}
+.bar{top:var(--navh,84px)!important}
+.mnav{z-index:90}
