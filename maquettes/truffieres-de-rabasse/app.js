@@ -314,6 +314,7 @@ function render() {
   document.body.dataset.r = r;
   app.innerHTML = fn(arg).replace(/« /g, '«&nbsp;').replace(/ »/g, '&nbsp;»').replace(/ ([:;!?])(?=[\s<])/g, '&nbsp;$1');
   document.title = (r === 'produit' && P[arg] ? P[arg].nm : TITLES[r] || TITLES['']) + ' | Truffières de Rabasse';
+  if (window.animer) animer();
   if (r === 'boutique' && arg && render.scroll !== false) { /* catégorie : on remonte en haut de liste */ }
 }
 window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); goCarte(); });
@@ -385,7 +386,7 @@ render();
 goCarte();
 /* Bouton « remonter en haut » */
 const haut = document.querySelector('.haut');
-const majHaut = () => haut && haut.classList.toggle('on', scrollY > 600);
+const majHaut = () => { if (!haut) return; const f = document.querySelector('.foot'); const pres = f && f.getBoundingClientRect().top < innerHeight - 80; haut.classList.toggle('on', scrollY > 600 && !pres); };
 window.addEventListener('scroll', majHaut, { passive: true }); majHaut();
 haut && haut.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 /* En-tête fixe : bascule en blanc dès qu'on défile */
@@ -448,3 +449,83 @@ majMbuy();
 
 window.addEventListener('hashchange', () => { document.body.classList.remove('menu-on'); setTimeout(majMbar, 50); });
 majMbar();
+
+
+/* ---------- Animations premium (inspirées d'abazdeco.fr) ----------
+   Titres révélés ligne par ligne, apparitions en fondu, photos dévoilées de bas en haut,
+   parallaxe douce sur les grandes images, rideau d'ouverture à la première visite. */
+(() => {
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const TUNNEL = ['panier', 'livraison', 'paiement', 'confirmation'];
+  const TITRES = 'h1, h2';
+  const APPARAIT = ['.ey', '.fil', '.hero p', '.ph2 p', '.acts', '.kpi>div', '.facts>div', '.stats>div', '.chefb .t p', '.chefb .btn', '.split .t>*:not(h2):not(.ey)',
+    '.tete .lk', '.intro2 p', '.intro2 .btn', '.pc', '.rgrid>a', '.jg>a', '.jf', '.trio>div', '.lab>div', '.rse>div', '.pros>*', '.steps4>*', '.var>*', '.faq details',
+    '.us .t>*:not(h2)', '.engag .big .t>*:not(h2):not(.ey)', '.engag .lst>div', '.engag .lst h3', '.reas>div', '.club p', '.club form', '.ct .co>*:not(h2)', '.ct form', '.news a',
+    '.legal p', '.fp .inf>*:not(h1)', '.fp .main', '.bar', '.feat .t>*', '.info>*', '.tl2>*', '.duo .t>*', '.chefc', '.foot .c>div'];
+  const PHOTOS = '.gam a, .chefb .im, .split .im, .engag .big, .us .im, .rgrid .im, .jg .im, .jf .im, .duo .ims>div, .ct .co .im';
+  const PARALLAXE = [['.hero>img', .1], ['.ph2>img', .08], ['.engag .big>img', .06], ['.chefb .im>img', .05], ['.split .im img', .05]];
+  let io = null, dernier = null;
+  const route = () => location.hash.replace(/^#\/?/, '').split('/')[0];
+
+  window.animer = () => {
+    const app = document.getElementById('app');
+    if (!app) return;
+    if (calme || TUNNEL.includes(route())) { app.classList.add('anim-off'); return; }
+    app.classList.remove('anim-off');
+    const nouvellePage = location.hash !== dernier;
+    dernier = location.hash;
+    const cibles = [];
+    app.querySelectorAll(TITRES).forEach((h) => {
+      if (h.closest('.pc, .mnav, .box, .sum')) return;
+      if (!h.querySelector(':scope > .rl')) h.innerHTML = `<span class="rl"><span>${h.innerHTML}</span></span>`;
+      h.classList.add('a-t'); cibles.push(h);
+    });
+    const vus = new Set();
+    APPARAIT.forEach((sel) => app.querySelectorAll(sel).forEach((e) => {
+      if (vus.has(e) || e.closest('.a-a, details') || e.classList.contains('a-t')) return;
+      vus.add(e); e.classList.add('a-a'); cibles.push(e);
+    }));
+    app.querySelectorAll(PHOTOS).forEach((e) => { e.classList.add('a-p'); cibles.push(e); });
+    // décalage en cascade entre éléments frères
+    const groupes = new Map();
+    cibles.forEach((e) => { const p = e.parentElement; groupes.set(p, (groupes.get(p) || []).concat(e)); });
+    groupes.forEach((l) => l.forEach((e, i) => e.style.setProperty('--d', Math.min(i * 0.08, 0.48).toFixed(2) + 's')));
+    PARALLAXE.forEach(([sel, f]) => app.querySelectorAll(sel).forEach((img) => { img.dataset.px = f; img.classList.add('a-x'); }));
+    if (!nouvellePage) { // simple mise à jour de la page (quantité, poids…) : pas de nouvelle animation
+      app.classList.add('anim-instant');
+      cibles.forEach((e) => e.classList.add('vu'));
+      requestAnimationFrame(() => requestAnimationFrame(() => app.classList.remove('anim-instant')));
+      parallaxe(); return;
+    }
+    if (io) io.disconnect();
+    io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { const g = en.target.closest('.gam'); (g ? [...g.querySelectorAll('.a-p')] : [en.target]).forEach((t) => { t.classList.add('vu'); io.unobserve(t); }); } }), { rootMargin: '0px 0px -8% 0px' });
+    cibles.forEach((e) => io.observe(e));
+    parallaxe();
+  };
+
+  let attente = false;
+  function parallaxe() {
+    attente = false;
+    if (calme || innerWidth < 961) return;
+    const vh = innerHeight;
+    document.querySelectorAll('#app .a-x').forEach((img) => {
+      const r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      img.style.setProperty('--py', ((r.top + r.height / 2 - vh / 2) * -img.dataset.px).toFixed(1) + 'px');
+    });
+  }
+  addEventListener('scroll', () => { if (!attente) { attente = true; requestAnimationFrame(parallaxe); } }, { passive: true });
+  addEventListener('resize', parallaxe);
+
+  // Rideau d'ouverture : une seule fois par visite
+  let deja = false; try { deja = sessionStorage.getItem('rideau') === '1'; sessionStorage.setItem('rideau', '1'); } catch (e) {}
+  if (!calme && !deja) {
+    const r = document.createElement('div');
+    r.className = 'rideau';
+    r.innerHTML = `<div class="mot"><img src="${IMG.LOGO}" alt=""><span>Truffe noire de Provence, depuis 1996</span></div>`;
+    document.body.appendChild(r);
+    const fin = () => { if (r.classList.contains('fin')) return; r.classList.add('fin'); setTimeout(() => r.remove(), 1100); };
+    addEventListener('load', () => setTimeout(fin, 650)); setTimeout(fin, 2200);
+  }
+  animer();
+})();
