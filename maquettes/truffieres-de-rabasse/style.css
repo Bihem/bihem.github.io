@@ -1108,7 +1108,7 @@ body.menu-on .mbuy{opacity:0!important;pointer-events:none}}
 /* Rideau d'ouverture */
 .rideau{position:fixed;inset:0;z-index:200;background:#fff;display:grid;place-items:center;transition:opacity .9s var(--ease) .1s,visibility .9s}
 .rideau .mot{display:flex;flex-direction:column;align-items:center;gap:16px;opacity:0;transform:translateY(12px);animation:monte .9s var(--ease) .05s forwards}
-.rideau img{width:auto;height:58px;object-fit:contain}
+.rideau img{width:auto;height:58px;object-fit:contain;filter:brightness(0)}
 .rideau span{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#6B6B6B}
 .rideau.fin{opacity:0;visibility:hidden}
 @keyframes monte{to{opacity:1;transform:none}}
