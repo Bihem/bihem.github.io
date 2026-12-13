@@ -2,7 +2,7 @@
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app');
 const ic = (d, extra = '') => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" ${extra}>${d}</svg>`;
-const icb = (k, dark) => `<span class="icb${dark ? ' dk' : ''}">${I[k]}</span>`;
+const icb = (k, dark, fill) => `<span class="icb${dark ? ' dk' : ''}">${I[k]}</span>`;
 const I = {
   arrow: ic('<path d="M4 12h16M14 6l6 6-6 6"/>'),
   search: ic('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
@@ -68,12 +68,12 @@ const nav = (dark, act) => `<header class="nav${dark ? ' ovl' : ''}">${logo(dark
 <nav>${LINKS.map(([l, h]) => `<a href="${h}" class="${l === act ? 'on' : ''}">${l}</a>`).join('')}</nav>
 <div class="d"><a class="hide-m" aria-label="Rechercher" href="#/boutique">${I.search}</a><a class="hide-m" aria-label="Mon compte">${I.user}</a><a class="pan" href="#/panier" aria-label="Panier">${I.bag}<b>${totals().n}</b></a><a class="btn ${dark ? 'w' : 'n'} sm" href="#/boutique">Boutique</a><button class="burger" aria-label="Menu" data-a="menu">${I.menu}</button></div></header>
 <div class="mnav"><button class="x" data-a="menu">Fermer</button><a href="#/boutique">Boutique</a>${LINKS.map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</div>`;
-const club = `<section class="club"><div><div class="ey">Le club des amateurs</div><h2>Recettes du chef et ouverture des récoltes, une fois par mois</h2></div>
+const club = `<section class="club"><div><div class="ey">Le club des amateurs</div><h2>Recettes du chef et ouverture des récoltes</h2><p>Une lettre par mois, rien de plus. Désinscription en un clic.</p></div>
 <form data-a="club"><input type="email" required placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail"><button class="btn w" style="padding:6px 6px 6px 22px">S’inscrire <i>${I.arrow}</i></button></form></section>`;
 const foot = `<footer class="foot">
 <div class="reas">${[['truck', 'Livraison offerte', 'dès 75 € d’achat'], ['lock', 'Paiement sécurisé', 'carte bancaire ou PayPal'], ['check', 'Certifié IFS Food', 'sécurité et qualité'], ['award', 'Depuis 1996', 'truffe de Provence']].map(([k, t, p]) => `<div>${icb(k, true)}<p><b>${t}</b><span>${p}</span></p></div>`).join('')}</div>
 <div class="c"><div>${logo(true)}<p style="margin:18px 0 18px;max-width:30ch">Expert de la truffe en Provence depuis 1996.</p>
-<a class="fl" href="tel:+33490020120">${I.phone}04 90 02 01 20</a><a class="fl" href="mailto:contact@truffieresderabasse.com">${I.mail}contact@truffieresderabasse.com</a><span class="fl">${I.pin}Vaucluse, Provence</span></div>
+<div class="soc"><a class="icb dk" href="tel:+33490020120" aria-label="Appeler le 04 90 02 01 20" title="04 90 02 01 20">${I.phone}</a><a class="icb dk" href="mailto:contact@truffieresderabasse.com" aria-label="Écrire à contact@truffieresderabasse.com" title="contact@truffieresderabasse.com">${I.mail}</a><a class="icb dk" href="#/contact" aria-label="Nous trouver, Vaucluse" title="Vaucluse, Provence">${I.pin}</a></div></div>
 <div><h5>Boutique</h5><a href="#/boutique/fraiche">Truffe fraîche</a><a href="#/boutique/verrine">Truffes en verrine</a><a href="#/boutique/condiments">Huiles et condiments</a><a href="#/boutique/coffrets">Coffrets cadeaux</a></div>
 <div><h5>La maison</h5><a href="#/a-propos">Notre histoire</a><a href="#/a-propos">Le chef</a><a href="#/la-truffe">Notre terroir</a><a href="#/recettes">Recettes</a></div>
 <div><h5>Service client</h5><a href="#/contact">Livraison et retours</a><a href="#/les-usages">Espace professionnel</a><a href="#/contact">Contact</a><a>Mon compte</a></div></div>
@@ -105,7 +105,7 @@ R[''] = () => page(true, '', `
 <section class="sec"><div class="tete"><div><div class="ey">Nos coffrets, pour offrir et vous régaler</div><h2>Notre sélection</h2></div><a class="lk" href="#/boutique">Toute la boutique ${I.arrow}</a></div>
 <div class="grid">${['truffes-noires-fraiches-entieres', 'kit-brouillade', 'coffret-indispensable', 'coffret-special-pasta'].map((i) => card(P[i])).join('')}</div></section>
 <section class="engag"><div class="big"><img src="${IMG.TRUFFIERE}" alt="Trufficulteur et son chien cherchant la truffe dans la truffière" style="position:absolute;inset:0;object-position:30% 50%" loading="lazy"><div class="t"><div class="ey" style="color:#C8C8C8">La Rabasse</div><h2>Une truffe d’ici, un goût d’exception</h2><p>À l’ombre du mont Ventoux, la truffe de Provence se récolte de mi-novembre à mars. Elle se vend sur les marchés de Carpentras et de Richerenches.</p>${btn('Tout savoir sur la truffe', '#/la-truffe', 'w')}</div></div>
-<div class="lst"><h3>Nos engagements</h3><div>${icb('check')}<p><b>Certifié IFS Food</b><span>Sécurité et qualité des aliments</span></p></div><div>${icb('leaf')}<p><b>Label PME+ depuis 2019</b><span>Démarche RSE évaluée chaque année</span></p></div><div>${icb('award')}<p><b>Entreprise innovante</b><span>Omelettes à la truffe primées en 2016</span></p></div></div></section>`);
+<div class="lst"><h3>Nos engagements</h3><div>${icb('check', false, true)}<p><b>Certifié IFS Food</b><span>Sécurité et qualité des aliments</span></p></div><div>${icb('leaf', false, true)}<p><b>Label PME+ depuis 2019</b><span>Démarche RSE évaluée chaque année</span></p></div><div>${icb('award', false, true)}<p><b>Entreprise innovante</b><span>Omelettes à la truffe primées en 2016</span></p></div></div></section>`);
 
 R['la-truffe'] = () => page(true, 'La truffe', `
 <section class="ph2"><img src="${IMG.COUPE}" alt="Truffe noire tranchée"><div class="t"><div class="fil"><a href="#/">Accueil</a> / La truffe</div><div class="ey">Patrimoine gastronomique</div><h1>La truffe</h1><p>Son parfum envoûtant, sa saveur inoubliable : elle fait partie du patrimoine gastronomique français. Si tout le monde la connaît, la déguster était le privilège des initiés. Aujourd’hui, tout le monde peut savourer cette expérience.</p></div></section>

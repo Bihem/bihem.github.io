@@ -510,3 +510,13 @@ h2{line-height:1.08}
 /* ---- v5 : plus aucune touche crème ; texte du chef en blanc ---- */
 .chefb .t p:not(.nick),.split.chef .t p:not(.nick){color:#fff}
 .chefb .facts span{color:#BDBDBD}
+/* Pastilles pleines noires (engagements) */
+.icb.fill{background:var(--n);border-color:var(--n);color:#fff}
+/* Club des amateurs : titre mieux composé */
+.club{grid-template-columns:1fr minmax(0,500px);gap:56px 80px;padding:88px var(--px) 80px;align-items:end}
+.club h2{font-size:clamp(30px,3.2vw,44px);line-height:1.08;max-width:15ch}
+.club p{color:#A3A3A3;font-size:15px;margin-top:14px}
+/* Pied de page : contacts en icônes */
+.foot .soc{display:flex;gap:10px}
+.foot .soc .icb{width:44px;height:44px;margin:0;transition:background .2s,color .2s}
+.foot .soc .icb:hover{background:#fff;color:var(--n);border-color:#fff}
