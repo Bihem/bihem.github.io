@@ -462,3 +462,11 @@ body,#app{background:#fff}
 .bar{background:rgba(255,255,255,.94)}
 .feat{background:var(--sf)}
 .pro{background:none}
+/* Bloc du chef : côté droit en noir */
+.chefb{background:var(--n)!important;color:var(--bl)}
+.chefb .t p{color:#D3CDC6}
+.chefb .ey{color:#A7A099}
+.chefb .facts{border-color:#2E2A27}
+.chefb .facts span{color:#A7A099}
+.chefb .ins{border-color:var(--n)}
+.chefb .btn.n{background:var(--bl);color:var(--n)}.chefb .btn.n i{background:var(--n);color:var(--bl)}
