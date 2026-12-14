@@ -1471,3 +1471,20 @@ body.menu-on .mbar,body.menu-on .haut{opacity:0!important;pointer-events:none}
 body.sc .nav.ovl,.nav:not(.ovl){background:#fff!important}
 /* v88 — Mobile : pas de chiffres-clés sous les boutons du hero */
 @media (max-width:960px){.hero .kpi{display:none!important}.hero{padding-bottom:44px!important}}
+/* v89 — Infos reprises du site actuel : engagements détaillés, chiffres RSE, valeurs nutritionnelles */
+.rse p{font-size:13.5px;color:var(--tx);line-height:1.5;margin:0 0 12px}
+.rse-k{margin-top:16px;background:var(--n);color:#fff;border-radius:var(--r,12px);padding:clamp(24px,3vw,40px)}
+.rse-k h3{font-size:18px;font-weight:600;margin-bottom:20px}
+.rse-k>div{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 24px}
+.rse-k>div>div{display:flex;flex-direction:column;gap:4px;border-top:1px solid rgba(255,255,255,.18);padding-top:14px}
+.rse-k b{font-family:Inter,system-ui,sans-serif;font-size:clamp(26px,2.4vw,34px);font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.rse-k span{font-size:13.5px;color:#D6D6D6;line-height:1.4}
+.rse-k em{font-style:normal;font-size:12px;color:#9E9E9E}
+@media (max-width:860px){.rse-k>div{grid-template-columns:1fr 1fr;gap:22px 16px}}
+.acc .den{font-size:14px;color:var(--tx);margin:8px 0 12px}
+.nut{width:100%;border-collapse:collapse;font-size:14px}
+.nut caption{text-align:left;font-size:12.5px;color:var(--gr,#6B6B6B);padding-bottom:8px}
+.nut th,.nut td{padding:9px 0;border-top:1px solid var(--bd);text-align:left;font-weight:400}
+.nut td{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.nut tr:nth-child(3) th,.nut tr:nth-child(5) th{padding-left:14px;color:var(--tx)}
+.trio p a{text-decoration:underline;text-underline-offset:3px}

@@ -53,8 +53,8 @@ const CATS = [
 
 /* [id, nom, format, prix (centimes), image, catégorie, tag] */
 const RAW = [
-  ['truffes-noires-fraiches-entieres', 'Truffes noires fraîches entières', 'Catégorie I, dès 50 g', 8450, IMG.W_FRESH, 'fraiche', 'Récolte en cours'],
-  ['truffe-noire-fraiche-en-morceaux', 'Truffe noire fraîche en morceaux', 'Catégorie II, dès 50 g', 7450, IMG.W_MORC, 'fraiche', 'Récolte en cours'],
+  ['truffes-noires-fraiches-entieres', 'Truffes noires fraîches entières', 'Catégorie I, dès 50 g', 9250, IMG.W_FRESH, 'fraiche', 'Récolte en cours'],
+  ['truffe-noire-fraiche-en-morceaux', 'Truffe noire fraîche en morceaux', 'Catégorie II, dès 50 g', 7600, IMG.W_MORC, 'fraiche', 'Récolte en cours'],
   ['rape-a-truffe', 'Râpe à truffe Truffières de Rabasse', 'Inox', 990, U + '2024/09/Rape-a-truffe-Truffieres-de-Rabasse.jpg', 'fraiche', '', 'cov'],
   ['carpaccio-truffe-ete', 'Carpaccio de truffe d’été', '40 g', 1390, U + '2025/10/3527904430025-Lamelles-de-Truffe-d-ete-40g.webp', 'verrine', '', 'cov'],
   ['brisures-truffe-ete', 'Brisures de truffe d’été', '25 g', 1190, U + '2025/11/3527904430032-Brisures-de-Truffes-25g.webp', 'verrine'],
@@ -81,9 +81,9 @@ const RAW = [
 const PRODUCTS = RAW.map(([id, nm, fmt, pr, img, cat, tag, fx]) => ({ id, nm, fmt, pr, img, cat, tag: tag || '', fx: fx || '', fresh: cat === 'fraiche' && id !== 'rape-a-truffe' }));
 const P = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]));
 
-/* Truffe fraîche : prix au gramme réels (50 g = 84,50 € et 74,50 €) ; 100/200/400 g calculés au prorata */
+/* Truffe fraîche : prix au gramme relevés sur truffieresderabasse.com le 14/12/2026 (50 g = 92,50 € et 76,00 €). Le cours change chaque semaine. */
 const WEIGHTS = [50, 100, 200, 400];
-const PER_G = { 'truffes-noires-fraiches-entieres': 169, 'truffe-noire-fraiche-en-morceaux': 149 }; // centimes par gramme
+const PER_G = { 'truffes-noires-fraiches-entieres': 185, 'truffe-noire-fraiche-en-morceaux': 152 }; // centimes par gramme
 
 /* Descriptions réelles des fiches produits (truffieresderabasse.com, déc. 2026) : [accroche, texte, ingrédients ou composition] */
 const DESC = {
@@ -112,3 +112,246 @@ const DESC = {
   'coffret-special-pasta': ['Pour sublimer vos pâtes.', 'Une expérience ensoleillée et gourmande, alliant élégance et simplicité.', 'Composition : huiles végétales saveur truffe (100 ml) ; Tartuffade, sauce aux champignons et à la truffe d’été 1,1 % (185 g) ; sauce crémeuse au parmesan et à la truffe d’été 2 % (190 g).'],
   'coffret-indispensable': ['Une touche raffinée à chacun de vos plats.', 'Un coffret alliant élégance et simplicité, pour cuisiner la truffe au quotidien.', 'Composition : huiles végétales saveur truffe (100 ml) ; sel de Camargue saveur truffe (50 g) ; moutarde à la truffe d’été 2 % (100 g).'],
 };
+
+/* Dénomination légale, taux de truffe et valeurs nutritionnelles moyennes pour 100 g (fiches produits de truffieresderabasse.com, relevées le 14/12/2026) */
+const NUTRI = {
+ "sel-camargue-truffe": [
+  "Sel de Camargue IGP saveur truffe (dont 0,28 % de truffe Tuber aestivum Vitt. lyophilisée), 50 g",
+  "Truffe d’été 0,28 %",
+  [
+   "15 kJ / 4 kcal",
+   "< 0,5 g",
+   "0,1 g",
+   "0,5 g",
+   "0 g",
+   "< 0,5 g",
+   "< 0,5 g",
+   "99,2 g"
+  ]
+ ],
+ "carpaccio-truffe-ete": [
+  "Lamelles de truffe d’été 37,5 % dans une huile de tournesol saveur truffe, 40 g",
+  "Truffe d’été 37,5 %",
+  [
+   "2 409 kJ / 586 kcal",
+   "62 g",
+   "7,6 g",
+   "2,4 g",
+   "< 0,5 g",
+   "4 g",
+   "2,5 g",
+   null
+  ]
+ ],
+ "moutarde-truffe-ete": [
+  "Moutarde à la truffe d’été 2 % aromatisée, 100 g",
+  "Truffe d’été 2 %",
+  [
+   "1 357 kJ / 329 kcal",
+   "31 g",
+   "2,2 g",
+   "5,3 g",
+   "1,7 g",
+   "2,7 g",
+   "5,8 g",
+   "4,2 g"
+  ]
+ ],
+ "brisures-truffe-ete": [
+  "Brisures de truffe d’été 83 %, aromatisées, 25 g",
+  "Truffe d’été 83 %",
+  [
+   "179 kJ / 43 kcal",
+   "< 0,5 g",
+   "< 0,1 g",
+   "3,9 g",
+   "< 0,5 g",
+   "5,7 g",
+   "3,3 g",
+   "0,97 g"
+  ]
+ ],
+ "huile-vegetale-truffe": [
+  "Huiles végétales saveur truffe (dont 0,10 % de truffe Tuber aestivum Vitt. lyophilisée), 100 ml",
+  "Truffe d’été 0,10 %",
+  [
+   "3 700 kJ / 900 kcal",
+   "100 g",
+   "14 g",
+   "0 g",
+   "0 g",
+   "0 g",
+   "0 g",
+   "0 g"
+  ]
+ ],
+ "huile-olive-truffe": [
+  "Huile d’olive saveur truffe, 250 ml",
+  "Truffe noire",
+  [
+   "3 700 kJ / 900 kcal",
+   "100 g",
+   "17 g",
+   "0 g",
+   "0 g",
+   "0 g",
+   "0 g",
+   "0 g"
+  ]
+ ],
+ "gaufrettes-truffe-ete": [
+  "Gaufrettes apéritives à la truffe d’été 1,2 %, aromatisées, 60 g",
+  "Truffe d’été 1,2 %",
+  [
+   "2 077 kJ / 496 kcal",
+   "26 g",
+   "16 g",
+   "54 g",
+   "6,3 g",
+   "6,2 g",
+   "11 g",
+   "2,7 g"
+  ]
+ ],
+ "tartuffade": [
+  "Tartuffade, sauce aux champignons et à la truffe d’été 1,1 %, aromatisée, 185 g",
+  "Truffe d’été 1,1 %",
+  [
+   "715 kJ / 173 kcal",
+   "16 g",
+   "2 g",
+   "4,8 g",
+   "< 0,5 g",
+   "1,1 g",
+   "1,9 g",
+   "1,3 g"
+  ]
+ ],
+ "pesto-truffe-ete": [
+  "Sauce pesto basilic à la truffe d’été 1,1 % aromatisée, 180 g",
+  "Truffe d’été 1,1 %",
+  [
+   "1 641 kJ / 399 kcal",
+   "41 g",
+   "4,1 g",
+   "3,1 g",
+   "0,6 g",
+   "3,4 g",
+   "2,6 g",
+   "1,3 g"
+  ]
+ ],
+ "miel-acacia-truffe-ete": [
+  "Miel d’acacia à la truffe d’été 1,1 %, aromatisé, 80 g",
+  "Truffe d’été 1,1 %",
+  [
+   "1 400 kJ / 330 kcal",
+   "< 0,5 g",
+   "0 g",
+   "82 g",
+   "69 g",
+   "< 0,5 g",
+   "< 0,5 g",
+   "0 g"
+  ]
+ ],
+ "sauce-parmesan-truffe": [
+  "Sauce crémeuse au parmesan et à la truffe d’été 2 % aromatisée, 190 g",
+  "Truffe d’été 2 %",
+  [
+   "676 kJ / 163 kcal",
+   "14 g",
+   "9,7 g",
+   "6,4 g",
+   "1,3 g",
+   "< 0,5 g",
+   "2,8 g",
+   "0,95 g"
+  ]
+ ],
+ "truffenade-olives-noires": [
+  "Truffenade aux olives noires saveur truffe, 100 g. Peut contenir quelques éclats de noyaux.",
+  "Truffe d’été 0,5 %",
+  [
+   "866 kJ / 210 kcal",
+   "19 g",
+   "3,6 g",
+   "4,4 g",
+   "1,4 g",
+   "4,9 g",
+   "2,9 g",
+   "2,9 g"
+  ]
+ ],
+ "houmous-truffe-ete": [
+  "Houmous à la truffe d’été 1,1 %, aromatisé, 100 g",
+  "Truffe d’été 1,1 %",
+  [
+   "1 253 kJ / 303 kcal",
+   "27 g",
+   "3,4 g",
+   "8,1 g",
+   "< 0,5 g",
+   "3,9 g",
+   "5,0 g",
+   "1 g"
+  ]
+ ],
+ "mayonnaise-truffe-ete": [
+  "Mayonnaise à la truffe d’été 2 %, aromatisée, 100 g",
+  "Truffe d’été 2 %",
+  [
+   "2 653 kJ / 645 kcal",
+   "70 g",
+   "5,3 g",
+   "2,1 g",
+   "< 0,5 g",
+   "< 0,5 g",
+   "1,5 g",
+   "1,3 g"
+  ]
+ ],
+ "assaisonnement-truffe-ete": [
+  "Assaisonnement à la truffe d’été 1,1 % aromatisé, 45 g",
+  "Truffe d’été 1,1 %",
+  [
+   "1 445 kJ / 341 kcal",
+   "3,2 g",
+   "1 g",
+   "74 g",
+   "5,6 g",
+   "1,5 g",
+   "3,3 g",
+   null
+  ]
+ ],
+ "noix-cajou-truffe-ete": [
+  "Noix de cajou à la truffe d’été 1,1 %, aromatisées, 100 g",
+  "Truffe d’été 1,1 %",
+  [
+   "2 529 kJ / 609 kcal",
+   "47 g",
+   "9,4 g",
+   "24 g",
+   "6,2 g",
+   "5,2 g",
+   "20 g",
+   "1,4 g"
+  ]
+ ],
+ "torsades-truffe-ete": [
+  "Torsades apéritives à la truffe d’été 1,4 %, aromatisées, 60 g",
+  "Truffe d’été 1,4 %",
+  [
+   "2 074 kJ / 496 kcal",
+   "25 g",
+   "17 g",
+   "55 g",
+   "1,6 g",
+   "1,6 g",
+   "11 g",
+   "2,2 g"
+  ]
+ ]
+};
+const NUTRI_L = ['Énergie', 'Matières grasses', 'dont acides gras saturés', 'Glucides', 'dont sucres', 'Fibres alimentaires', 'Protéines', 'Sel'];
