@@ -101,7 +101,7 @@ R[''] = () => page(true, '', `
 <section class="chefb"><div class="im"><img src="${IMG.PORTRAIT}" alt="Christian Étienne sentant une truffe noire"></div>
 <div class="t"><div class="ey">Le couturier de la truffe</div><h2 class="serif">Christian Étienne</h2><p class="nick">«&nbsp;Le pape de la truffe&nbsp;»</p>
 <p>À l’image d’un créateur de mode, notre chef étoilé excelle dans la confection de recettes originales. Il décline les parfums et les saveurs de la truffe au fil des collections, et devine les goûts de demain.</p>
-<div class="facts"><div><b>Maître cuisinier</b><span>de France</span></div><div><b>Associé</b><span>de la maison</span></div><div><b>Avignon</b><span>et son «&nbsp;menu tout truffe&nbsp;»</span></div></div>
+<div class="chips"><span>Chef étoilé</span><span>Maître cuisinier de France</span><span>Associé de la maison</span></div>
 <div>${btn('Découvrir notre histoire', '#/a-propos')}</div></div></section>
 <section class="sec"><div class="tete"><div><div class="ey">Nos coffrets, pour offrir et vous régaler</div><h2>Notre sélection</h2></div><a class="lk" href="#/boutique">Toute la boutique ${I.arrow}</a></div>
 <div class="grid">${['truffes-noires-fraiches-entieres', 'kit-brouillade', 'coffret-indispensable', 'coffret-special-pasta'].map((i) => card(P[i])).join('')}</div></section>

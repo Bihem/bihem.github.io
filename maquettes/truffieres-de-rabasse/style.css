@@ -1492,3 +1492,5 @@ body.sc .nav.ovl,.nav:not(.ovl){background:#fff!important}
 .nav .d>a:not(.btn) .ic{width:22px;height:22px}
 .nav .d{gap:20px}
 @media (max-width:960px){.nav .d{gap:16px}}
+/* v91 — Accueil : chef présenté avec les mêmes pastilles que sur À propos */
+.chefb .chips span{background:none;border-color:#3A3A3A;color:#D4D4D4}
