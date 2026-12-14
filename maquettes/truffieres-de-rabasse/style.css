@@ -1535,3 +1535,33 @@ h1{font-weight:400}
 /* Accueil épuré : pas de bande de réassurance ni d'étiquettes promotionnelles */
 body[data-r=""] .reasw{display:none!important}
 body[data-r=""] .pc .tag{display:none!important}
+/* ===== v100 — Passe haute gamme (2) : boutons rectangulaires, gammes pleine largeur, hero plus grand, animations plus lentes ===== */
+/* Boutons : rectangles à arrondi très léger, sans pastille flèche */
+.btn{border-radius:3px!important;padding:0 30px!important;min-height:52px;gap:0!important;justify-content:center!important;letter-spacing:.02em}
+.btn i{display:none!important}
+.btn.ghost{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.nav .d .btn{min-height:44px;padding:0 24px!important}
+.ppb{border-radius:3px!important}
+.club form{border-radius:3px!important;padding:5px 5px 5px 22px!important}
+.club form .btn{height:50px;min-height:50px;padding:0 26px!important;border-radius:2px!important}
+.mbar{border-radius:4px!important}
+.mbar a{border-radius:3px!important}
+.mbuy button,.mbuy .btn{border-radius:3px!important}
+.fp .buy .qty{border-radius:3px!important}
+/* Hero : titre plus grand */
+@media (min-width:961px){.hero .t{max-width:min(1100px,calc(100vw - 2 * var(--px)))!important}.hero h1{font-size:clamp(60px,7.6vw,124px)!important;line-height:.98!important;letter-spacing:-.015em}.hero .t>p{max-width:520px}}
+/* Gammes : photos pleine largeur et plus hautes (ordinateur) */
+@media (min-width:961px){
+.sec .gam{margin:0 calc(var(--px) * -1);gap:3px!important}
+.gam a{height:min(78vh,780px)!important;border-radius:0!important}
+.gam .c{inset:clamp(32px,3vw,56px)!important}
+.gam h3{font-size:clamp(24px,2vw,32px)!important}
+}
+/* Animations plus lentes et plus douces */
+.a-masque.vu .rl>span{animation-duration:1.8s!important}
+.a-bas.vu{animation-duration:2.2s!important}
+.a-gauche.vu{animation-duration:2.1s!important}
+.a-a.vu{animation-duration:1.4s!important}
+.a-i.vu{animation-duration:1.8s!important}
+.a-p.vu{animation-duration:1.5s!important}
+.a-p.vu img:not(.a-x){animation-duration:2.4s!important}
