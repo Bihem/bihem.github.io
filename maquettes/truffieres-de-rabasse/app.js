@@ -438,7 +438,7 @@ mbar.innerHTML = `<a class="mbar-p" href="#/panier">${I.bag}Panier <span class="
 document.body.appendChild(mbar);
 const majMbar = () => {
   const r = location.hash.replace(/^#\/?/, '').split('/')[0];
-  const exclu = ['panier', 'livraison', 'paiement', 'confirmation', 'produit'].includes(r);
+  const exclu = ['boutique', 'panier', 'livraison', 'paiement', 'confirmation', 'produit'].includes(r);
   const f = document.querySelector('.foot');
   const pres = f && f.getBoundingClientRect().top < innerHeight - 40;
   mbar.classList.toggle('on', !exclu && scrollY > 240 && !pres);
