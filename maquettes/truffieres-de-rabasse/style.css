@@ -1630,3 +1630,14 @@ body[data-r=""] .pc .hrt{background:none!important;border:0!important}
 @media (hover:hover){.pc .l .add:hover{background:var(--n)!important;color:#fff!important;transform:none!important}.pc:hover{box-shadow:none!important}}
 .pc .hrt{background:none!important;border:0!important}
 .pc .tag{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px}
+/* v106 — Responsive : barre de la boutique sur une seule ligne, noms de produits plus compacts, « + » plus facile à toucher */
+@media (max-width:960px){
+.bar{flex-direction:row!important;align-items:center!important;gap:16px!important;padding:0 var(--px)!important}
+.bar .ch{flex:1 1 auto;min-width:0;margin:0!important;padding:0!important;gap:0 22px!important}
+.bar .ch button{padding:16px 0 14px!important}
+.bar .tri{align-self:center!important;flex:none}
+.bar .tri .dd-b{padding:16px 0 14px 12px!important;border-left:1px solid var(--bd)!important}
+.pc h4{font-size:11.5px!important;letter-spacing:.06em!important}
+.pc .l .add{width:40px!important;height:40px!important}
+}
+@media (max-width:600px){.bar .tri .dd-b{font-size:0!important;gap:6px}.bar .tri .dd-b b{font-size:11px!important;letter-spacing:.12em}.bar .tri .dd-b svg{width:12px;height:12px}}
