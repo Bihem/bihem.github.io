@@ -81,7 +81,7 @@ const foot = `<section class="reasw"><div class="reas">${[['truck', 'Livraison o
 <div><h5>Boutique</h5><a href="#/boutique/fraiche">Truffe fraîche</a><a href="#/boutique/verrine">Truffes en verrine</a><a href="#/boutique/condiments">Huiles et condiments</a><a href="#/boutique/coffrets">Coffrets cadeaux</a></div>
 <div><h5>La maison</h5><a href="#/a-propos">Notre histoire</a><a href="#/a-propos">Le chef</a><a href="#/la-truffe">Notre terroir</a><a href="#/recettes">Recettes</a><a href="#/journal">Journal</a></div>
 <div><h5>Service client</h5><a href="#/legal/cgv">Livraison et retours</a><a href="#/les-usages">Espace professionnel</a><a href="#/contact">Contact</a><a href="#/compte" data-a="soon">Mon compte</a></div></div>
-<div class="b"><span>© 2026 Truffières de Rabasse</span><nav class="leg" aria-label="Informations légales"><a href="#/legal/mentions">Mentions légales</a><a href="#/legal/cgv">CGV</a><a href="#/legal/confidentialite">Confidentialité</a><a href="#/legal/cookies">Cookies</a></nav><a class="credit" href="https://dikengadesign.fr" target="_blank" rel="noopener" aria-label="Conçu par Dikenga Design">Conçu par <span class="pied-marque">DIKENGA<sup>®</sup></span></a></div></footer>`;
+<div class="b"><span>© 2026 Truffières de Rabasse</span><nav class="leg" aria-label="Informations légales"><a href="#/legal/mentions">Mentions légales</a><a href="#/legal/cgv">CGV</a><a href="#/legal/confidentialite">Confidentialité</a><a href="#/legal/cookies">Cookies</a><button type="button" class="lienck" data-a="ck-pref">Paramètres des cookies</button></nav><a class="credit" href="https://dikengadesign.fr" target="_blank" rel="noopener" aria-label="Conçu par Dikenga Design">Conçu par <span class="pied-marque">DIKENGA<sup>®</sup></span></a></div></footer>`;
 const page = (dark, act, body) => nav(dark, act) + body + club + foot;
 
 /* Photos à fond blanc éclaircies : rendu en fond CSS (Safari iPhone ignore le fondu d'une image filtrée) */
@@ -333,6 +333,36 @@ window.addEventListener('hashchange', () => {
 function goCarte() { const ancre = location.hash.split('/')[2]; if (ancre && ancre !== 'carte' && !location.hash.startsWith('#/produit') && !location.hash.startsWith('#/boutique') && !location.hash.startsWith('#/legal') && !location.hash.startsWith('#/journal')) setTimeout(() => { const c = document.getElementById(ancre); if (c) { if (window.__lenis) window.__lenis.scrollTo(c, { offset: -110 }); else c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 400); if (location.hash === '#/contact/carte') setTimeout(() => { const c = document.getElementById('carte'); if (c) { if (window.__lenis) window.__lenis.scrollTo(c, { offset: -90 }); else c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 60); }
 
 /* ---------- Interactions ---------- */
+/* ---------- Cookies : carte discrète + centre de préférences (codes Bottega Veneta / Chanel) ---------- */
+const CK = 'rabasse-cookies';
+const ckLire = () => { try { return JSON.parse(localStorage.getItem(CK)); } catch (e) { return null; } };
+const ckCacher = () => { const b = document.querySelector('.ckb'); if (!b) return; b.classList.remove('on'); b.classList.add('off'); setTimeout(() => b.remove(), 900); };
+const ckFermerModale = () => { const m = document.querySelector('.ckm'); if (m && m.open) m.close(); };
+const ckSauver = (mesure) => { try { localStorage.setItem(CK, JSON.stringify({ mesure, date: Date.now() })); } catch (e) {} ckCacher(); ckFermerModale(); toast(mesure ? 'Vos préférences sont enregistrées' : 'Seuls les cookies nécessaires sont utilisés', false); };
+const ckBandeau = () => {
+  if (ckLire() || document.querySelector('.ckb')) return;
+  const b = document.createElement('section'); b.className = 'ckb'; b.setAttribute('aria-label', 'Gestion des cookies');
+  b.innerHTML = `<p class="ckb-t">Votre confidentialité</p><p>Nous utilisons des cookies nécessaires au fonctionnement du site (panier, préférences) et, avec votre accord, des cookies de mesure d’audience. <a href="#/legal/cookies">En savoir plus</a></p><div class="ckb-a"><button type="button" class="btn n" data-a="ck-non">Tout refuser</button><button type="button" class="btn n" data-a="ck-oui">Tout accepter</button></div><button type="button" class="ckb-p" data-a="ck-pref">Personnaliser</button>`;
+  document.body.appendChild(b); requestAnimationFrame(() => requestAnimationFrame(() => b.classList.add('on')));
+};
+const ckModale = () => {
+  let m = document.querySelector('.ckm');
+  if (!m) {
+    m = document.createElement('dialog'); m.className = 'ckm'; m.setAttribute('aria-labelledby', 'ckm-titre');
+    m.innerHTML = `<div class="ckm-h"><h2 id="ckm-titre">Paramètres des cookies</h2><button type="button" class="ckm-x" data-a="ck-x" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div class="ckm-b"><p>Lors de votre visite, le site peut déposer des cookies sur votre appareil. Certains sont indispensables à son fonctionnement, d’autres nous aident à mesurer l’audience. Vous choisissez ceux que vous acceptez, et vous pouvez changer d’avis à tout moment depuis le bas de page.</p>
+<div class="ckm-r"><div><b>Cookies strictement nécessaires</b><span>Panier, préférences et sécurité de la navigation. Ils ne peuvent pas être désactivés.</span></div><em>Toujours actifs</em></div>
+<div class="ckm-r"><div><b id="ck-l-mesure">Mesure d’audience</b><span>Statistiques de fréquentation pour améliorer le site. Conservés 13 mois au maximum.</span></div><input class="sw" type="checkbox" role="switch" id="ck-mesure" aria-labelledby="ck-l-mesure"></div></div>
+<div class="ckm-f"><button type="button" class="btn ln" data-a="ck-non">Tout refuser</button><button type="button" class="btn n" data-a="ck-ok">Confirmer la sélection</button></div>`;
+    document.body.appendChild(m);
+    m.addEventListener('close', () => { if (window.__lenis) window.__lenis.start(); });
+  }
+  const c = ckLire(); m.querySelector('#ck-mesure').checked = !!(c && c.mesure);
+  if (window.__lenis) window.__lenis.stop();
+  m.showModal();
+};
+setTimeout(ckBandeau, 1600);
+
 document.addEventListener('click', (e) => {
   const g = e.target.closest('[data-go]');
   if (g) { location.hash = g.dataset.go; return; }
@@ -340,6 +370,11 @@ document.addEventListener('click', (e) => {
   const d = a.dataset, act = d.a;
   const keep = () => { const y = scrollY; render(); scrollTo(0, y); };
   if (act === 'menu') { const on = $('.mnav').classList.toggle('on'); document.body.classList.toggle('menu-on', on); a.setAttribute('aria-expanded', on); a.setAttribute('aria-label', on ? 'Fermer le menu' : 'Ouvrir le menu'); if (on && e.detail === 0) setTimeout(() => { const f = $('.mnav a'); if (f) f.focus(); }, 60); }
+  else if (act === 'ck-oui') ckSauver(true);
+  else if (act === 'ck-non') ckSauver(false);
+  else if (act === 'ck-ok') ckSauver(!!document.querySelector('#ck-mesure')?.checked);
+  else if (act === 'ck-pref') ckModale();
+  else if (act === 'ck-x') ckFermerModale();
   else if (act === 'soon') { e.preventDefault(); toast('L’espace client sera disponible à la mise en ligne du site', false); }
   else if (act === 'add') { addToCart(d.id); a.classList.add('ajoute'); a.setAttribute('aria-label', 'Ajouté au panier'); clearTimeout(a.__t); a.__t = setTimeout(() => { a.classList.remove('ajoute'); a.setAttribute('aria-label', 'Ajouter au panier'); }, 1800); }
   else if (act === 'fav') { fav = fav.includes(d.id) ? fav.filter((x) => x !== d.id) : [...fav, d.id]; store.set('fav', fav); a.classList.toggle('on'); }

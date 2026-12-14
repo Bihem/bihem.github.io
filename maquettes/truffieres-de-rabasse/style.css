@@ -1,7 +1,7 @@
 :root{--iv:#F4F4F4;--bl:#FFFFFF;--n:#0E0E0E;--tx:#333333;--gr:#6B6B6B;--bd:#E5E5E5;--px:clamp(20px,4.4vw,56px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--iv);color:var(--n);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.65;letter-spacing:-.006em;-webkit-font-smoothing:antialiased}
+body{background:var(--iv);color:var(--n);font-family:"Albert Sans",system-ui,sans-serif;font-size:16px;line-height:1.65;letter-spacing:-.006em;-webkit-font-smoothing:antialiased}
 #app{max-width:1440px;margin:0 auto;background:var(--iv);min-height:100vh}
 img{display:block;width:100%;height:100%;object-fit:cover}
 a{color:inherit;text-decoration:none;cursor:pointer}
@@ -96,7 +96,7 @@ h1,h2,h3,h4{font-family:"Bodoni Moda",serif;font-weight:400;letter-spacing:-.015
 .faq details{border-bottom:1px solid var(--bd);padding:24px 0}
 .faq summary{font-family:"Bodoni Moda";font-size:23px;display:flex;justify-content:space-between;cursor:pointer;list-style:none}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary:after{content:"+";font-family:Inter;font-size:20px}
+.faq summary:after{content:"+";font-family:"Albert Sans";font-size:20px}
 .faq details[open] summary:after{content:"–"}
 .faq p{color:var(--tx);margin-top:8px;max-width:75ch}
 /* Accueil */
@@ -161,7 +161,7 @@ h1,h2,h3,h4{font-family:"Bodoni Moda",serif;font-weight:400;letter-spacing:-.015
 .pc .hrt .ic{width:14px;height:14px}
 .pc .hrt.on{background:var(--n);color:#fff;border-color:var(--n)}
 .pc .hrt.on .ic{fill:currentColor}
-.pc h4{font-family:Inter;font-weight:500;font-size:15px;line-height:1.35;margin:8px 16px 0;min-height:40px}
+.pc h4{font-family:"Albert Sans";font-weight:500;font-size:15px;line-height:1.35;margin:8px 16px 0;min-height:40px}
 .pc .s{font-size:13px;color:var(--gr);margin:2px 16px 0}
 .pc .l{display:flex;justify-content:space-between;align-items:center;margin:auto 16px 0;padding-top:12px}
 .pc .l b{font-weight:600;font-size:15.5px}
@@ -256,7 +256,7 @@ h1,h2,h3,h4{font-family:"Bodoni Moda",serif;font-weight:400;letter-spacing:-.015
 .ck{display:grid;grid-template-columns:1fr minmax(0,420px);gap:32px;padding:32px var(--px) 96px;align-items:start}
 .ck>aside{position:sticky;top:20px}
 .box{background:#fff;border:1px solid #EBEBEB;border-radius:12px;padding:32px 32px;margin-bottom:16px}
-.box h3{font-family:Inter;font-weight:600;font-size:17px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.box h3{font-family:"Albert Sans";font-weight:600;font-size:17px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .box h3 span{font-weight:400;font-size:13.5px;color:var(--gr)}
 .box h3 a{font-weight:500;font-size:13.5px;border-bottom:1px solid var(--n)}
 .fld{display:block;position:relative;margin-bottom:12px}
@@ -412,7 +412,7 @@ h1,h2,h3,h4{font-family:"Bodoni Moda",serif;font-weight:400;letter-spacing:-.015
 .nav nav,.nav .d .btn,.nav .d .hide-m{display:none}
 .burger{display:flex}
 .mnav.on{display:flex;flex-direction:column;position:fixed;inset:0;background:var(--n);color:#fff;z-index:50;padding:88px 32px;gap:16px;font-family:"Bodoni Moda";font-size:32px}
-.mnav .x{position:absolute;top:24px;right:24px;font-family:Inter;font-size:15px}
+.mnav .x{position:absolute;top:24px;right:24px;font-family:"Albert Sans";font-size:15px}
 .intro2,.split,.chefb,.duo,.us .row,.feat,.bh,.ck,.ct,.engag,.lab,.club,.fp{grid-template-columns:1fr}
 .split.rev .im,.us .row:nth-child(even) .im{order:0}
 .split .im,.chefb .im,.us .im{min-height:340px}
@@ -448,7 +448,7 @@ h1,h2,h3,h4{font-family:"Bodoni Moda",serif;font-weight:400;letter-spacing:-.015
 .tete{flex-direction:column;align-items:flex-start}
 .ckf,.foot .b{flex-direction:column}}
 /* ---- v2 : Inter partout, Bodoni réservé aux grands titres ---- */
-h3,h4,.num,.lat,.foot h5,.faq summary,.sum h3,.tt b,.gam h3,.facts b,.hero .kpi b,.stats b,.feat .px b,.fp .prix b,.grp h2,.pros h3,.trio h3,.rse h3,.lab h3,.rgrid h3,.us h2,.var h3,.steps4 h3,.chefc h3,.engag .lst h3,.pro b{font-family:Inter,system-ui,sans-serif;letter-spacing:-.015em}
+h3,h4,.num,.lat,.foot h5,.faq summary,.sum h3,.tt b,.gam h3,.facts b,.hero .kpi b,.stats b,.feat .px b,.fp .prix b,.grp h2,.pros h3,.trio h3,.rse h3,.lab h3,.rgrid h3,.us h2,.var h3,.steps4 h3,.chefc h3,.engag .lst h3,.pro b{font-family:"Albert Sans",system-ui,sans-serif;letter-spacing:-.015em}
 .num{font-size:13px;font-weight:500}
 .lat{font-style:normal;font-size:15px}
 .fp .lat{font-size:16px;font-style:normal}
@@ -534,7 +534,7 @@ body,#app{background:#fff}
 @media (hover:hover){.pc:hover h4{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}}
 .pc .im img.b3{filter:brightness(1.1) contrast(1.04)}
 /* ---- v4 : Inter sur tout le site, empattement seulement sur le hero et le chef ---- */
-h1,h2,h3,h4{font-family:Inter,system-ui,sans-serif;font-weight:500;letter-spacing:-.035em}
+h1,h2,h3,h4{font-family:"Albert Sans",system-ui,sans-serif;font-weight:500;letter-spacing:-.035em}
 h1{line-height:1.02!important}
 h2{line-height:1.08}
 .hero h1,.serif{font-family:"Bodoni Moda",serif!important;font-weight:400!important;letter-spacing:-.015em!important}
@@ -643,7 +643,7 @@ input::placeholder,textarea::placeholder{color:#8A8A8A}
 @media (hover:hover){.chefb .btn.n:hover i{background:#fff;color:var(--n)}}
 /* Les usages : cartes métiers sans contour */
 .pros>div{border:0;border-radius:0;border-top:1px solid #2E2E2E;padding:24px 0 0}
-.pros>div>div{border:0;padding:0;border-radius:0;color:#A3A3A3!important;font-family:Inter,sans-serif;font-size:13px}
+.pros>div>div{border:0;padding:0;border-radius:0;color:#A3A3A3!important;font-family:"Albert Sans",sans-serif;font-size:13px}
 .pros{gap:32px}
 /* Pas de bande blanche entre une section noire et la newsletter */
 .dark+.club,.split.dk+.club,.chefb+.club{margin-top:0;border-top:1px solid #2A2A2A}
@@ -683,7 +683,7 @@ html,body{overflow-x:clip}
 .split,.chefb,.dark,.engag{margin-top:80px}
 .dark{padding:64px var(--px)}
 .tete{margin-bottom:24px;gap:16px}}
-.lat,.fp .lat{font-family:Inter,system-ui,sans-serif!important;font-style:normal!important}
+.lat,.fp .lat{font-family:"Albert Sans",system-ui,sans-serif!important;font-style:normal!important}
 @media (max-width:860px){.fp .main{position:relative!important;height:360px}
 .fp .main img{padding:32px}
 .lbl{flex-wrap:wrap;gap:4px 12px}
@@ -741,13 +741,13 @@ html,body{overflow-x:clip}
 @media (max-width:860px){.map{height:360px}}
 .foot .credit{display:inline-flex;align-items:center;gap:8px;margin:0;color:#8A8A8A;transition:color .25s}
 .foot .credit img{width:20px;height:20px;border-radius:3px;filter:invert(1)}
-.foot .credit b{font-family:Inter,sans-serif;font-weight:700;font-size:14px;letter-spacing:-.02em;color:#fff}
+.foot .credit b{font-family:"Albert Sans",sans-serif;font-weight:700;font-size:14px;letter-spacing:-.02em;color:#fff}
 .foot .credit sup{font-size:.55em;vertical-align:top;position:relative;top:-.1em}
 @media (hover:hover){.foot .credit:hover{color:#fff}}
 .proto{right:auto;left:16px}
 /* Crédit : logotype DIKENGA® identique au portfolio */
 .foot .credit{display:inline;font-size:13px;color:#8A8A8A}
-.foot .pied-marque{font-family:Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;color:#fff;font-size:15px}
+.foot .pied-marque{font-family:"Albert Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;color:#fff;font-size:15px}
 .foot .pied-marque sup{font-size:.55em;top:-.6em;position:relative;vertical-align:baseline}
 .proto{left:50%;right:auto;transform:translateX(-50%)}
 /* Bouton remonter en haut */
@@ -859,7 +859,7 @@ body.menu-on .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45de
 .nav nav,.nav .d .btn,.nav .d .hide-m{display:none}
 .burger{display:flex}
 .nav .logo{width:132px;height:34px}
-.mnav{display:flex;flex-direction:column;position:fixed;left:0;right:0;top:var(--navh,72px);background:#fff;color:var(--n);padding:4px var(--px) 24px;border-bottom:1px solid var(--bd);box-shadow:0 24px 40px -24px rgba(14,14,14,.25);z-index:79;transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s,visibility 0s linear .45s;font-family:Inter,system-ui,sans-serif;font-size:20px;inset:auto 0 auto 0;max-height:calc(100svh - var(--navh,72px));overflow:auto}
+.mnav{display:flex;flex-direction:column;position:fixed;left:0;right:0;top:var(--navh,72px);background:#fff;color:var(--n);padding:4px var(--px) 24px;border-bottom:1px solid var(--bd);box-shadow:0 24px 40px -24px rgba(14,14,14,.25);z-index:79;transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s,visibility 0s linear .45s;font-family:"Albert Sans",system-ui,sans-serif;font-size:20px;inset:auto 0 auto 0;max-height:calc(100svh - var(--navh,72px));overflow:auto}
 .mnav.on{transform:none;opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s,visibility 0s}
 .mnav a{padding:16px 0;border-bottom:1px solid var(--bd);font-weight:500;letter-spacing:-.02em}
 .mnav a.on{text-decoration:underline;text-underline-offset:6px}
@@ -897,7 +897,7 @@ body.menu-on .nav .pan b{background:var(--n);color:#fff}
 .foot .c{grid-template-columns:1fr 1fr}
 .foot .c>div:first-child{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.mbar,.mbar.on,.mnav,.mnav.on{transition:opacity .2s,visibility 0s}}
-@media (max-width:960px){.mnav.on,.mnav{background:#fff!important;color:var(--n)!important;font-family:Inter,system-ui,sans-serif!important;font-size:20px!important;inset:auto 0 auto 0!important;top:var(--navh,72px)!important;padding:4px var(--px) 24px!important;gap:0!important}
+@media (max-width:960px){.mnav.on,.mnav{background:#fff!important;color:var(--n)!important;font-family:"Albert Sans",system-ui,sans-serif!important;font-size:20px!important;inset:auto 0 auto 0!important;top:var(--navh,72px)!important;padding:4px var(--px) 24px!important;gap:0!important}
 .mnav .x{display:none}}
 /* ===== Finition mobile premium ===== */
 @media (max-width:960px){.hero{display:flex!important;flex-direction:column;justify-content:flex-end;height:auto!important;min-height:100svh!important;padding:calc(var(--navh,72px) + 48px) var(--px) 28px!important}
@@ -1380,7 +1380,7 @@ body.sc .nav.ovl .d .btn.w{background-position:0 0!important}
 .nav nav,.nav .d .hide-m{display:none}
 .burger{display:flex}
 .nav .logo{width:132px;height:34px}
-.mnav{display:flex;flex-direction:column;position:fixed;left:0;right:0;top:var(--navh,72px);background:#fff;color:var(--n);padding:4px var(--px) 24px;border-bottom:1px solid var(--bd);box-shadow:0 24px 40px -24px rgba(14,14,14,.25);z-index:79;transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s,visibility 0s linear .45s;font-family:Inter,system-ui,sans-serif;font-size:20px;inset:auto 0 auto 0;max-height:calc(100svh - var(--navh,72px));overflow:auto}
+.mnav{display:flex;flex-direction:column;position:fixed;left:0;right:0;top:var(--navh,72px);background:#fff;color:var(--n);padding:4px var(--px) 24px;border-bottom:1px solid var(--bd);box-shadow:0 24px 40px -24px rgba(14,14,14,.25);z-index:79;transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s,visibility 0s linear .45s;font-family:"Albert Sans",system-ui,sans-serif;font-size:20px;inset:auto 0 auto 0;max-height:calc(100svh - var(--navh,72px));overflow:auto}
 .mnav.on{transform:none;opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s,visibility 0s}
 .mnav a{padding:16px 0;border-bottom:1px solid var(--bd);font-weight:500;letter-spacing:-.02em}
 .mnav a.on{text-decoration:underline;text-underline-offset:6px}
@@ -1389,7 +1389,7 @@ body.sc .nav.ovl .d .btn.w{background-position:0 0!important}
 body.menu-on .nav,body.menu-on .nav.ovl{background:#fff!important;color:var(--n)!important;box-shadow:0 1px 0 var(--bd)}
 body.menu-on .nav .logo img{filter:brightness(0)!important}
 body.menu-on .nav .pan b{background:var(--n);color:#fff}
-.mnav.on,.mnav{background:#fff!important;color:var(--n)!important;font-family:Inter,system-ui,sans-serif!important;font-size:20px!important;inset:auto 0 auto 0!important;top:var(--navh,72px)!important;padding:4px var(--px) 24px!important;gap:0!important}
+.mnav.on,.mnav{background:#fff!important;color:var(--n)!important;font-family:"Albert Sans",system-ui,sans-serif!important;font-size:20px!important;inset:auto 0 auto 0!important;top:var(--navh,72px)!important;padding:4px var(--px) 24px!important;gap:0!important}
 .mnav .x{display:none}
 .mnav{min-height:calc(100svh - var(--navh,72px));padding:24px var(--px) 32px!important;display:flex!important;flex-direction:column}
 .mnav-t{font-size:12px;font-weight:500;letter-spacing:.02em;color:#8A8A8A;margin-bottom:8px}
@@ -1477,7 +1477,7 @@ body.sc .nav.ovl,.nav:not(.ovl){background:#fff!important}
 .rse-k h3{font-size:18px;font-weight:600;margin-bottom:20px}
 .rse-k>div{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 24px}
 .rse-k>div>div{display:flex;flex-direction:column;gap:4px;border-top:1px solid rgba(255,255,255,.18);padding-top:14px}
-.rse-k b{font-family:Inter,system-ui,sans-serif;font-size:clamp(26px,2.4vw,34px);font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.rse-k b{font-family:"Albert Sans",system-ui,sans-serif;font-size:clamp(26px,2.4vw,34px);font-weight:500;letter-spacing:-.02em;line-height:1.1}
 .rse-k span{font-size:13.5px;color:#D6D6D6;line-height:1.4}
 .rse-k em{font-style:normal;font-size:12px;color:#9E9E9E}
 @media (max-width:860px){.rse-k>div{grid-template-columns:1fr 1fr;gap:22px 16px}}
@@ -1571,7 +1571,7 @@ body[data-r=""] .pc .tag{display:none!important}
 .pan b:not(#zz):not(#zy),.mbar-n:not(#zz):not(#zy),.im em:not(#zz):not(#zy),.r:not(#zz):not(#zy),.r:not(#zz):not(#zy)::before,.r:not(#zz):not(#zy)::after,input[type=radio]:not(#zz):not(#zy),.foot .coord a:not(#zz):not(#zy),.mnav-b .icb:not(#zz):not(#zy){border-radius:50%!important}
 /* ===== v102 — Boutique plus haut de gamme ===== */
 /* Encadré professionnel : Inter (le Bodoni reste réservé au hero et au chef) */
-.pro b{font-family:Inter,system-ui,sans-serif!important;font-weight:400!important;font-size:clamp(22px,2vw,28px)!important;letter-spacing:-.02em}
+.pro b{font-family:"Albert Sans",system-ui,sans-serif!important;font-weight:400!important;font-size:clamp(22px,2vw,28px)!important;letter-spacing:-.02em}
 body[data-r="boutique"] .bh{padding-top:88px!important;padding-bottom:64px!important;border-bottom:0!important;align-items:end}
 body[data-r="boutique"] .bh h1{font-weight:400!important;letter-spacing:-.03em;font-size:clamp(52px,7vw,112px)!important;line-height:.98!important}
 body[data-r="boutique"] .bh .ey{margin-top:28px}
@@ -1660,3 +1660,96 @@ body[data-r=""] .pc .hrt{background:none!important;border:0!important}
 .fp .main .bl.bg{padding:10%}.fp .main .bl.bg.z13{padding:2%}
 @media (max-width:960px){.pc .im .bl.bg{padding:10%}.pc .im .bl.bg.z13{padding:0}}
 @media (hover:hover){.pc:hover .im .bl.bg{transform:scale(1.03);transition:transform .8s var(--ease)}}
+
+/* ===== v111 — Codes des maisons de luxe (Louis Vuitton, Chanel, Dolce & Gabbana, Bottega Veneta) ===== */
+/* Typographie : Albert Sans, équivalent libre de la police maison de Bottega Veneta */
+h1,h2,h3,h4,.tete h2{text-wrap:balance}
+p{text-wrap:pretty}
+@keyframes trait{0%{background-size:100% 1px;background-position:100% 100%}45%{background-size:0 1px;background-position:100% 100%}46%{background-size:0 1px;background-position:0 100%}100%{background-size:100% 1px;background-position:0 100%}}
+/* Navigation et boutons : petites capitales espacées (Chanel, Louis Vuitton) */
+.nav nav a{font-size:11.5px;font-weight:500;text-transform:uppercase;letter-spacing:.15em}
+.btn{text-transform:uppercase;font-size:11.5px!important;letter-spacing:.16em!important;font-weight:500!important;min-height:50px}
+.nav .d .btn{padding:0 30px!important;min-height:42px}
+/* Liens texte soulignés, sans flèche, trait qui se redessine au survol (Bottega Veneta, Dolce & Gabbana) */
+.lk{border-bottom:0!important;padding-bottom:7px!important;font-size:11.5px!important;font-weight:500!important;letter-spacing:.16em;text-transform:uppercase;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat}
+.lk>svg,.lk .ic{display:none!important}
+@media (hover:hover){.lk:hover{animation:trait 1s cubic-bezier(.77,0,.18,1)}}
+/* En-tête ordinateur : logo centré, rubriques sur une seconde ligne (Chanel) */
+@media (min-width:961px){
+.nav,.nav.ovl{grid-template-columns:1fr auto 1fr!important;grid-template-rows:auto auto;row-gap:12px;padding-top:18px!important;padding-bottom:12px!important}
+.nav .logo{grid-column:2;grid-row:1;justify-self:center}
+.nav .d{grid-column:3;grid-row:1;justify-self:end}
+.nav nav{grid-column:1/-1;grid-row:2;justify-content:center;gap:44px}
+}
+/* En-tête mobile : menu à gauche, logo centré, panier à droite (convention des trois maisons) */
+@media (max-width:960px){
+.nav,.nav.ovl{grid-template-columns:1fr auto 1fr!important}
+.nav .logo{grid-column:2;grid-row:1;justify-self:center}
+.nav .d{display:contents}
+.nav .burger{grid-column:1;grid-row:1;justify-self:start;margin-left:-8px}
+.nav .pan{grid-column:3;grid-row:1;justify-self:end}
+}
+/* Hero : texte centré en bas de l'image, lien souligné en second appel (Louis Vuitton, Chanel) */
+.hero:after{background:linear-gradient(0deg,rgba(14,14,14,.8),rgba(14,14,14,.1) 60%,rgba(14,14,14,0))!important}
+.hero .t{text-align:center;margin-inline:auto!important}
+.hero .ey{justify-content:center}
+.hero .t>p{margin-inline:auto!important}
+.hero .acts{justify-content:center;gap:36px!important}
+.hero .acts .btn.ghost{background:linear-gradient(#fff,#fff) 0 100%/100% 1px no-repeat!important;border:0!important;min-height:0!important;padding:8px 0!important;color:#fff!important;box-shadow:none!important}
+@media (hover:hover){.hero .acts .btn.ghost:hover{animation:trait 1s cubic-bezier(.77,0,.18,1);background-color:transparent!important;color:#fff!important}}
+@media (min-width:961px){.hero .t{left:var(--px)!important;right:var(--px)!important;max-width:1100px!important}.hero .kpi{justify-content:center;text-align:center;gap:96px!important}}
+@media (max-width:960px){.hero .t{text-align:center}.hero .acts{flex-direction:column;gap:18px!important}.hero .acts .btn:not(.ghost){width:100%!important}}
+/* Accueil : en-têtes de section centrés et plus retenus */
+body[data-r=""] .sec .tete{flex-direction:column;align-items:center;text-align:center;gap:26px;margin-bottom:56px}
+body[data-r=""] .sec .tete .ey{justify-content:center}
+body[data-r=""] .sec .tete h2{font-size:clamp(32px,3.6vw,56px)!important;line-height:1.05}
+@media (max-width:960px){body[data-r=""] .sec .tete{margin-bottom:36px;gap:20px}}
+/* Gammes : légende centrée en capitales et lien « Découvrir » (Dolce & Gabbana) */
+.gam .c{align-items:center!important;text-align:center}
+.gam .c>div{display:flex;flex-direction:column;align-items:center;gap:8px}
+.gam .rd{display:none!important}
+.gam h3{text-transform:uppercase;letter-spacing:.14em;font-weight:500!important;font-size:clamp(17px,1.45vw,22px)!important}
+.gam .c>div>span{font-size:13.5px}
+.gam .c>div::after{content:"Découvrir";margin-top:18px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:#fff;padding-bottom:7px;background:linear-gradient(#fff,#fff) 0 100%/100% 1px no-repeat}
+@media (hover:hover){.gam a:hover .c>div::after{animation:trait 1s cubic-bezier(.77,0,.18,1)}}
+@media (max-width:640px){.gam h3{font-size:16px!important}}
+/* Bandeau cookies (Bottega Veneta, Chanel) : carte discrète, refuser aussi simple qu'accepter */
+.ckb{position:fixed;z-index:130;left:24px;bottom:24px;width:min(440px,calc(100vw - 48px));background:#fff;color:var(--n);padding:28px 28px 20px;border:1px solid var(--bd);box-shadow:0 30px 60px -24px rgba(14,14,14,.35);opacity:0;translate:0 28px;transition:opacity .7s var(--ease),translate .9s var(--ease)}
+.ckb.on{opacity:1;translate:0 0}
+.ckb.off{opacity:0;translate:0 28px;pointer-events:none}
+.ckb-t{font-size:11.5px!important;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin:0 0 12px!important;color:var(--n)!important}
+.ckb p{font-size:14px;line-height:1.6;margin:0 0 20px;color:#3d3d3d}
+.ckb p a{text-decoration:underline;text-underline-offset:3px}
+.ckb-a{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ckb-a .btn{width:100%;min-height:48px;padding:0 10px!important}
+.ckb-p,.lienck{font:inherit;background:none;border:0;cursor:pointer;color:inherit}
+.ckb-p{display:block;margin:14px auto 0;min-height:32px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;padding:4px 0 6px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat}
+@media (hover:hover){.ckb-p:hover{animation:trait 1s cubic-bezier(.77,0,.18,1)}}
+.lienck{padding:0;font-size:inherit;opacity:inherit;text-align:left}
+@media (hover:hover){.lienck:hover{text-decoration:underline;text-underline-offset:3px}}
+@media (max-width:600px){.ckb{left:0;right:0;bottom:0;width:auto;padding:24px var(--px) calc(16px + env(safe-area-inset-bottom));border:0;border-top:1px solid var(--bd)}}
+.ckm{border:0;padding:0;margin:auto;width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 32px);background:#fff;color:var(--n);box-shadow:0 40px 90px -20px rgba(0,0,0,.45);display:none;flex-direction:column}
+.ckm[open]{display:flex;animation:ckm-in .7s var(--ease) both}
+.ckm::backdrop{background:rgba(14,14,14,.55)}
+@keyframes ckm-in{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+.ckm-h{display:flex;justify-content:space-between;align-items:center;padding:22px 36px;border-bottom:1px solid var(--bd)}
+.ckm-h h2{font-family:inherit!important;font-size:12px!important;letter-spacing:.16em;text-transform:uppercase;font-weight:600!important;margin:0;line-height:1.3}
+.ckm-x{width:44px;height:44px;background:none;border:0;cursor:pointer;display:grid;place-items:center;margin-right:-12px;color:var(--n)}
+.ckm-x svg{width:20px;height:20px}
+.ckm-b{padding:26px 36px 8px;overflow:auto}
+.ckm-b>p{font-size:14px;line-height:1.65;color:#3d3d3d;margin:0 0 22px;max-width:64ch}
+.ckm-r{display:flex;justify-content:space-between;gap:28px;align-items:center;padding:20px 0;border-top:1px solid var(--bd)}
+.ckm-r b{display:block;font-size:15px;font-weight:500;margin-bottom:4px}
+.ckm-r span{display:block;font-size:13.5px;color:#5c5c5c;line-height:1.55}
+.ckm-r em{font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;color:var(--n)}
+.sw{appearance:none;-webkit-appearance:none;flex:none;width:48px;height:26px;margin:0;border:1px solid var(--n);background:#fff;position:relative;cursor:pointer;transition:background-color .4s var(--ease)}
+.sw::before{content:"";position:absolute;top:4px;left:4px;width:16px;height:16px;background:var(--n);transition:translate .5s var(--ease),background-color .4s}
+.sw:checked{background:var(--n)}
+.sw:checked::before{translate:22px 0;background:#fff}
+.sw:focus-visible{outline:2px solid var(--n);outline-offset:3px}
+.ckm-f{display:flex;justify-content:space-between;gap:12px;padding:20px 36px;border-top:1px solid var(--bd)}
+.ckm-f .btn{min-height:48px}
+.ckm-f .btn.ln{background:#fff;color:var(--n);border:1px solid var(--n)}
+@media (hover:hover){.ckm-f .btn.ln:hover{background:var(--n);color:#fff}}
+@media (max-width:600px){.ckm-h,.ckm-b,.ckm-f{padding-left:20px;padding-right:20px}.ckm-f{flex-direction:column-reverse}.ckm-f .btn{width:100%}}
+@media (prefers-reduced-motion:reduce){.ckb,.ckm[open]{transition:opacity .2s;animation:none;translate:none}.lk:hover,.gam a:hover .c>div::after,.hero .acts .btn.ghost:hover,.ckb-p:hover{animation:none}}
