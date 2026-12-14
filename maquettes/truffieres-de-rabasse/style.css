@@ -1646,3 +1646,6 @@ body[data-r=""] .pc .hrt{background:none!important;border:0!important}
 .pc .im .bl img,.fp .main .bl img{mix-blend-mode:normal!important}
 .pc .im .bl img.cov,.fp .main .bl img.cov{mix-blend-mode:normal!important}
 .pc .im .bl:has(img.cov),.fp .main .bl:has(img.cov){mix-blend-mode:normal}
+/* v108 — Même format vertical (4/5) pour toutes les photos produits, sur mobile comme sur ordinateur */
+.pc .im{height:auto!important;aspect-ratio:4/5!important}
+@media (max-width:960px){.pc .im img{padding:10%!important}.pc .im img.z13{scale:1.3}}
