@@ -337,7 +337,7 @@ document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-a]'); if (!a) return;
   const d = a.dataset, act = d.a;
   const keep = () => { const y = scrollY; render(); scrollTo(0, y); };
-  if (act === 'menu') { const on = $('.mnav').classList.toggle('on'); document.body.classList.toggle('menu-on', on); a.setAttribute('aria-expanded', on); a.setAttribute('aria-label', on ? 'Fermer le menu' : 'Ouvrir le menu'); if (on) setTimeout(() => { const f = $('.mnav a'); if (f) f.focus(); }, 60); }
+  if (act === 'menu') { const on = $('.mnav').classList.toggle('on'); document.body.classList.toggle('menu-on', on); a.setAttribute('aria-expanded', on); a.setAttribute('aria-label', on ? 'Fermer le menu' : 'Ouvrir le menu'); if (on && e.detail === 0) setTimeout(() => { const f = $('.mnav a'); if (f) f.focus(); }, 60); }
   else if (act === 'soon') { e.preventDefault(); toast('L’espace client sera disponible à la mise en ligne du site', false); }
   else if (act === 'add') { addToCart(d.id); a.classList.add('ajoute'); a.setAttribute('aria-label', 'Ajouté au panier'); clearTimeout(a.__t); a.__t = setTimeout(() => { a.classList.remove('ajoute'); a.setAttribute('aria-label', 'Ajouter au panier'); }, 1800); }
   else if (act === 'fav') { fav = fav.includes(d.id) ? fav.filter((x) => x !== d.id) : [...fav, d.id]; store.set('fav', fav); a.classList.toggle('on'); }
