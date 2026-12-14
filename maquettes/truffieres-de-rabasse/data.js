@@ -19,6 +19,7 @@ const IMG = {
   // Photos Pexels (licence Pexels, usage commercial gratuit) pour les cartes des gammes
   GAM1: 'https://images.pexels.com/photos/37181391/pexels-photo-37181391.jpeg?auto=compress&cs=tinysrgb&w=1400',
   GAM3: 'https://images.pexels.com/photos/18876242/pexels-photo-18876242.jpeg?auto=compress&cs=tinysrgb&w=1400',
+  FRAICHE: 'https://images.pexels.com/photos/28442611/pexels-photo-28442611.jpeg?auto=compress&cs=tinysrgb&w=1600',
   AMB: U + '2025/10/Ambiance-CAT-4-refs-scaled.jpg',
   BRIE: U + '2023/07/Truffieres-de-Rabasse-slide-3-recettes.webp',
   CAVAGE: U + '2024/09/DSC_4998-scaled.jpg',
