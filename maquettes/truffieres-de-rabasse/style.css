@@ -1755,3 +1755,18 @@ body[data-r=""] .sec .tete h2{font-size:clamp(32px,3.6vw,56px)!important;line-he
 @media (prefers-reduced-motion:reduce){.ckb,.ckm[open]{transition:opacity .2s;animation:none;translate:none}.lk:hover,.gam a:hover .c>div::after,.hero .acts .btn.ghost:hover,.ckb-p:hover{animation:none}}
 /* v112 — Mobile : le lien « Offrir un coffret » garde la largeur de son texte */
 @media (max-width:960px){.hero .acts{align-items:center!important}.hero .acts .btn.ghost{width:auto!important;align-self:center}}
+/* v113 — En-tête : logo remis à sa place d'origine, rubriques sur la même ligne */
+@media (min-width:961px){
+.nav,.nav.ovl{grid-template-columns:200px 1fr auto!important;grid-template-rows:auto;row-gap:0;padding-top:18px!important;padding-bottom:18px!important}
+.nav .logo{grid-column:1;grid-row:1;justify-self:start}
+.nav nav{grid-column:2;grid-row:1;justify-content:center;gap:36px}
+.nav .d{grid-column:3;grid-row:1;justify-self:end}
+}
+@media (min-width:961px) and (max-width:1199px){.nav nav{gap:22px}.nav nav a{letter-spacing:.1em}}
+@media (max-width:960px){
+.nav,.nav.ovl{grid-template-columns:1fr auto!important}
+.nav .logo{grid-column:1;justify-self:start}
+.nav .d{display:flex;grid-column:2}
+.nav .burger{grid-column:auto;margin-left:0}
+.nav .pan{grid-column:auto}
+}
