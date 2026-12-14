@@ -1605,3 +1605,5 @@ body[data-r="boutique"] .tag{font-size:10.5px;letter-spacing:.14em;text-transfor
 /* Encadré professionnel : filet fin, plus d'air */
 body[data-r="boutique"] .pro{margin-top:clamp(96px,10vw,160px)!important;border:0!important;border-top:1px solid var(--bd)!important;border-bottom:1px solid var(--bd)!important;padding:48px 0!important;margin-left:var(--px)!important;margin-right:var(--px)!important;background:none!important}
 @media (max-width:960px){body[data-r="boutique"] .bh{padding-top:48px!important;padding-bottom:40px!important}.bar .ch{gap:0 24px!important}}
+/* v103 — Bouton Boutique de l'en-tête plus allongé */
+.nav .d .btn{padding:0 40px!important}
