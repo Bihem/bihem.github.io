@@ -84,7 +84,9 @@ const foot = `<section class="reasw"><div class="reas">${[['truck', 'Livraison o
 <div class="b"><span>© 2026 Truffières de Rabasse</span><nav class="leg" aria-label="Informations légales"><a href="#/legal/mentions">Mentions légales</a><a href="#/legal/cgv">CGV</a><a href="#/legal/confidentialite">Confidentialité</a><a href="#/legal/cookies">Cookies</a></nav><a class="credit" href="https://dikengadesign.fr" target="_blank" rel="noopener" aria-label="Conçu par Dikenga Design">Conçu par <span class="pied-marque">DIKENGA<sup>®</sup></span></a></div></footer>`;
 const page = (dark, act, body) => nav(dark, act) + body + club + foot;
 
-const card = (p) => `<article class="pc"><a class="im" href="#/produit/${p.id}">${p.tag ? `<span class="tag">${p.tag}</span>` : ''}<span class="bl"><img class="${p.fx}" src="${p.img}" alt="${esc(p.nm)}" loading="lazy"></span></a>
+/* Photos à fond blanc éclaircies : rendu en fond CSS (Safari iPhone ignore le fondu d'une image filtrée) */
+const blS = (fx, src) => (fx && /\bb\d\b/.test(fx) && !/\bcov\b/.test(fx)) ? ` bg ${fx}" style="--im:url('${src}')` : '';
+const card = (p) => `<article class="pc"><a class="im" href="#/produit/${p.id}">${p.tag ? `<span class="tag">${p.tag}</span>` : ''}<span class="bl${blS(p.fx, p.img)}"><img class="${p.fx}" src="${p.img}" alt="${esc(p.nm)}" loading="lazy"></span></a>
 <button class="hrt${fav.includes(p.id) ? ' on' : ''}" data-a="fav" data-id="${p.id}" aria-label="Ajouter aux favoris">${I.heart}</button>
 <h4><a href="#/produit/${p.id}">${p.nm}</a></h4><div class="s">${p.fmt.replace(/ (g|kg|cl|ml|l)\b/g, '&nbsp;$1')}</div>
 <div class="l"><b>${p.fresh ? 'Dès ' : ''}${eur(p.pr)}</b>${p.fresh ? `<a class="add" href="#/produit/${p.id}" aria-label="Choisir le poids">+</a>` : `<button class="add" data-a="add" data-id="${p.id}" aria-label="Ajouter au panier">+</button>`}</div></article>`;
@@ -215,7 +217,7 @@ R['produit'] = (id) => {
   return page(false, '', `
 <section style="padding:22px var(--px) 18px"><div class="fil"><a href="#/">Accueil</a> / <a href="#/boutique">Boutique</a> / <a href="#/boutique/${p.cat}">${catName}</a> / ${p.nm}</div></section>
 <section class="fp"><div class="th">${gallery.map(([s, cov], i) => `<button class="${i === gal ? 'on' : ''} ${cov ? '' : 'w'}" data-a="gal" data-i="${i}" aria-label="Photo ${i + 1}"><img src="${s}" alt=""></button>`).join('')}</div>
-<div class="main">${p.tag && p.fresh ? `<span class="tag" style="top:20px;left:20px">${p.tag}</span>` : ''}<span class="bl"><img class="${gallery[gal][1] ? 'cov' : (gal === 0 && !p.fresh && p.fx ? p.fx : '')}" src="${gallery[gal][0]}" alt="${esc(p.nm)}"></span></div>
+<div class="main">${p.tag && p.fresh ? `<span class="tag" style="top:20px;left:20px">${p.tag}</span>` : ''}<span class="bl${blS(gallery[gal][1] ? 'cov' : (gal === 0 && !p.fresh && p.fx ? p.fx : ''), gallery[gal][0])}"><img class="${gallery[gal][1] ? 'cov' : (gal === 0 && !p.fresh && p.fx ? p.fx : '')}" src="${gallery[gal][0]}" alt="${esc(p.nm)}"></span></div>
 <div class="inf"><div class="ey">${catName}</div><h1>${p.nm}</h1>${p.fresh ? '<div class="lat">Tuber melanosporum</div>' : `<div class="lat">${p.fmt}${NUTRI[id] ? ` · ${NUTRI[id][1]}` : ''}</div>`}
 <div class="prix"><b>${eur(unit)}</b>${p.fresh ? `<span>soit ${eur(PER_G[id])} le gramme</span>` : ''}</div>
 ${p.fresh ? `<div class="note">${I.cal}<p><b>Prix du marché.</b> Le cours de la truffe fraîche varie chaque semaine selon la récolte.</p></div>
