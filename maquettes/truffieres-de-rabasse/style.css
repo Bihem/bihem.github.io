@@ -1467,3 +1467,5 @@ body.menu-on .mbar,body.menu-on .haut{opacity:0!important;pointer-events:none}
 .fp .main img.cov{mix-blend-mode:normal}
 /* v85 — Pas de bande blanche entre deux blocs pleine largeur colorés (noir, gris, photo) */
 :is(.split,.chefb,.dark,.ph2,.hero,.club,.feat) + :is(.split,.chefb,.dark,.club){margin-top:0!important}
+/* v86 — Barre du haut opaque une fois qu'on défile : le texte ne transparaît plus */
+body.sc .nav.ovl,.nav:not(.ovl){background:#fff!important}
