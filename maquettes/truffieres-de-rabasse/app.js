@@ -315,11 +315,12 @@ function render() {
   document.body.dataset.r = r;
   app.innerHTML = fn(arg).replace(/« /g, '«&nbsp;').replace(/ »/g, '&nbsp;»').replace(/ ([:;!?])(?=[\s<])/g, '&nbsp;$1');
   document.title = (r === 'produit' && P[arg] ? P[arg].nm : TITLES[r] || TITLES['']) + ' | Truffières de Rabasse';
+  if (window.__apresRendu) window.__apresRendu();
   if (window.animer) animer();
   if (r === 'boutique' && arg && render.scroll !== false) { /* catégorie : on remonte en haut de liste */ }
 }
 window.addEventListener('hashchange', () => {
-  const aller = () => { render(); if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true, force: true }); window.scrollTo(0, 0); goCarte(); };
+  const aller = () => { render(); if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true, force: true }); window.scrollTo(0, 0); if (window.__apresRendu) window.__apresRendu(); goCarte(); };
   /* Transition native entre les pages (View Transitions API), avec repli simple */
   if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(aller); else aller();
 });
@@ -422,6 +423,8 @@ window.addEventListener('hashchange', () => { clearTimeout(navMinuteur); documen
 window.addEventListener('scroll', majNav, { passive: true }); majNav();
 /* Hauteur réelle de l'en-tête, pour décaler la page */
 const majNavh = () => { const n = document.querySelector('header.nav'); document.body.classList.toggle('ovlp', !!document.querySelector('.nav.ovl')); if (n) document.documentElement.style.setProperty('--navh', n.offsetHeight + 'px'); };
+/* Recalcul juste après chaque rendu de page (la transition de page rend la page un peu plus tard que l'événement hashchange) */
+window.__apresRendu = () => { clearTimeout(navMinuteur); document.body.classList.remove('navout', 'navback'); if (document.querySelector('.nav.ovl') && scrollY <= NAV_SEUIL) document.body.classList.remove('sc'); majNavh(); majNav(); };
 window.addEventListener('resize', majNavh); window.addEventListener('hashchange', () => setTimeout(majNavh, 0)); window.addEventListener('scroll', majNavh, { passive: true }); majNavh();
 
 /* Mobile façon abazdeco.fr : barre d'actions en bas, menu fermé à chaque page */
