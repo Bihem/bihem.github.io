@@ -1565,3 +1565,7 @@ body[data-r=""] .pc .tag{display:none!important}
 .a-i.vu{animation-duration:1.8s!important}
 .a-p.vu{animation-duration:1.5s!important}
 .a-p.vu img:not(.a-x){animation-duration:2.4s!important}
+/* ===== v101 — Angles droits partout : cartes, photos, blocs, champs et boutons ===== */
+:not(#zz),:not(#zz)::before,:not(#zz)::after{border-radius:0!important}
+/* restent ronds : pastilles de quantité, boutons radio, icônes des réseaux */
+.pan b:not(#zz):not(#zy),.mbar-n:not(#zz):not(#zy),.im em:not(#zz):not(#zy),.r:not(#zz):not(#zy),.r:not(#zz):not(#zy)::before,.r:not(#zz):not(#zy)::after,input[type=radio]:not(#zz):not(#zy),.foot .coord a:not(#zz):not(#zy),.mnav-b .icb:not(#zz):not(#zy){border-radius:50%!important}
