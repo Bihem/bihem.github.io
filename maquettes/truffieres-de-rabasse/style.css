@@ -1469,3 +1469,5 @@ body.menu-on .mbar,body.menu-on .haut{opacity:0!important;pointer-events:none}
 :is(.split,.chefb,.dark,.ph2,.hero,.club,.feat) + :is(.split,.chefb,.dark,.club){margin-top:0!important}
 /* v86 — Barre du haut opaque une fois qu'on défile : le texte ne transparaît plus */
 body.sc .nav.ovl,.nav:not(.ovl){background:#fff!important}
+/* v88 — Mobile : pas de chiffres-clés sous les boutons du hero */
+@media (max-width:960px){.hero .kpi{display:none!important}.hero{padding-bottom:44px!important}}
