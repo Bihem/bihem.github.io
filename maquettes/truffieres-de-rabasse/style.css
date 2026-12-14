@@ -1618,3 +1618,15 @@ body[data-r=""] .pc .l b{font-weight:400!important;font-size:15px!important}
 body[data-r=""] .pc .l .add{width:34px!important;height:34px!important;background:#fff!important;color:var(--n)!important;border:1px solid var(--n)!important;font-weight:300}
 @media (hover:hover){body[data-r=""] .pc .l .add:hover{background:var(--n)!important;color:#fff!important;transform:none!important}}
 body[data-r=""] .pc .hrt{background:none!important;border:0!important}
+/* v105 — Toutes les cartes produits du site présentées comme dans la boutique */
+@media (min-width:961px){.grid{column-gap:32px!important;row-gap:0!important}.grid .pc{margin-bottom:56px!important}body[data-r=""] .grid .pc{margin-bottom:0!important}
+.pc .im{height:auto!important;aspect-ratio:4/5}}
+.pc{border:0!important;box-shadow:none!important;background:none!important;padding-bottom:0!important}
+.pc h4{font-size:12.5px!important;font-weight:500!important;letter-spacing:.1em;text-transform:uppercase;line-height:1.5!important;margin:18px 0 0!important;min-height:0!important}
+.pc .s{margin:4px 0 0!important;font-size:13px}
+.pc .l{margin:14px 0 0!important;padding-top:0!important}
+.pc .l b{font-weight:400!important;font-size:15px!important}
+.pc .l .add{width:34px!important;height:34px!important;background:#fff!important;color:var(--n)!important;border:1px solid var(--n)!important;font-weight:300}
+@media (hover:hover){.pc .l .add:hover{background:var(--n)!important;color:#fff!important;transform:none!important}.pc:hover{box-shadow:none!important}}
+.pc .hrt{background:none!important;border:0!important}
+.pc .tag{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px}
