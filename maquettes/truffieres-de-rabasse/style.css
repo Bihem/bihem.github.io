@@ -1465,3 +1465,5 @@ body.menu-on .mbar,body.menu-on .haut{opacity:0!important;pointer-events:none}
 .fp .main img.b3{filter:brightness(1.1) contrast(1.04)}
 .fp .main img.z13{scale:1.22}
 .fp .main img.cov{mix-blend-mode:normal}
+/* v85 — Pas de bande blanche entre deux blocs pleine largeur colorés (noir, gris, photo) */
+:is(.split,.chefb,.dark,.ph2,.hero,.club,.feat) + :is(.split,.chefb,.dark,.club){margin-top:0!important}
