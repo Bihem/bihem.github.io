@@ -1607,3 +1607,14 @@ body[data-r="boutique"] .pro{margin-top:clamp(96px,10vw,160px)!important;border:
 @media (max-width:960px){body[data-r="boutique"] .bh{padding-top:48px!important;padding-bottom:40px!important}.bar .ch{gap:0 24px!important}}
 /* v103 — Bouton Boutique de l'en-tête plus allongé */
 .nav .d .btn{padding:0 40px!important}
+/* v104 — Accueil : la sélection présentée comme les produits de la boutique */
+@media (min-width:961px){body[data-r=""] .grid{column-gap:32px!important;row-gap:0!important}body[data-r=""] .grid .pc{margin-bottom:0!important}
+body[data-r=""] .pc .im{height:auto!important;aspect-ratio:4/5}}
+body[data-r=""] .pc{border:0!important;box-shadow:none!important;background:none!important;padding-bottom:0!important}
+body[data-r=""] .pc h4{font-size:12.5px!important;font-weight:500!important;letter-spacing:.1em;text-transform:uppercase;line-height:1.5!important;margin:18px 0 0!important;min-height:0!important}
+body[data-r=""] .pc .s{margin:4px 0 0!important;font-size:13px}
+body[data-r=""] .pc .l{margin:14px 0 0!important;padding-top:0!important}
+body[data-r=""] .pc .l b{font-weight:400!important;font-size:15px!important}
+body[data-r=""] .pc .l .add{width:34px!important;height:34px!important;background:#fff!important;color:var(--n)!important;border:1px solid var(--n)!important;font-weight:300}
+@media (hover:hover){body[data-r=""] .pc .l .add:hover{background:var(--n)!important;color:#fff!important;transform:none!important}}
+body[data-r=""] .pc .hrt{background:none!important;border:0!important}
