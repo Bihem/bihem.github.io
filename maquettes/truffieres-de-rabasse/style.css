@@ -1429,3 +1429,36 @@ body.menu-on .mbar,body.menu-on .haut{opacity:0!important;pointer-events:none}
 .hero .acts .btn{width:auto!important;flex:none}
 .hero .kpi{margin-top:20px!important;padding-top:14px!important}
 }@media (min-width:961px) and (max-width:1199px){body.menu-on .nav .d .btn{background:var(--n)!important;color:#fff!important;border-color:var(--n)!important}}
+/* v82 — Mobile : tout remettre droit */
+/* Fiche produit : même fond gris que les cartes, pas de cadre dans le cadre */
+.fp .main{background:#F4F4F4!important;border:0!important}
+.fp .main img:not(.cov){mix-blend-mode:multiply}
+.fp .th button.w{background:#F4F4F4;border-color:#F4F4F4}
+.fp .th button.w img{mix-blend-mode:multiply}
+.fp .th button.on{border-color:var(--n)}
+/* Panier et récapitulatif : vignettes homogènes */
+.it .im{background:#F4F4F4!important;border:0!important}
+.it .im img{mix-blend-mode:multiply}
+@media (max-width:860px){
+.fp .main{height:auto!important;aspect-ratio:1/1}
+.fp .main img{padding:28px!important}
+.fp .main img.cov{padding:0!important}
+.fp .inf{padding-top:12px}
+.fp .inf .ey{margin-bottom:14px}
+.fp .buy{align-items:stretch}
+.fp .buy .qty,.fp .buy .btn{height:56px;min-height:56px}
+.ppb{min-height:56px;height:56px;padding:0 16px;display:flex;align-items:center;justify-content:center;gap:5px}
+/* Formulaires : même espace entre tous les champs */
+.r2,.r3{row-gap:0!important;column-gap:0!important}
+.fld{margin-bottom:12px}
+/* Contact : choix du sujet en grille 2 × 2 */
+.sujets{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+.sujets button{width:100%;min-height:44px;padding:8px 10px;text-align:center}
+}
+@media (max-width:600px){
+/* Boutique : réassurance en liste alignée */
+.bh .liv{display:grid!important;grid-template-columns:1fr;gap:8px!important}
+}
+.cart .row .im{background:#F4F4F4!important;border:0!important}
+.cart .row .im img{mix-blend-mode:multiply}
+@media (max-width:860px){.ct .box{padding:28px 20px!important}.sujets button{font-size:13px}}
