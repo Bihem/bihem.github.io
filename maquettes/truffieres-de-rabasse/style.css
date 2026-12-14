@@ -1462,3 +1462,6 @@ body.menu-on .mbar,body.menu-on .haut{opacity:0!important;pointer-events:none}
 .cart .row .im{background:#F4F4F4!important;border:0!important}
 .cart .row .im img{mix-blend-mode:multiply}
 @media (max-width:860px){.ct .box{padding:28px 20px!important}.sujets button{font-size:13px}}
+.fp .main img.b3{filter:brightness(1.1) contrast(1.04)}
+.fp .main img.z13{scale:1.22}
+.fp .main img.cov{mix-blend-mode:normal}

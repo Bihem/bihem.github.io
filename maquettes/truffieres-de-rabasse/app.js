@@ -211,7 +211,7 @@ R['produit'] = (id) => {
   return page(false, '', `
 <section style="padding:22px var(--px) 18px"><div class="fil"><a href="#/">Accueil</a> / <a href="#/boutique">Boutique</a> / <a href="#/boutique/${p.cat}">${catName}</a> / ${p.nm}</div></section>
 <section class="fp"><div class="th">${gallery.map(([s, cov], i) => `<button class="${i === gal ? 'on' : ''} ${cov ? '' : 'w'}" data-a="gal" data-i="${i}" aria-label="Photo ${i + 1}"><img src="${s}" alt=""></button>`).join('')}</div>
-<div class="main">${p.tag && p.fresh ? `<span class="tag" style="top:20px;left:20px">${p.tag}</span>` : ''}<img class="${gallery[gal][1] ? 'cov' : ''}" src="${gallery[gal][0]}" alt="${esc(p.nm)}"></div>
+<div class="main">${p.tag && p.fresh ? `<span class="tag" style="top:20px;left:20px">${p.tag}</span>` : ''}<img class="${gallery[gal][1] ? 'cov' : (gal === 0 && !p.fresh && p.fx ? p.fx : '')}" src="${gallery[gal][0]}" alt="${esc(p.nm)}"></div>
 <div class="inf"><div class="ey">${catName}</div><h1>${p.nm}</h1>${p.fresh ? '<div class="lat">Tuber melanosporum</div>' : `<div class="lat">${p.fmt}</div>`}
 <div class="prix"><b>${eur(unit)}</b>${p.fresh ? `<span>soit ${eur(PER_G[id])} le gramme</span>` : ''}</div>
 ${p.fresh ? `<div class="note">${I.cal}<p><b>Prix du marché.</b> Le cours de la truffe fraîche varie chaque semaine selon la récolte.</p></div>
