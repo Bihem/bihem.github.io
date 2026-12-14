@@ -1753,3 +1753,5 @@ body[data-r=""] .sec .tete h2{font-size:clamp(32px,3.6vw,56px)!important;line-he
 @media (hover:hover){.ckm-f .btn.ln:hover{background:var(--n);color:#fff}}
 @media (max-width:600px){.ckm-h,.ckm-b,.ckm-f{padding-left:20px;padding-right:20px}.ckm-f{flex-direction:column-reverse}.ckm-f .btn{width:100%}}
 @media (prefers-reduced-motion:reduce){.ckb,.ckm[open]{transition:opacity .2s;animation:none;translate:none}.lk:hover,.gam a:hover .c>div::after,.hero .acts .btn.ghost:hover,.ckb-p:hover{animation:none}}
+/* v112 — Mobile : le lien « Offrir un coffret » garde la largeur de son texte */
+@media (max-width:960px){.hero .acts{align-items:center!important}.hero .acts .btn.ghost{width:auto!important;align-self:center}}
