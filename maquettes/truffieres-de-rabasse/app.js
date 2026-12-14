@@ -4,6 +4,8 @@ const app = $('#app');
 const ic = (d, extra = '') => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" ${extra}>${d}</svg>`;
 const icb = (k, dark, fill) => `<span class="icb${dark ? ' dk' : ''}${fill ? ' fill' : ''}">${I[k]}</span>`;
 const I = {
+  insta: ic('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/>'),
+  fb: ic('<path d="M15.5 3H13a4 4 0 0 0-4 4v3H6.5v3.5H9V21h3.5v-7.5H15l.6-3.5h-3.1V7.6c0-.6.4-1.1 1.1-1.1h1.9z"/>'),
   arrow: ic('<path d="M4 12h16M14 6l6 6-6 6"/>'),
   search: ic('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
   user: ic('<circle cx="12" cy="8" r="4"/><path d="M5 20.5c1.4-3.6 3.9-5.5 7-5.5s5.6 1.9 7 5.5"/>'),
@@ -74,7 +76,7 @@ const club = `<section class="club"><div><div class="ey">Le club des amateurs</d
 const foot = `<section class="reasw"><div class="reas">${[['truck', 'Livraison offerte', 'dès 75 € d’achat'], ['lock', 'Paiement sécurisé', 'carte bancaire ou PayPal'], ['check', 'Certifié IFS Food', 'sécurité et qualité'], ['award', 'Depuis 1996', 'truffe de Provence']].map(([k, t, p]) => `<div>${icb(k, false, true)}<p><b>${t}</b><span>${p}</span></p></div>`).join('')}</div></section>
 <footer class="foot">
 <div class="c"><div>${logo(true)}<p style="margin:18px 0 22px;max-width:36ch">Expert de la truffe en Provence depuis&nbsp;1996.</p>
-<address class="coord"><a href="tel:+33490020120">${I.phone}<span>04 90 02 01 20</span></a><a href="mailto:contact@truffieresderabasse.com">${I.mail}<span>contact@truffieresderabasse.com</span></a><a href="#/contact/carte">${I.pin}<span>140 impasse les Archers<br>84310 Morières-lès-Avignon</span></a></address></div>
+<address class="coord" aria-label="Nous contacter et nous suivre"><a href="tel:+33490020120" aria-label="Appeler le 04 90 02 01 20" title="04 90 02 01 20">${I.phone}</a><a href="mailto:contact@truffieresderabasse.com" aria-label="Écrire à contact@truffieresderabasse.com" title="contact@truffieresderabasse.com">${I.mail}</a><a href="#/contact/carte" aria-label="Nous trouver : 140 impasse les Archers, 84310 Morières-lès-Avignon" title="140 impasse les Archers, 84310 Morières-lès-Avignon">${I.pin}</a><a href="https://www.instagram.com/truffieres_de_rabasse/" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)" title="Instagram">${I.insta}</a><a href="https://www.facebook.com/truffieres?locale=fr_FR" target="_blank" rel="noopener" aria-label="Facebook (nouvel onglet)" title="Facebook">${I.fb}</a></address></div>
 <div><h5>Boutique</h5><a href="#/boutique/fraiche">Truffe fraîche</a><a href="#/boutique/verrine">Truffes en verrine</a><a href="#/boutique/condiments">Huiles et condiments</a><a href="#/boutique/coffrets">Coffrets cadeaux</a></div>
 <div><h5>La maison</h5><a href="#/a-propos">Notre histoire</a><a href="#/a-propos">Le chef</a><a href="#/la-truffe">Notre terroir</a><a href="#/recettes">Recettes</a><a href="#/journal">Journal</a></div>
 <div><h5>Service client</h5><a href="#/legal/cgv">Livraison et retours</a><a href="#/les-usages">Espace professionnel</a><a href="#/contact">Contact</a><a href="#/compte" data-a="soon">Mon compte</a></div></div>
