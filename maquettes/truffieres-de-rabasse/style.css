@@ -1641,3 +1641,8 @@ body[data-r=""] .pc .hrt{background:none!important;border:0!important}
 .pc .l .add{width:40px!important;height:40px!important}
 }
 @media (max-width:600px){.bar .tri .dd-b{font-size:0!important;gap:6px}.bar .tri .dd-b b{font-size:11px!important;letter-spacing:.12em}.bar .tri .dd-b svg{width:12px;height:12px}}
+/* v107 — Photos produits : le fondu sur le fond gris passe par un conteneur (Safari ignore le fondu sur une image qui a un filtre de luminosité) */
+.pc .im .bl,.fp .main .bl{display:block;width:100%;height:100%;mix-blend-mode:multiply}
+.pc .im .bl img,.fp .main .bl img{mix-blend-mode:normal!important}
+.pc .im .bl img.cov,.fp .main .bl img.cov{mix-blend-mode:normal!important}
+.pc .im .bl:has(img.cov),.fp .main .bl:has(img.cov){mix-blend-mode:normal}
