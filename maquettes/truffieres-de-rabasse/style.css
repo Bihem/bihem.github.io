@@ -2429,3 +2429,18 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
   :not(#zz):not(#zy):not(#zx) .ct .box .sujets button{width:100%!important;text-align:left;justify-content:flex-start;font-size:11.5px!important;letter-spacing:.12em;box-shadow:inset 0 -1px 0 var(--bd)}
   :not(#zz):not(#zy):not(#zx) .ct .box .sujets button.on{box-shadow:inset 0 -1.5px 0 var(--n)}
 }
+
+/* v186 — « Proposez votre recette » : sans fond crème, même formulaire souligné que la page contact */
+:not(#zz):not(#zy) .split.rcp,:not(#zz):not(#zy) .split.rcp .t{background:#fff!important}
+:not(#zz):not(#zy) .split.rcp .form2 form .r2{column-gap:clamp(24px,3vw,40px)}
+:not(#zz):not(#zy) .split.rcp .fld{margin:0 0 18px!important}
+:not(#zz):not(#zy) .split.rcp .fld input,:not(#zz):not(#zy) .split.rcp .fld textarea{border:0!important;border-bottom:1px solid var(--n)!important;border-radius:0!important;background:transparent!important;padding:30px 0 10px!important;font-weight:400}
+:not(#zz):not(#zy) .split.rcp .fld textarea{min-height:120px}
+:not(#zz):not(#zy) .split.rcp .fld input:focus,:not(#zz):not(#zy) .split.rcp .fld textarea:focus{border:0!important;border-bottom:1.5px solid var(--n)!important}
+:not(#zz):not(#zy) .split.rcp .fld span{left:0!important;top:32px;font-size:12px!important;letter-spacing:.14em;text-transform:uppercase;color:var(--gr);pointer-events:none;transition:top .3s var(--ease),font-size .3s var(--ease),letter-spacing .3s}
+:not(#zz):not(#zy) .split.rcp .fld:focus-within span,:not(#zz):not(#zy) .split.rcp .fld:has(input:not(:placeholder-shown)) span,:not(#zz):not(#zy) .split.rcp .fld:has(textarea:not(:placeholder-shown)) span{top:4px;font-size:10.5px!important;letter-spacing:.16em}
+/* Les exemples n’apparaissent qu’une fois le champ sélectionné, sous le libellé */
+.split.rcp .fld ::placeholder{opacity:0;color:#9A9A9A;transition:opacity .3s}
+.split.rcp .fld:focus-within ::placeholder{opacity:1}
+:not(#zz):not(#zy) .split.rcp .fld.err input,:not(#zz):not(#zy) .split.rcp .fld.err textarea{border-bottom-color:#A4322A!important}
+:not(#zz):not(#zy) .split.rcp form .btn{width:100%;margin-top:22px!important;height:56px;min-height:56px}
