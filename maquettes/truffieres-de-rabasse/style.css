@@ -1973,3 +1973,5 @@ html,body{overflow-x:clip}
 :not(#zz) .mnav .mn-s>div,:not(#zz) .foot .fl>div{overflow:visible!important;visibility:hidden;transition:visibility 0s linear .45s!important}
 :not(#zz) .mnav .mn-i.ouvert .mn-s>div,:not(#zz) .foot .fc.ouvert .fl>div{visibility:visible;transition:visibility 0s!important}
 @media (min-width:961px){:not(#zz) .foot .fl{height:auto!important;overflow:visible}:not(#zz) .foot .fl>div{visibility:visible!important}}
+/* v136b — Carrousel de réassurance mobile : les éléments hors écran horizontal restent visibles (pas d'animation d'entrée bloquée) */
+@media (max-width:960px){:not(#zz) .reasw .reas [class*="a-"]{opacity:1!important;translate:none!important;transform:none!important;scale:1!important;clip-path:none!important;filter:none!important}}
