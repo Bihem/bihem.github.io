@@ -2072,3 +2072,4 @@ html,body{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){.rch,.rch.on{transition:visibility 0s;transform:none}}
 @media (min-width:1200px) and (max-width:1320px){:not(#zz) .nav nav{gap:24px!important}:not(#zz) .nav nav a{letter-spacing:.1em!important}:not(#zz) .nav .d{gap:16px!important}}
 .tir-im img,.rch-im img{mix-blend-mode:multiply}
+.rch-im .bl,.tir-im .bl{mix-blend-mode:multiply;isolation:auto}.rch-im,.tir-im{isolation:isolate}
