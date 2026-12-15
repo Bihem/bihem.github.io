@@ -1837,3 +1837,10 @@ body.mega-sort .nav .logo img{filter:brightness(0)!important}
 body.mega-sort .nav .pan b{background:var(--n);color:#fff}
 body.mega-sort .nav.ovl .d .btn.w{background-color:var(--n)!important;background-position:0 0!important;color:#fff!important;border-color:var(--n)!important}
 }
+/* v120 — Pictogrammes premium du bandeau de réassurance (coffret, carte sécurisée, sceau, laurier) */
+.reasw .reas .icb svg{width:34px!important;height:34px!important;stroke-width:1.1!important}
+.reasw .msk{fill:#FCF7F1}
+.ic .msk{fill:#fff}
+.reasw .ic .msk{fill:#FCF7F1}
+@media (hover:hover){.reasw .reas .icb svg{transition:translate .8s var(--ease)}.reasw .reas>div:hover .icb svg{translate:0 -3px}}
+@media (max-width:960px){.reasw .reas .icb svg{width:30px!important;height:30px!important}}
