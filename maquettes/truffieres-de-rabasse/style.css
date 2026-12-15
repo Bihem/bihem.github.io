@@ -2214,3 +2214,25 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 :not(#zz) .ckb .ckb-tx{font-size:13.5px;line-height:1.6;max-height:34vh;overflow-y:auto}
 :not(#zz) .ckb-a{gap:8px}:not(#zz) .ckb-a .btn{min-height:46px;font-size:10.5px!important;letter-spacing:.12em}}
 @media (prefers-reduced-motion:reduce){:not(#zz) .ckb,:not(#zz) .ckb.off{transition:opacity .2s!important;translate:0 0}:not(#zz) .ckb.off{opacity:0}}
+/* v164 — Club des amateurs présenté comme une newsletter de grande maison : centré, titre à empattements, champ souligné, bouton contour */
+:not(#zz):not(#zy) .nlr{display:block;background:#fff;color:var(--n);text-align:center;padding:clamp(88px,9vw,136px) 0 clamp(84px,8.4vw,124px);margin:clamp(72px,8vw,120px) var(--px) 0;border-top:1px solid var(--bd)}
+:not(#zz):not(#zy) #app .nlr h2{font-family:"Bodoni Moda",serif!important;font-weight:400!important;font-size:clamp(30px,2.9vw,42px)!important;letter-spacing:-.01em!important;line-height:1.1!important;margin:0 0 14px!important;color:var(--n)}
+:not(#zz):not(#zy) .nlr .nlr-o{font-size:15px;color:#5a5a5a;margin:0}
+:not(#zz):not(#zy) .nlr .club-f{max-width:540px;margin:clamp(44px,5vw,72px) auto 0;display:block}
+:not(#zz):not(#zy) .nlr form{display:flex;flex-direction:column;align-items:center;gap:clamp(36px,3.4vw,52px);border:0;border-radius:0;padding:0;height:auto;background:none;box-shadow:none}
+:not(#zz):not(#zy) .nlr input{width:100%;flex:none;border:0;border-bottom:1px solid var(--n);border-radius:0;background:none;color:var(--n);padding:14px 0 16px;font-size:15px;letter-spacing:.02em;text-align:left;outline:none;transition:border-color .3s,box-shadow .3s}
+:not(#zz):not(#zy) .nlr input::placeholder{color:#6b6b6b;text-transform:uppercase;letter-spacing:.16em;font-size:13px;opacity:1}
+:not(#zz):not(#zy) .nlr input:focus{box-shadow:0 1px 0 0 var(--n)}
+:not(#zz):not(#zy) .nlr form.err input{border-bottom-color:#A4322A;box-shadow:0 1px 0 0 #A4322A}
+:not(#zz):not(#zy) .nlr form .btn{background:#fff;color:var(--n);border:1px solid var(--n);border-radius:0;min-width:204px;height:56px;min-height:56px;padding:0 36px!important;margin:0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;justify-content:center;transition:background .35s,color .35s}
+@media (hover:hover){:not(#zz):not(#zy) .nlr form .btn:hover{background:var(--n);color:#fff}}
+:not(#zz):not(#zy) .nlr form.ok .btn{opacity:.45;cursor:default}
+:not(#zz):not(#zy) .nlr .club-msg{font-size:13.5px;margin:20px 0 0;padding:0;color:var(--n);text-align:center}
+:not(#zz):not(#zy) .nlr .club-msg:empty{margin:0}
+:not(#zz):not(#zy) .nlr .club-msg.err{color:#A4322A}
+:not(#zz):not(#zy) .nlr .club-msg.ok{font-weight:500}
+:not(#zz):not(#zy) .nlr .club-rgpd{font-size:12px;line-height:1.6;color:#6b6b6b;margin:24px auto 0;padding:0;max-width:46ch;text-align:center}
+:not(#zz):not(#zy) .nlr .club-rgpd a{text-decoration:underline;text-underline-offset:2px;color:inherit}
+@media (max-width:760px){:not(#zz):not(#zy) .nlr{margin-top:64px;padding:64px 0 60px}
+:not(#zz):not(#zy) .nlr .club-f{padding:0 var(--px)}
+:not(#zz):not(#zy) .nlr form .btn{width:100%;min-width:0}}
