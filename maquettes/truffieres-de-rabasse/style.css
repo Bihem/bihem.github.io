@@ -1975,3 +1975,11 @@ html,body{overflow-x:clip}
 @media (min-width:961px){:not(#zz) .foot .fl{height:auto!important;overflow:visible}:not(#zz) .foot .fl>div{visibility:visible!important}}
 /* v136b — Carrousel de réassurance mobile : les éléments hors écran horizontal restent visibles (pas d'animation d'entrée bloquée) */
 @media (max-width:960px){:not(#zz) .reasw .reas [class*="a-"]{opacity:1!important;translate:none!important;transform:none!important;scale:1!important;clip-path:none!important;filter:none!important}}
+/* v138 — Étiquettes descriptives sans contour (chips du chef, badges produits) : texte en capitales séparé par un filet */
+:not(#zz) .chips{display:flex;flex-wrap:wrap;align-items:center;gap:10px 0!important}
+:not(#zz) .chips span{border:0!important;background:none!important;padding:0!important;border-radius:0!important;font-size:11.5px!important;font-weight:500!important;letter-spacing:.14em;text-transform:uppercase;line-height:1.4;display:inline-flex;align-items:center}
+:not(#zz) .chips span+span::before{content:"";display:inline-block;width:1px;height:12px;background:currentColor;opacity:.45;margin:0 16px}
+:not(#zz) .tag{border:0!important;background:none!important;padding:0!important;font-size:10.5px!important;letter-spacing:.14em;text-transform:uppercase;font-weight:600!important;color:var(--n)!important;left:14px!important;top:14px!important}
+/* v138b — Filets séparateurs : jamais en début de ligne quand les étiquettes passent à la ligne */
+:not(#zz) .chips{margin-left:-33px!important;clip-path:inset(0 0 0 33px)}
+:not(#zz) .chips span::before,:not(#zz) .chips span+span::before{content:"";display:inline-block;width:1px;height:12px;background:currentColor;opacity:.45;margin:0 16px}
