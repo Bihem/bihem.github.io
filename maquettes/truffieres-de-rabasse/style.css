@@ -2245,5 +2245,5 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 :not(#zz):not(#zy) .nlr .ey{justify-content:center;margin:0 0 18px;text-align:center}
 :not(#zz):not(#zy) .nlr .nlr-o{font-size:16px;line-height:1.7;color:#4a4a4a;max-width:52ch;margin:4px auto 0}
 @media (max-width:760px){:not(#zz):not(#zy) .nlr .nlr-o{font-size:15px;padding:0 var(--px)}:not(#zz):not(#zy) .nlr h2{padding:0 var(--px)}}
-/* v167 — titre du club dans la même police et la même taille que les autres titres de section */
-:not(#zz):not(#zy) #app .nlr h2{font-family:"Albert Sans",system-ui,sans-serif!important;font-size:clamp(32px,3.75vw,54px)!important;font-weight:400!important;letter-spacing:-.03em!important;line-height:1.04!important;margin:0 0 18px!important}
+/* v168 — plus de filet entre le club et la bande crème ; titre du club de nouveau en Bodoni */
+:not(#zz):not(#zy) .reasw .reas{border-top:0!important}
