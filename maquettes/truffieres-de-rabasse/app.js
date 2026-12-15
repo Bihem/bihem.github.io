@@ -84,9 +84,9 @@ const foot = `<section class="reasw"><div class="reas">${[['cadeau', 'Livraison 
 <footer class="foot">
 <div class="c"><div>${logo(true)}<p style="margin:18px 0 22px;max-width:36ch">Expert de la truffe en Provence depuis&nbsp;1996.</p>
 <address class="coord" aria-label="Nous contacter et nous suivre"><a href="tel:+33490020120" aria-label="Appeler le 04 90 02 01 20" title="04 90 02 01 20">${I.phone}</a><a href="mailto:contact@truffieresderabasse.com" aria-label="Écrire à contact@truffieresderabasse.com" title="contact@truffieresderabasse.com">${I.mail}</a><a href="#/contact/carte" aria-label="Nous trouver : 140 impasse les Archers, 84310 Morières-lès-Avignon" title="140 impasse les Archers, 84310 Morières-lès-Avignon">${I.pin}</a><a href="https://www.instagram.com/truffieres_de_rabasse/" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)" title="Instagram">${I.insta}</a><a href="https://www.facebook.com/truffieres?locale=fr_FR" target="_blank" rel="noopener" aria-label="Facebook (nouvel onglet)" title="Facebook">${I.fb}</a><a href="https://www.linkedin.com/company/truffieres-de-rabasse/posts/" target="_blank" rel="noopener" aria-label="LinkedIn (nouvel onglet)" title="LinkedIn">${I.li}</a></address></div>
-<div><h5>Boutique</h5><a href="#/boutique/fraiche">Truffe fraîche</a><a href="#/boutique/verrine">Truffes en verrine</a><a href="#/boutique/condiments">Huiles et condiments</a><a href="#/boutique/coffrets">Coffrets cadeaux</a></div>
-<div><h5>La maison</h5><a href="#/a-propos">Notre histoire</a><a href="#/a-propos">Le chef</a><a href="#/la-truffe">Notre terroir</a><a href="#/recettes">Recettes</a><a href="#/journal">Journal</a></div>
-<div><h5>Service client</h5><a href="#/legal/cgv">Livraison et retours</a><a href="#/les-usages">Espace professionnel</a><a href="#/contact">Contact</a><a href="#/compte" data-a="soon">Mon compte</a></div></div>
+<div class="fc"><h5><button type="button" class="fb" aria-expanded="false">Boutique<i aria-hidden="true"></i></button></h5><div class="fl"><div><a href="#/boutique/fraiche">Truffe fraîche</a><a href="#/boutique/verrine">Truffes en verrine</a><a href="#/boutique/condiments">Huiles et condiments</a><a href="#/boutique/coffrets">Coffrets cadeaux</a></div></div></div>
+<div class="fc"><h5><button type="button" class="fb" aria-expanded="false">La maison<i aria-hidden="true"></i></button></h5><div class="fl"><div><a href="#/a-propos">Notre histoire</a><a href="#/a-propos">Le chef</a><a href="#/la-truffe">Notre terroir</a><a href="#/recettes">Recettes</a><a href="#/journal">Journal</a></div></div></div>
+<div class="fc"><h5><button type="button" class="fb" aria-expanded="false">Service client<i aria-hidden="true"></i></button></h5><div class="fl"><div><a href="#/legal/cgv">Livraison et retours</a><a href="#/les-usages">Espace professionnel</a><a href="#/contact">Contact</a><a href="#/compte" data-a="soon">Mon compte</a></div></div></div><div class="fc fc-leg"><h5><button type="button" class="fb" aria-expanded="false">Informations légales<i aria-hidden="true"></i></button></h5><div class="fl"><div><a href="#/legal/mentions">Mentions légales</a><a href="#/legal/cgv">CGV</a><a href="#/legal/confidentialite">Confidentialité</a><a href="#/legal/cookies">Cookies</a><button type="button" class="lienck" data-a="ck-pref">Paramètres des cookies</button></div></div></div></div>
 <div class="b"><span>© 2026 Truffières de Rabasse</span><nav class="leg" aria-label="Informations légales"><a href="#/legal/mentions">Mentions légales</a><a href="#/legal/cgv">CGV</a><a href="#/legal/confidentialite">Confidentialité</a><a href="#/legal/cookies">Cookies</a><button type="button" class="lienck" data-a="ck-pref">Paramètres des cookies</button></nav><a class="credit" href="https://dikengadesign.fr" target="_blank" rel="noopener" aria-label="Conçu par Dikenga Design">Conçu par <span class="pied-marque">DIKENGA<sup>®</sup></span></a></div></footer>`;
 /* Méga-menu façon Hermès : une barre descend sous l'en-tête au survol des rubriques (ordinateur) */
 const MEGA = () => [
@@ -357,6 +357,12 @@ document.addEventListener('click', (e) => {
   const it = b.parentNode, on = !it.classList.contains('ouvert');
   it.parentNode.querySelectorAll('.mn-i.ouvert').forEach((x) => { if (x !== it) { x.classList.remove('ouvert'); x.querySelector('.mn-b').setAttribute('aria-expanded', 'false'); } });
   it.classList.toggle('ouvert', on); b.setAttribute('aria-expanded', on);
+});
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.foot .fb'); if (!b || matchMedia('(min-width:961px)').matches) return;
+  const c = b.closest('.fc'), on = !c.classList.contains('ouvert');
+  c.parentNode.querySelectorAll('.fc.ouvert').forEach((x) => { if (x !== c) { x.classList.remove('ouvert'); x.querySelector('.fb').setAttribute('aria-expanded', 'false'); } });
+  c.classList.toggle('ouvert', on); b.setAttribute('aria-expanded', on);
 });
 /* ---------- Méga-menu (ordinateur, survol) ---------- */
 const mqMega = matchMedia('(min-width:961px) and (hover:hover)');
