@@ -1863,4 +1863,4 @@ body.mega-sort .nav.ovl .d .btn.w{background-color:var(--n)!important;background
 :not(#zz) :is(header.nav .d, .foot .coord) svg.ic{width:22px!important;height:22px!important;stroke-width:1.35!important}
 :not(#zz) .foot .coord a{width:44px!important;height:44px!important}
 /* v126 — Cœurs produits à 22 px ; espacement d'origine des icônes de l'en-tête */
-:not(#zz) :is(.pc .hrt, .fp .hrt, .wish) svg.ic{width:22px!important;height:22px!important;stroke-width:1.35!important}
+:not(#zz):not(#zy) :is(.pc .hrt, .fp .hrt, .wish) svg.ic{width:22px!important;height:22px!important;stroke-width:1.35!important}
