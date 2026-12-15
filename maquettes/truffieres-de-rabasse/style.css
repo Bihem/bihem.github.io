@@ -1987,3 +1987,8 @@ html,body{overflow-x:clip}
 :not(#zz) .chips span{font-size:12.5px!important;letter-spacing:0!important;text-transform:none!important;font-weight:500!important}
 :not(#zz) .chips{margin-left:-25px!important;clip-path:inset(0 0 0 25px)}
 :not(#zz) .chips span::before,:not(#zz) .chips span+span::before{margin:0 12px!important;height:11px!important}
+/* v140 — « + » des cartes produits sans carré (zone de clic conservée) */
+:not(#zz):not(#zy) .pc .l .add{border:0!important;border-color:transparent!important;background:none!important;color:var(--n)!important;box-shadow:none!important;width:44px!important;height:44px!important;margin-right:-12px;font-size:24px!important;font-weight:300!important}
+@media (hover:hover){:not(#zz):not(#zy) .pc .l .add:hover,:not(#zz):not(#zy) .pc:hover .l .add{background:none!important;color:var(--n)!important;transform:rotate(90deg)!important;transition:transform .6s var(--ease)!important}}
+:not(#zz):not(#zy) .pc .l .add.ajoute{background:none!important;transform:none!important}
+:not(#zz):not(#zy) .pc .l .add.ajoute::after{border-color:var(--n)!important}
