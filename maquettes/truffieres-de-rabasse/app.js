@@ -92,7 +92,7 @@ const MEGA = () => [
   ['Nous rendre visite', IMG.CONTACT, [['Nous écrire', '#/contact'], ['Nous trouver', '#/contact/carte'], ['Espace professionnel', '#/les-usages/pros']], [['04 90 02 01 20', 'tel:+33490020120'], ['contact@truffieresderabasse.com', 'mailto:contact@truffieresderabasse.com']]],
   ['La boutique', IMG.FRAICHE, CATS.slice(0, 4).map(([c, l]) => [l, '#/boutique/' + c]), [...CATS.slice(4).map(([c, l]) => [l, '#/boutique/' + c]), ['Toute la boutique', '#/boutique']]],
 ];
-const megaHTML = () => `<div class="mega" inert>${MEGA().map(([t, im, a, b], k) => { let i = 0; const col = (l) => l.length ? `<div class="mp-c">${l.map(([x, h]) => `<a href="${h}" style="--i:${i++}">${x}</a>`).join('')}</div>` : ''; return `<div class="mp" data-k="${k}"><a class="mp-im" href="${a[0][1]}" tabindex="-1"><img src="${im}" alt="" loading="lazy" decoding="async"><span>${t}</span></a>${col(a)}${col(b)}</div>`; }).join('')}</div>`;
+const megaHTML = () => `<div class="mega" inert><div class="mega-in">${MEGA().map(([t, im, a, b], k) => { let i = 0; const col = (l) => l.length ? `<div class="mp-c">${l.map(([x, h]) => `<a href="${h}" style="--i:${i++}">${x}</a>`).join('')}</div>` : ''; return `<div class="mp" data-k="${k}"><a class="mp-im" href="${a[0][1]}" tabindex="-1"><img src="${im}" alt="" loading="lazy" decoding="async"><span>${t}</span></a>${col(a)}${col(b)}</div>`; }).join('')}</div></div>`;
 const page = (dark, act, body) => nav(dark, act) + body + club + foot;
 
 /* Photos à fond blanc éclaircies : rendu en fond CSS (Safari iPhone ignore le fondu d'une image filtrée) */
@@ -348,11 +348,12 @@ function goCarte() { const ancre = location.hash.split('/')[2]; if (ancre && anc
 const mqMega = matchMedia('(min-width:961px) and (hover:hover)');
 let megaT = 0, megaY = 0;
 const megaVoile = () => { let v = document.querySelector('.mega-voile'); if (!v) { v = document.createElement('div'); v.className = 'mega-voile'; document.body.appendChild(v); } return v; };
-const megaFermer = () => { clearTimeout(megaT); megaT = 0; document.body.classList.remove('mega-on'); const m = document.querySelector('.mega'); if (m) m.inert = true; };
+let megaS = 0;
+const megaFermer = () => { clearTimeout(megaT); megaT = 0; const bc = document.body.classList; if (bc.contains('mega-on')) { bc.add('mega-sort'); clearTimeout(megaS); megaS = setTimeout(() => bc.remove('mega-sort'), 600); } bc.remove('mega-on'); const m = document.querySelector('.mega'); if (m) m.inert = true; };
 const megaOuvrir = (k) => {
   clearTimeout(megaT); megaT = 0; const m = document.querySelector('.mega'); if (!m) return; megaVoile();
   m.querySelectorAll('.mp').forEach((p) => p.classList.toggle('on', p.dataset.k === String(k)));
-  m.inert = false; megaY = scrollY; document.body.classList.add('mega-on');
+  m.inert = false; megaY = scrollY; clearTimeout(megaS); document.body.classList.remove('mega-sort'); document.body.classList.add('mega-on');
 };
 document.addEventListener('mouseover', (e) => {
   if (!mqMega.matches || document.body.classList.contains('menu-on')) return;
