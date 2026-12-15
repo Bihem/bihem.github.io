@@ -1934,3 +1934,5 @@ html,body{overflow-x:clip}
 :not(#zz):not(#zy) .ct .co .icb{width:44px!important;height:44px!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.22)!important;background:transparent!important;flex:none}
 :not(#zz):not(#zy) .ct .co .icb svg.ic{width:22px!important;height:22px!important;stroke-width:1.35!important}
 @media (hover:hover){:not(#zz):not(#zy) .ct .co .l:hover .icb{background:#fff!important;color:var(--n)!important;border-color:#fff!important;transform:none!important}}
+/* v134 — Cercles des pictogrammes en blanc (page contact et bas de page) */
+:not(#zz):not(#zy) .ct .co .icb,:not(#zz):not(#zy) .foot .coord a{border-color:#fff!important}
