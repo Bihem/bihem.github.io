@@ -1851,3 +1851,7 @@ body.mega-sort .nav.ovl .d .btn.w{background-color:var(--n)!important;background
 @media (hover:hover){.engag .lst .icn .ic{transition:translate .8s var(--ease)}.engag .lst>div:hover .icn .ic{translate:0 -3px}}
 /* v122 — Bandeau de réassurance : aucun carré au survol des pictogrammes */
 .reasw .reas span.icb,.reasw .reas span.icb.fill,.reasw .reas span.icb:hover,.reasw .reas span.icb.fill:hover,.reasw .reas a:not(:hover)>span.icb.fill:hover{background:none!important;border-color:transparent!important;box-shadow:none!important;color:var(--n)!important}
+/* v123 — Taille unique des pictogrammes du site : 22 px, trait 1,35 (en-tête, cœurs produits, bas de page, réassurance, engagements, contact, menu mobile) */
+:not(#zz) :is(header.nav .d, .pc .hrt, .fp .hrt, .foot .coord, .reasw .reas, .engag .lst, .ct .co, .news, .mnav-b, .lab, .wish, .inf .ass) svg.ic{width:22px!important;height:22px!important;stroke-width:1.35!important}
+:not(#zz) .reasw .reas>div:hover .icb svg{translate:0 -2px}
+:not(#zz) .engag .lst .icn{width:32px;height:32px}
