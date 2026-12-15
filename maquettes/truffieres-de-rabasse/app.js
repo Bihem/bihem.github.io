@@ -268,7 +268,9 @@ R['produit'] = (id) => {
 ${p.fresh ? `<div class="note">${I.cal}<p><b>Prix du marché.</b> Le cours de la truffe fraîche varie chaque semaine selon la récolte.</p></div>
 <div class="lbl">Présentation</div><div class="seg"><button class="${id.includes('entieres') ? 'on' : ''}" data-go="#/produit/truffes-noires-fraiches-entieres">Entière<span>Catégorie&nbsp;I, 1,85 € / g</span></button><button class="${id.includes('morceaux') ? 'on' : ''}" data-go="#/produit/truffe-noire-fraiche-en-morceaux">En morceaux<span>Catégorie&nbsp;II, 1,52 € / g</span></button></div>
 <div class="lbl">Poids <span>Quelques copeaux suffisent à parfumer un plat</span></div><div class="wts">${WEIGHTS.map((w) => `<button class="${w === wSel ? 'on' : ''}" data-a="w" data-w="${w}"><span class="r"></span>${w} g<b>${eur(PER_G[id] * w)}</b></button>`).join('')}</div>` : ''}
-<div class="buy"><div class="qty"><button data-a="q" data-d="-1" aria-label="Moins">−</button><span>${qSel}</span><button data-a="q" data-d="1" aria-label="Plus">+</button></div><button class="btn n" data-a="buy" data-id="${id}">Ajouter au panier<span class="bp">, ${eur(unit * qSel)}</span><i>${I.arrow}</i></button></div>
+<div class="opts"><div class="opt-l"><span id="q-l">Quantité</span><div class="qty" role="group" aria-labelledby="q-l"><button data-a="q" data-d="-1" aria-label="Moins">−</button><span aria-live="polite">${qSel}</span><button data-a="q" data-d="1" aria-label="Plus">+</button></div></div></div>
+<div class="buy"><button class="btn n" data-a="buy" data-id="${id}">Ajouter au panier<span class="bp">&nbsp;– ${eur(unit * qSel)}</span><i>${I.arrow}</i></button></div>
+<div class="ou" aria-hidden="true">ou</div>
 <button class="ppb" data-a="buynow" data-id="${id}">Payer avec <em role="img" aria-label="PayPal"><i aria-hidden="true">Pay</i><span aria-hidden="true">Pal</span></em></button>
 <div class="ass"><div>${I.truck}Livraison offerte dès 75 € d’achat</div><div>${I.lock}Paiement sécurisé par carte ou PayPal</div><div>${I.leaf}${p.fresh ? 'Truffe de Provence, récoltée de mi-novembre à mars' : 'Fabriqué en France, certifié IFS Food'}</div></div>
 <div class="acc"><details open><summary>Description</summary><p>${desc}</p></details>${D[2] ? `<details><summary>${/^Composition/.test(D[2]) ? 'Composition' : 'Ingrédients'}</summary><p>${D[2].replace(/^Composition : /, '')}</p></details>` : ''}${p.fresh ? `<details open><summary>Conservation</summary><p>Conservez la truffe dans une boîte hermétique avec du papier absorbant, à changer tous les deux jours, au réfrigérateur entre 2 °C et 5 °C. Dégustez-la rapidement : les truffes de début de saison sont plus délicates. Elle peut aussi se congeler pour prolonger sa conservation.</p></details>` : ''}${NUTRI[id] ? `<details><summary>Valeurs nutritionnelles</summary><p class="den">${NUTRI[id][0]}</p><table class="nut"><caption>Valeurs nutritionnelles moyennes pour 100 g</caption><tbody>${NUTRI_L.map((l, n) => NUTRI[id][2][n] == null ? '' : `<tr><th scope="row">${l}</th><td>${NUTRI[id][2][n]}</td></tr>`).join('')}</tbody></table></details>` : ''}<details><summary>Livraison</summary><p>${p.fresh ? 'Nos truffes sont expédiées du lundi au jeudi matin, aucun envoi le week-end. Le prix de la truffe fraîche varie chaque semaine en fonction du marché : nous ne pouvons donc pas différer vos livraisons. Photos non contractuelles.' : 'Livraison à domicile, offerte dès 75 € d’achat.'}</p></details></div></div></section>
@@ -283,7 +285,7 @@ const ckFoot = `<footer class="ckf"><span>© 2026 Truffières de Rabasse, 04 90 
 const summary = (extra = '', items = cart) => { const t = totals(); return `<aside><div class="sum"><h3>Votre commande</h3>${items.map((l) => { const x = lineInfo(l); return `<div class="it"><div class="im"><img src="${x.img}" alt=""><em>${l.q}</em></div><div><b>${x.p.nm}</b><span>${x.d}</span></div><div class="p">${eur(x.unit * l.q)}</div></div>`; }).join('')}
 <div class="tl"><span>Sous-total</span><span>${eur(t.sub)}</span></div><div class="tl"><span>Livraison Chronopost</span><span style="font-weight:600;color:var(--n)">${t.ship ? eur(t.ship) : 'Offerte'}</span></div>
 <div class="tt"><span>Total<small>TVA incluse</small></span><b>${eur(t.tot)}</b></div>${extra}
-<div class="gar"><div>${I.lock}Paiement sécurisé par carte ou PayPal</div><div>${I.truck}Livraison offerte dès 75 € d’achat</div><div>${I.check}Fabrication certifiée IFS Food</div></div></div></aside>`; };
+<div class="gar"><div>${I.lock}<p><b>Paiement sécurisé</b><span>Carte bancaire ou PayPal, transactions chiffrées</span></p></div><div>${I.truck}<p><b>Livraison offerte</b><span>Dès 75 € d’achat, en Chronopost</span></p></div><div>${I.check}<p><b>Fabrication certifiée</b><span>Certification IFS Food</span></p></div><div>${I.phone}<p><b>Besoin d’aide ?</b><span>Notre équipe vous répond au <a href="tel:+33490020120">04&nbsp;90&nbsp;02&nbsp;01&nbsp;20</a></span></p></div></div></div></aside>`; };
 
 R['panier'] = () => {
   const t = totals();
@@ -657,15 +659,20 @@ document.body.appendChild(mbuy);
 mbuy.addEventListener('click', (e) => { if (e.target.closest('button')) { const b = document.querySelector('.buy [data-a="buy"]'); if (b) b.click(); } });
 const majMbuy = () => {
   const b = document.querySelector('.buy [data-a="buy"]');
-  if (!b || !location.hash.startsWith('#/produit/')) { mbuy.classList.remove('on'); return; }
+  if (!b || !location.hash.startsWith('#/produit/')) { mbuy.classList.remove('on'); document.body.classList.remove('mbuy-on'); if (mbuy.dataset.h) { mbuy.innerHTML = ''; mbuy.dataset.h = ''; } return; }
   const r = b.getBoundingClientRect();
   const f = document.querySelector('.foot');
   const pres = f && f.getBoundingClientRect().top < innerHeight - 40;
   const prix = (document.querySelector('.fp .prix b') || {}).textContent || '';
   const nom = (document.querySelector('.fp h1') || {}).textContent || '';
-  const html = `<p><span>${nom}</span><b>${prix}</b></p><button type="button">Ajouter au panier</button>`;
+  const im = (document.querySelector('.fp .main img') || {}).src || '';
+  const sous = (document.querySelector('.fp .lat') || {}).textContent || '';
+  const bp = (document.querySelector('.fp .buy .bp') || {}).textContent || '';
+  const html = `<img class="mb-im" src="${im}" alt=""><p><span>${nom}</span><small>${sous}</small><b>${prix}</b></p><button type="button" aria-label="Ajouter au panier${bp}">Ajouter au panier<em>${bp}</em></button>`;
   if (mbuy.dataset.h !== html) { mbuy.innerHTML = html; mbuy.dataset.h = html; }
-  mbuy.classList.toggle('on', (r.bottom < 72 || r.top > innerHeight) && !pres);
+  const bureau = matchMedia('(min-width:961px)').matches;
+  mbuy.classList.toggle('on', (r.bottom < 72 || (!bureau && r.top > innerHeight)) && !pres);
+  document.body.classList.toggle('mbuy-on', mbuy.classList.contains('on'));
 };
 window.addEventListener('scroll', majMbuy, { passive: true });
 window.addEventListener('hashchange', () => setTimeout(majMbuy, 80));

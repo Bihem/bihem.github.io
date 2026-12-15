@@ -2256,3 +2256,53 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 /* v171 — bande crème : titres en capitales à la taille du libellé « Adresse e-mail » (13 px), textes à la taille de la description du club */
 :not(#zz):not(#zy) .reasw .reas p b{font-size:13px!important;letter-spacing:.16em!important;font-weight:500!important}
 @media (max-width:760px){:not(#zz):not(#zy) .reasw .reas p b{font-size:12.5px!important}}
+
+/* v175 — inspirations Ruinart : fiche produit, barre d’achat, récapitulatif */
+/* Ligne « Quantité » : libellé à gauche, valeur à droite, entre deux filets fins */
+:not(#zz) .fp .opts{border-top:1px solid var(--bd);margin:28px 0 24px}
+:not(#zz) .fp .opt-l{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;border-bottom:1px solid var(--bd)}
+:not(#zz) .fp .opt-l>span{font-size:15px;color:var(--gr)}
+:not(#zz):not(#zy) .fp .opt-l .qty{border:0!important;border-radius:0!important;height:auto!important;min-height:0!important;padding:0;gap:4px;background:none}
+:not(#zz):not(#zy) .fp .opt-l .qty span{min-width:28px;text-align:center;font-size:16px;font-weight:600}
+:not(#zz):not(#zy) .fp .opt-l .qty button{width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:18px;margin:0}
+:not(#zz):not(#zy) .fp .opt-l .qty button:last-child{margin-right:-12px}
+/* Bouton pleine largeur avec le prix, puis « ou », puis PayPal */
+:not(#zz):not(#zy) .fp .buy{display:block}
+:not(#zz):not(#zy) .fp .buy .btn{width:100%;justify-content:center!important}
+:not(#zz) .fp .ou{text-align:center;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gr);margin:14px 0;line-height:1}
+:not(#zz):not(#zy) .fp .ou+.ppb{margin-top:0}
+@media (max-width:440px){:not(#zz):not(#zy) .fp .buy .bp{display:inline}}
+
+/* Barre d’achat fixe en bas d’écran sur ordinateur, quand le bouton n’est plus visible */
+@media (min-width:961px){
+  .mbuy{display:flex;align-items:center;gap:28px;position:fixed;left:0;right:0;bottom:0;z-index:70;height:104px;padding:0 var(--px);background:#fff;border-top:1px solid var(--bd);box-shadow:0 -14px 34px -24px rgba(14,14,14,.22);transform:translateY(101%);visibility:hidden;transition:transform .8s cubic-bezier(.16,1,.3,1),visibility 0s .8s}
+  .mbuy.on{transform:none;visibility:visible;transition:transform .8s cubic-bezier(.16,1,.3,1),visibility 0s}
+  .mbuy .mb-im{flex:none;width:72px;height:72px;object-fit:contain;background:#F4F4F4;padding:6px}
+  .mbuy p{flex:1;min-width:0;display:grid;gap:5px;line-height:1.25}
+  .mbuy p span{font-size:17px;font-weight:500;color:var(--n);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mbuy p small{font-size:14px;color:var(--gr)}
+  .mbuy p b{display:none}
+  :not(#zz) .mbuy button{flex:none;height:56px;min-width:300px;padding:0 32px;background:var(--n);color:#fff;border-radius:3px;font-size:11.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;transition:background-color .25s,color .25s}
+  .mbuy button em{font-style:normal}
+  :not(#zz):not(#zy) body.mbuy-on .haut{bottom:calc(104px + 20px)}
+}
+@media (min-width:961px) and (hover:hover){:not(#zz) .mbuy button:hover{background:#2A2A2A}}
+@media (min-width:961px) and (prefers-reduced-motion:reduce){.mbuy,.mbuy.on{transition:visibility 0s!important;transform:none}.mbuy:not(.on){opacity:0}}
+@media (max-width:960px){.mbuy .mb-im,.mbuy p small,.mbuy button em{display:none}}
+
+/* Code promo : champ souligné, bouton texte, comme le reste des formulaires fins */
+:not(#zz) .sum .promo{gap:0;margin:22px 0 8px;align-items:center;border-bottom:1px solid var(--n)}
+:not(#zz):not(#zy) .sum .promo input{border:0!important;border-radius:0!important;background:transparent;padding:14px 0;min-height:48px}
+.sum .promo input::placeholder{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gr);opacity:1}
+:not(#zz):not(#zy) .sum .promo button{border:0!important;border-radius:0!important;background:none!important;color:var(--n)!important;padding:14px 0 14px 16px;min-height:48px;font-size:11.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+@media (hover:hover){:not(#zz):not(#zy) .sum .promo button:hover{opacity:.55}}
+
+/* Réassurance du récapitulatif : titre + précision, séparés par des filets */
+:not(#zz) .sum .gar{margin-top:28px;gap:0;border-top:1px solid var(--bd)}
+:not(#zz) .sum .gar>div{align-items:flex-start;gap:14px;padding:16px 0;border-bottom:1px solid var(--bd)}
+:not(#zz) .sum .gar>div:last-child{border-bottom:0;padding-bottom:4px}
+.sum .gar p{display:grid;gap:3px;line-height:1.45;margin:0}
+.sum .gar p b{font-size:14px;font-weight:600;color:var(--n)}
+.sum .gar p span{font-size:13.5px;color:var(--tx)}
+.sum .gar p a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+:not(#zz) .sum .gar svg{flex:none;width:22px;height:22px;margin-top:1px}
