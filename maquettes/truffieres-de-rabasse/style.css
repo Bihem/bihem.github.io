@@ -1864,3 +1864,7 @@ body.mega-sort .nav.ovl .d .btn.w{background-color:var(--n)!important;background
 :not(#zz) .foot .coord a{width:44px!important;height:44px!important}
 /* v126 — Cœurs produits à 22 px ; espacement d'origine des icônes de l'en-tête */
 :not(#zz):not(#zy) :is(.pc .hrt, .fp .hrt, .wish) svg.ic{width:22px!important;height:22px!important;stroke-width:1.35!important}
+/* v128 — Accueil : la section du chef suit directement les gammes (même écart qu'entre les cartes) */
+:not(#zz) body[data-r=""] .sec:has(.gam)+.chefb{margin-top:3px!important}
+@media (max-width:960px){:not(#zz) body[data-r=""] .sec:has(.gam)+.chefb{margin-top:8px!important}}
+@media (max-width:960px){:not(#zz) body[data-r=""] .sec:has(.gam) .gam{padding-bottom:0!important}:not(#zz) body[data-r=""] .sec:has(.gam)+.chefb{margin-top:12px!important}}
