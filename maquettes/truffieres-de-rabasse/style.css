@@ -1844,3 +1844,8 @@ body.mega-sort .nav.ovl .d .btn.w{background-color:var(--n)!important;background
 .reasw .ic .msk{fill:#FCF7F1}
 @media (hover:hover){.reasw .reas .icb svg{transition:translate .8s var(--ease)}.reasw .reas>div:hover .icb svg{translate:0 -3px}}
 @media (max-width:960px){.reasw .reas .icb svg{width:30px!important;height:30px!important}}
+/* v121 — « Nos engagements » : pictogrammes premium, sans carré */
+.engag .lst>div{gap:22px}
+.engag .lst .icn{flex:none;width:44px;height:44px;display:grid;place-items:center;color:var(--n)}
+.engag .lst .icn .ic{width:32px!important;height:32px!important;stroke-width:1.1!important}
+@media (hover:hover){.engag .lst .icn .ic{transition:translate .8s var(--ease)}.engag .lst>div:hover .icn .ic{translate:0 -3px}}
