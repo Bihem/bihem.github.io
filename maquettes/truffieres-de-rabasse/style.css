@@ -2131,5 +2131,4 @@ html,body{overflow-x:clip}
 @media (min-width:1200px){:not(#zz) .nav,:not(#zz) .nav.ovl{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important}
 :not(#zz) .nav nav{justify-self:center}}
 /* v155 — Chiffres du hero : 3 colonnes égales, celle du milieu pile au centre */
-@media (min-width:961px){:not(#zz) .hero .kpi{display:grid!important;grid-template-columns:repeat(3,minmax(0,280px))!important;justify-content:center!important;column-gap:40px!important}
-:not(#zz) .hero .kpi>*{text-align:center;justify-self:stretch}}
+@media (min-width:961px){:not(#zz) .hero .kpi>*{flex:0 1 280px;min-width:0;text-align:center}}
