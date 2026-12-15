@@ -352,17 +352,22 @@ window.addEventListener('hashchange', () => {
 function goCarte() { const ancre = location.hash.split('/')[2]; if (ancre && ancre !== 'carte' && !location.hash.startsWith('#/produit') && !location.hash.startsWith('#/boutique') && !location.hash.startsWith('#/legal') && !location.hash.startsWith('#/journal')) setTimeout(() => { const c = document.getElementById(ancre); if (c) { if (window.__lenis) window.__lenis.scrollTo(c, { offset: -110 }); else c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 400); if (location.hash === '#/contact/carte') setTimeout(() => { const c = document.getElementById('carte'); if (c) { if (window.__lenis) window.__lenis.scrollTo(c, { offset: -90 }); else c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 60); }
 
 /* ---------- Interactions ---------- */
+/* Accordéons (menu mobile et bas de page) : hauteur animée en douceur, plusieurs rubriques ouvrables */
+const accordeon = (item, panel, btn) => {
+  const on = !item.classList.contains('ouvert'), h0 = panel.getBoundingClientRect().height;
+  item.classList.toggle('ouvert', on); btn.setAttribute('aria-expanded', on);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const h1 = on ? panel.scrollHeight : 0;
+  panel.getAnimations().forEach((x) => x.cancel());
+  panel.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: on ? 520 : 420, easing: on ? 'cubic-bezier(.16,1,.3,1)' : 'cubic-bezier(.65,0,.35,1)' });
+  const inner = panel.firstElementChild;
+  if (inner) inner.animate(on ? [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }] : [{ opacity: 1 }, { opacity: 0 }], { duration: on ? 480 : 260, easing: 'ease-out', delay: on ? 60 : 0, fill: 'backwards' });
+};
 document.addEventListener('click', (e) => {
-  const b = e.target.closest('.mn-b'); if (!b) return;
-  const it = b.parentNode, on = !it.classList.contains('ouvert');
-  it.parentNode.querySelectorAll('.mn-i.ouvert').forEach((x) => { if (x !== it) { x.classList.remove('ouvert'); x.querySelector('.mn-b').setAttribute('aria-expanded', 'false'); } });
-  it.classList.toggle('ouvert', on); b.setAttribute('aria-expanded', on);
-});
-document.addEventListener('click', (e) => {
-  const b = e.target.closest('.foot .fb'); if (!b || matchMedia('(min-width:961px)').matches) return;
-  const c = b.closest('.fc'), on = !c.classList.contains('ouvert');
-  c.parentNode.querySelectorAll('.fc.ouvert').forEach((x) => { if (x !== c) { x.classList.remove('ouvert'); x.querySelector('.fb').setAttribute('aria-expanded', 'false'); } });
-  c.classList.toggle('ouvert', on); b.setAttribute('aria-expanded', on);
+  const m = e.target.closest('.mn-b');
+  if (m) { accordeon(m.parentNode, m.parentNode.querySelector('.mn-s'), m); return; }
+  const f = e.target.closest('.foot .fb');
+  if (f && !matchMedia('(min-width:961px)').matches) { const c = f.closest('.fc'); accordeon(c, c.querySelector('.fl'), f); }
 });
 /* ---------- Méga-menu (ordinateur, survol) ---------- */
 const mqMega = matchMedia('(min-width:961px) and (hover:hover)');
