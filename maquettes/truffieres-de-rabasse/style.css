@@ -1849,3 +1849,5 @@ body.mega-sort .nav.ovl .d .btn.w{background-color:var(--n)!important;background
 .engag .lst .icn{flex:none;width:44px;height:44px;display:grid;place-items:center;color:var(--n)}
 .engag .lst .icn .ic{width:32px!important;height:32px!important;stroke-width:1.1!important}
 @media (hover:hover){.engag .lst .icn .ic{transition:translate .8s var(--ease)}.engag .lst>div:hover .icn .ic{translate:0 -3px}}
+/* v122 — Bandeau de réassurance : aucun carré au survol des pictogrammes */
+.reasw .reas span.icb,.reasw .reas span.icb.fill,.reasw .reas span.icb:hover,.reasw .reas span.icb.fill:hover,.reasw .reas a:not(:hover)>span.icb.fill:hover{background:none!important;border-color:transparent!important;box-shadow:none!important;color:var(--n)!important}
