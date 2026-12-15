@@ -606,6 +606,7 @@ const NAV_SEUIL = 160;
 let navMinuteur;
 const majNav = () => {
   const b = document.body, ovl = !!document.querySelector('.nav.ovl');
+  if (b.classList.contains('saisie')) return; /* clavier ouvert : l'en-tête ne bouge pas */
   if (!ovl) { b.classList.remove('navout', 'navback'); b.classList.toggle('sc', scrollY > 40); return; }
   const veut = scrollY > NAV_SEUIL;
   if (veut && (!b.classList.contains('sc') || b.classList.contains('navout'))) {
@@ -868,4 +869,14 @@ majMbar();
     }
   });
   animer();
+})();
+
+/* Saisie au clavier sur mobile : pendant qu'un champ est actif, les barres flottantes se retirent et l'en-tête reste immobile,
+   pour que la page ne saute pas quand le clavier s'ouvre ou se ferme */
+(() => {
+  const champ = (e) => e && e.matches && e.matches('input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), textarea, select');
+  let t = 0;
+  document.addEventListener('focusin', (e) => { if (champ(e.target)) { clearTimeout(t); document.body.classList.add('saisie'); } });
+  document.addEventListener('focusout', (e) => { if (champ(e.target)) { clearTimeout(t); t = setTimeout(() => { if (!champ(document.activeElement)) document.body.classList.remove('saisie'); }, 350); } });
+  addEventListener('hashchange', () => { if (!champ(document.activeElement)) document.body.classList.remove('saisie'); });
 })();

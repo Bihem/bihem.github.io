@@ -2177,3 +2177,11 @@ html.zoome .ckm{max-height:calc(100dvh / var(--z,1) - 32px)}
 html.zoome .hero{height:min(900px,calc(100vh / var(--z,1)))!important;max-height:none!important;min-height:0!important}
 @media (min-width:961px){html.zoome .gam a{height:min(780px,calc(78vh / var(--z,1)))!important}}
 :not(#zz) a[href^="tel:"]{white-space:nowrap}
+/* v161 — Saisie stable sur mobile et tablette */
+/* iPhone et iPad agrandissent toute la page dès qu'on touche un champ écrit en moins de 16 px : tous les champs passent à 16 px */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:1199px),(pointer:coarse){:not(#zz):not(#zy) input:not([type=checkbox]):not([type=radio]),:not(#zz):not(#zy) textarea,:not(#zz):not(#zy) select{font-size:16px!important}}
+a,button,input,select,textarea,label,summary,[role=button]{touch-action:manipulation}
+/* pendant la saisie, les barres flottantes du bas se retirent (elles remontaient au-dessus du clavier) */
+body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .2s,visibility 0s .2s!important}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
