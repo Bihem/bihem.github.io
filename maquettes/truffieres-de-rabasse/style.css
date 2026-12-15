@@ -2073,3 +2073,7 @@ html,body{overflow-x:clip}
 @media (min-width:1200px) and (max-width:1320px){:not(#zz) .nav nav{gap:24px!important}:not(#zz) .nav nav a{letter-spacing:.1em!important}:not(#zz) .nav .d{gap:16px!important}}
 .tir-im img,.rch-im img{mix-blend-mode:multiply}
 .rch-im .bl,.tir-im .bl{mix-blend-mode:multiply;isolation:auto}.rch-im,.tir-im{isolation:isolate}
+/* v148 — Photos produit plus grandes, cartes plus rapprochées */
+.grid:not(#zz):not(#zy){column-gap:12px!important}
+.pc .im img:not(.cov):not(#zz){padding:5%!important}
+@media (max-width:960px){.grid:not(#zz):not(#zy){column-gap:8px!important}}
