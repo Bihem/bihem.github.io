@@ -1992,3 +1992,6 @@ html,body{overflow-x:clip}
 @media (hover:hover){:not(#zz):not(#zy) .pc .l .add:hover,:not(#zz):not(#zy) .pc:hover .l .add{background:none!important;color:var(--n)!important;transform:rotate(90deg)!important;transition:transform .6s var(--ease)!important}}
 :not(#zz):not(#zy) .pc .l .add.ajoute{background:none!important;transform:none!important}
 :not(#zz):not(#zy) .pc .l .add.ajoute::after{border-color:var(--n)!important}
+/* v143 — Étiquettes « pill » (saisons des truffes, journal…) sans fond ni contour */
+:not(#zz):not(#zy) .pill{background:none!important;border:0!important;padding:0!important;border-radius:0!important;color:var(--n)!important;font-size:12.5px!important;font-weight:600!important;letter-spacing:.02em;box-shadow:none!important}
+:not(#zz):not(#zy) .dk .pill,:not(#zz):not(#zy) .dark .pill{color:#fff!important}
