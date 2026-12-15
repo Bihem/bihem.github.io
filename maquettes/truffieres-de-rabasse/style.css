@@ -1859,10 +1859,8 @@ body.mega-sort .nav.ovl .d .btn.w{background-color:var(--n)!important;background
 :not(#zz) :is(header.nav .d, .pc .hrt, .fp .hrt, .foot .coord, .reasw .reas, .engag .lst, .ct .co, .news, .mnav-b, .lab, .wish, .inf .ass, .mbar) svg.ic{width:32px!important;height:32px!important;stroke-width:1.15!important}
 :not(#zz) .engag .lst .icn{width:40px;height:40px}
 :not(#zz) .foot .coord a,:not(#zz) .mnav-b .icb,:not(#zz) .ct .co .icb,:not(#zz) .news .icb{width:58px!important;height:58px!important}
-:not(#zz) .pc .hrt{width:48px!important;height:48px!important}
-:not(#zz) header.nav .d>a:not(.btn){min-width:44px;min-height:44px;align-items:center;justify-content:center}
-:not(#zz) header.nav .d>a.pan{display:inline-flex}
-@media (min-width:961px){:not(#zz) header.nav .d>a.hide-m{display:inline-flex}}
 /* v125 — En-tête et bas de page : pictogrammes à 22 px */
 :not(#zz) :is(header.nav .d, .foot .coord) svg.ic{width:22px!important;height:22px!important;stroke-width:1.35!important}
 :not(#zz) .foot .coord a{width:44px!important;height:44px!important}
+/* v126 — Cœurs produits à 22 px ; espacement d'origine des icônes de l'en-tête */
+:not(#zz) :is(.pc .hrt, .fp .hrt, .wish) svg.ic{width:22px!important;height:22px!important;stroke-width:1.35!important}
