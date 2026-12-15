@@ -476,7 +476,7 @@ setTimeout(ckBandeau, 1600);
 const NL = 'rabasse-nl', nlDebut = Date.now();
 const nlVue = () => { try { return !!localStorage.getItem(NL); } catch (e) { return true; } };
 const nlMarquer = (v) => { try { localStorage.setItem(NL, JSON.stringify({ v, date: Date.now() })); } catch (e) {} };
-const nlFermer = (v = 'ferme') => { const c = document.querySelector('.nlc'); if (!c) return; nlMarquer(v); c.classList.remove('on'); c.classList.add('off'); setTimeout(() => c.remove(), 900); };
+const nlFermer = (v = 'ferme') => { const c = document.querySelector('.nlc'); if (!c) return; nlMarquer(v); c.classList.remove('on'); c.classList.add('off'); const vl = document.querySelector('.nlc-v'); if (vl) { vl.classList.remove('on'); setTimeout(() => vl.remove(), 900); } setTimeout(() => c.remove(), 900); };
 const nlCarte = () => {
   if (nlVue() || document.querySelector('.nlc')) return;
   const c = document.createElement('section'); c.className = 'nlc'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-labelledby', 'nlc-t');
@@ -485,7 +485,8 @@ const nlCarte = () => {
 <p class="nlc-ey">Le club des amateurs</p><h2 id="nlc-t">Dans les coulisses de la truffe</h2><p class="nlc-p">Tests produits, expériences culinaires, astuces de professionnels et actualités de la saison, directement dans votre boîte mail.</p>
 <form data-a="club" data-nl="1" novalidate><label class="sr" for="nlc-mail">Votre adresse e-mail</label><input id="nlc-mail" name="email" type="email" required autocomplete="email" placeholder="Votre adresse e-mail" aria-describedby="nlc-msg nlc-rgpd"><button class="btn n" type="submit">S’inscrire</button></form>
 <p class="club-msg" id="nlc-msg" role="status" aria-live="polite"></p><p class="nlc-rgpd" id="nlc-rgpd">Une lettre par mois au plus, désinscription en un clic. <a href="#/legal/confidentialite">Confidentialité</a></p></div>`;
-  document.body.appendChild(c); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('on')));
+  const v = document.createElement('div'); v.className = 'nlc-v'; v.dataset.a = 'nl-x';
+  document.body.append(v, c); requestAnimationFrame(() => requestAnimationFrame(() => { c.classList.add('on'); v.classList.add('on'); }));
 };
 const nlTester = () => {
   if (nlVue() || document.querySelector('.nlc') || !ckLire() || document.querySelector('.ckb')) return;
@@ -496,7 +497,7 @@ const nlTester = () => {
 };
 addEventListener('scroll', nlTester, { passive: true });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.querySelector('.nlc.on')) nlFermer(); });
-addEventListener('hashchange', () => { if (/^#\/(panier|livraison|paiement|confirmation)/.test(location.hash)) { const c = document.querySelector('.nlc'); if (c) { c.remove(); } } });
+addEventListener('hashchange', () => { if (/^#\/(panier|livraison|paiement|confirmation)/.test(location.hash)) { document.querySelectorAll('.nlc, .nlc-v').forEach((x) => x.remove()); } });
 
 document.addEventListener('click', (e) => {
   const g = e.target.closest('[data-go]');

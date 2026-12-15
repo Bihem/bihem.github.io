@@ -2116,3 +2116,12 @@ html,body{overflow-x:clip}
 .nlc{grid-template-columns:270px minmax(0,1fr)}.nlc-c{min-width:0}.nlc form input{width:100%}
 @media (max-width:760px){.nlc{grid-template-columns:minmax(0,1fr)}}
 .nlc h2{max-width:17ch}
+/* v150 — Carte newsletter centrée sur ordinateur, voile derrière */
+.nlc-v{position:fixed;inset:0;z-index:128;background:rgba(14,14,14,.4);opacity:0;transition:opacity .7s var(--ease);cursor:pointer}
+.nlc-v.on{opacity:1}
+@media (min-width:761px){.nlc{left:50%;top:50%;bottom:auto;width:min(760px,calc(100vw - 48px));grid-template-columns:300px minmax(0,1fr);translate:-50% calc(-50% + 28px)}
+.nlc.on{translate:-50% -50%}
+.nlc.off{translate:-50% calc(-50% + 28px)}
+.nlc-im{min-height:400px}
+.nlc-c{padding:44px 44px 34px}
+.nlc h2{font-size:32px}}
