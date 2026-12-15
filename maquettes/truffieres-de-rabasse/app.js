@@ -473,7 +473,7 @@ const ckSauver = (mesure) => { try { localStorage.setItem(CK, JSON.stringify({ m
 const ckBandeau = () => {
   if (ckLire() || document.querySelector('.ckb')) return;
   const b = document.createElement('section'); b.className = 'ckb'; b.setAttribute('aria-label', 'Gestion des cookies');
-  b.innerHTML = `<p class="ckb-t">Votre confidentialité</p><p>Nous utilisons des cookies nécessaires au fonctionnement du site (panier, préférences) et, avec votre accord, des cookies de mesure d’audience. <a href="#/legal/cookies">En savoir plus</a></p><div class="ckb-a"><button type="button" class="btn n" data-a="ck-non">Tout refuser</button><button type="button" class="btn n" data-a="ck-oui">Tout accepter</button></div><button type="button" class="ckb-p" data-a="ck-pref">Personnaliser</button>`;
+  b.innerHTML = `<div class="ckb-in"><p class="ckb-tx">Nous utilisons des cookies nécessaires au fonctionnement du site (panier, préférences, sécurité de la navigation) et, avec votre accord, des cookies de mesure d’audience qui nous aident à améliorer le site. Vous pouvez les accepter, les refuser ou choisir lesquels vous autorisez, et changer d’avis à tout moment depuis le bas de page. Pour en savoir plus sur les cookies utilisés, <a href="#/legal/cookies">cliquez ici</a>.</p><div class="ckb-a"><button type="button" class="btn ln" data-a="ck-pref">Paramétrer les cookies</button><button type="button" class="btn n" data-a="ck-non">Refuser les cookies optionnels</button><button type="button" class="btn n" data-a="ck-oui">Accepter les cookies optionnels</button></div></div>`;
   document.body.appendChild(b); requestAnimationFrame(() => requestAnimationFrame(() => b.classList.add('on')));
 };
 const ckModale = () => {
