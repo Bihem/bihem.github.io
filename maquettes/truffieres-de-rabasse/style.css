@@ -2251,3 +2251,5 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 :not(#zz):not(#zy) .reasw .reas p b{font-size:16px!important;letter-spacing:.12em!important;line-height:1.4!important}
 :not(#zz):not(#zy) .reasw .reas p span,:not(#zz):not(#zy) .reasw .reas p a{font-size:16px!important;line-height:1.7!important}
 @media (max-width:760px){:not(#zz):not(#zy) .reasw .reas p b,:not(#zz):not(#zy) .reasw .reas p span,:not(#zz):not(#zy) .reasw .reas p a{font-size:15px!important}}
+/* v170 — bas de page : plus d'air avant le filet du copyright */
+@media (min-width:961px){:not(#zz):not(#zy) .foot .b{margin-top:clamp(88px,8vw,120px)!important;padding-top:32px!important}:not(#zz):not(#zy) footer.foot{padding-bottom:40px!important}}
