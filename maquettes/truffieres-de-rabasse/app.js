@@ -76,7 +76,7 @@ const logo = (w) => `<a class="logo${w ? ' w' : ''}" href="#/" aria-label="Truff
 const nav = (dark, act) => `<header class="nav${dark ? ' ovl' : ''}">${logo(dark)}
 <nav>${LINKS.map(([l, h]) => `<a href="${h}" class="${l === act ? 'on' : ''}">${l}</a>`).join('')}</nav>
 <div class="d"><a class="hide-m" aria-label="Nous trouver sur la carte" title="Nous trouver" href="#/contact/carte">${I.pin}</a><a class="hide-m" href="#/compte" data-a="soon" aria-label="Mon compte">${I.user}</a><a class="pan" href="#/panier" aria-label="Panier">${I.bag}<b>${totals().n}</b></a><a class="btn ${dark ? 'w' : 'n'} sm" href="#/boutique">Boutique</a><button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mnav" data-a="menu"><span></span><span></span><span></span></button></div>${megaHTML()}</header>
-<div class="mnav" id="mnav"><span class="mnav-t">Menu</span>${LINKS.map(([l, h]) => `<a href="${h}" class="${l === act ? 'on' : ''}">${l}</a>`).join('')}<div class="mnav-b" aria-label="Nous contacter et nous suivre"><a class="icb" href="tel:+33490020120" aria-label="Appeler le 04 90 02 01 20">${I.phone}</a><a class="icb" href="mailto:contact@truffieresderabasse.com" aria-label="Écrire à contact@truffieresderabasse.com">${I.mail}</a><a class="icb" href="#/contact/carte" aria-label="Nous trouver">${I.pin}</a><a class="icb" href="https://www.instagram.com/truffieres_de_rabasse/" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)">${I.insta}</a><a class="icb" href="https://www.facebook.com/truffieres?locale=fr_FR" target="_blank" rel="noopener" aria-label="Facebook (nouvel onglet)">${I.fb}</a><a class="icb" href="https://www.linkedin.com/company/truffieres-de-rabasse/posts/" target="_blank" rel="noopener" aria-label="LinkedIn (nouvel onglet)">${I.li}</a></div></div>`;
+<div class="mnav" id="mnav"><span class="mnav-t">Menu</span><div class="mn-l">${mnavItems(act)}</div><div class="mnav-f"><a href="#/contact/carte">${I.pin}<span>Nous trouver</span></a><a href="#/compte">${I.user}<span>Mon compte</span></a><a href="#/contact">${I.mail}<span>Nous contacter</span></a><a href="tel:+33490020120">${I.phone}<span>04 90 02 01 20</span></a><div class="mnav-soc" aria-label="Nous suivre"><a href="https://www.instagram.com/truffieres_de_rabasse/" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)">${I.insta}</a><a href="https://www.facebook.com/truffieres?locale=fr_FR" target="_blank" rel="noopener" aria-label="Facebook (nouvel onglet)">${I.fb}</a><a href="https://www.linkedin.com/company/truffieres-de-rabasse/posts/" target="_blank" rel="noopener" aria-label="LinkedIn (nouvel onglet)">${I.li}</a></div></div></div>`;
 const club = `<section class="club"><div><div class="ey">Le club des amateurs</div><h2>Dans les coulisses de la truffe</h2><p>Découvrez nos recettes, nos conseils de dégustation et les actualités de la saison.</p></div>
 <div class="club-f"><form data-a="club" novalidate><label class="sr" for="club-mail">Votre adresse e-mail</label><input id="club-mail" name="email" type="email" required autocomplete="email" placeholder="Votre adresse e-mail" aria-describedby="club-msg club-rgpd"><button class="btn n" type="submit">S’inscrire <i>${I.arrow}</i></button></form>
 <p class="club-msg" id="club-msg" role="status" aria-live="polite"></p><p class="club-rgpd" id="club-rgpd">Une lettre par mois au plus, désinscription en un clic. Vos données restent chez Truffières de Rabasse : <a href="#/legal/confidentialite">politique de confidentialité</a>.</p></div></section>`;
@@ -98,6 +98,8 @@ const MEGA = () => [
   ['Nous rendre visite', IMG.CONTACT, [['Nous écrire', '#/contact'], ['Nous trouver', '#/contact/carte'], ['Espace professionnel', '#/les-usages/pros']], [['04 90 02 01 20', 'tel:+33490020120'], ['contact@truffieresderabasse.com', 'mailto:contact@truffieresderabasse.com']]],
   ['La boutique', IMG.FRAICHE, CATS.slice(0, 4).map(([c, l]) => [l, '#/boutique/' + c]), [...CATS.slice(4).map(([c, l]) => [l, '#/boutique/' + c]), ['Toute la boutique', '#/boutique']]],
 ];
+/* Menu mobile façon Hermès : rubriques en capitales avec « + » qui déplie les sous-liens */
+const mnavItems = (act) => { const M = MEGA(); const it = (l, h, k, sub) => `<div class="mn-i${l === act ? ' on' : ''}"><button type="button" class="mn-b" aria-expanded="false" aria-controls="mn-${k}">${l}<i aria-hidden="true"></i></button><div class="mn-s" id="mn-${k}"><div><a href="${h}">Voir tout</a>${sub.filter(([x, u]) => !/^(tel|mailto):/.test(u)).map(([x, u]) => `<a href="${u}">${x}</a>`).join('')}</div></div></div>`; return LINKS.map(([l, h], k) => it(l, h, k, [...M[k][2], ...M[k][3]])).join('') + it('Boutique', '#/boutique', 6, M[6][2].concat(M[6][3].filter(([x]) => x !== 'Toute la boutique'))); };
 const megaHTML = () => `<div class="mega" inert><div class="mega-in">${MEGA().map(([t, im, a, b], k) => { let i = 0; const col = (l) => l.length ? `<div class="mp-c">${l.map(([x, h]) => `<a href="${h}" style="--i:${i++}">${x}</a>`).join('')}</div>` : ''; return `<div class="mp" data-k="${k}"><a class="mp-im" href="${a[0][1]}" tabindex="-1"><img src="${im}" alt="" loading="lazy" decoding="async"><span>${t}</span></a>${col(a)}${col(b)}</div>`; }).join('')}</div></div>`;
 const page = (dark, act, body) => nav(dark, act) + body + club + foot;
 
@@ -350,6 +352,12 @@ window.addEventListener('hashchange', () => {
 function goCarte() { const ancre = location.hash.split('/')[2]; if (ancre && ancre !== 'carte' && !location.hash.startsWith('#/produit') && !location.hash.startsWith('#/boutique') && !location.hash.startsWith('#/legal') && !location.hash.startsWith('#/journal')) setTimeout(() => { const c = document.getElementById(ancre); if (c) { if (window.__lenis) window.__lenis.scrollTo(c, { offset: -110 }); else c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 400); if (location.hash === '#/contact/carte') setTimeout(() => { const c = document.getElementById('carte'); if (c) { if (window.__lenis) window.__lenis.scrollTo(c, { offset: -90 }); else c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 60); }
 
 /* ---------- Interactions ---------- */
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.mn-b'); if (!b) return;
+  const it = b.parentNode, on = !it.classList.contains('ouvert');
+  it.parentNode.querySelectorAll('.mn-i.ouvert').forEach((x) => { if (x !== it) { x.classList.remove('ouvert'); x.querySelector('.mn-b').setAttribute('aria-expanded', 'false'); } });
+  it.classList.toggle('ouvert', on); b.setAttribute('aria-expanded', on);
+});
 /* ---------- Méga-menu (ordinateur, survol) ---------- */
 const mqMega = matchMedia('(min-width:961px) and (hover:hover)');
 let megaT = 0, megaY = 0;
@@ -411,7 +419,7 @@ document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-a]'); if (!a) return;
   const d = a.dataset, act = d.a;
   const keep = () => { const y = scrollY; render(); scrollTo(0, y); };
-  if (act === 'menu') { const on = $('.mnav').classList.toggle('on'); document.body.classList.toggle('menu-on', on); a.setAttribute('aria-expanded', on); a.setAttribute('aria-label', on ? 'Fermer le menu' : 'Ouvrir le menu'); if (on && e.detail === 0) setTimeout(() => { const f = $('.mnav a'); if (f) f.focus(); }, 60); }
+  if (act === 'menu') { const on = $('.mnav').classList.toggle('on'); document.body.classList.toggle('menu-on', on); a.setAttribute('aria-expanded', on); a.setAttribute('aria-label', on ? 'Fermer le menu' : 'Ouvrir le menu'); if (on && e.detail === 0) setTimeout(() => { const f = $('.mnav .mn-b'); if (f) f.focus(); }, 60); }
   else if (act === 'ck-oui') ckSauver(true);
   else if (act === 'ck-non') ckSauver(false);
   else if (act === 'ck-ok') ckSauver(!!document.querySelector('#ck-mesure')?.checked);
