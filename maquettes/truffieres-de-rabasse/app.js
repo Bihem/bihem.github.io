@@ -478,6 +478,7 @@ const nlVue = () => { try { return !!localStorage.getItem(NL); } catch (e) { ret
 const nlMarquer = (v) => { try { localStorage.setItem(NL, JSON.stringify({ v, date: Date.now() })); } catch (e) {} };
 const nlFermer = (v = 'ferme') => { const c = document.querySelector('.nlc'); if (!c) return; nlMarquer(v); c.classList.remove('on'); c.classList.add('off'); const vl = document.querySelector('.nlc-v'); if (vl) { vl.classList.remove('on'); setTimeout(() => vl.remove(), 900); } setTimeout(() => c.remove(), 900); };
 const nlCarte = () => {
+  if (matchMedia('(max-width:960px)').matches) return;
   if (nlVue() || document.querySelector('.nlc')) return;
   const c = document.createElement('section'); c.className = 'nlc'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-labelledby', 'nlc-t');
   c.innerHTML = `<div class="nlc-im"><img src="${IMG.CANIF}" alt="Une truffe noire tranchée au canif, entre les mains d’un trufficulteur" decoding="async"></div>
@@ -489,6 +490,7 @@ const nlCarte = () => {
   document.body.append(v, c); requestAnimationFrame(() => requestAnimationFrame(() => { c.classList.add('on'); v.classList.add('on'); }));
 };
 const nlTester = () => {
+  if (matchMedia('(max-width:960px)').matches) return;
   if (nlVue() || document.querySelector('.nlc') || !ckLire() || document.querySelector('.ckb')) return;
   if (Date.now() - nlDebut < 9000 || scrollY < innerHeight * 0.9) return;
   if (/^#\/(panier|livraison|paiement|confirmation)/.test(location.hash)) return;

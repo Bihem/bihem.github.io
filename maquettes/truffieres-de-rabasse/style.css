@@ -2125,3 +2125,5 @@ html,body{overflow-x:clip}
 .nlc-im{min-height:400px}
 .nlc-c{padding:44px 44px 34px}
 .nlc h2{font-size:32px}}
+/* v151 — Carte newsletter réservée à l'ordinateur */
+@media (max-width:960px){.nlc,.nlc-v{display:none!important}}
