@@ -2376,3 +2376,14 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
   :not(#zz):not(#zy):not(#zx) .chefb .t .chips{flex-direction:column!important;align-items:center!important;gap:8px!important;margin-left:auto!important;margin-right:auto!important;clip-path:none!important}
   :not(#zz):not(#zy):not(#zx) .chefb .t .chips span::before{content:none!important;display:none!important}
 }
+
+/* v182 — Mobile : section « Née au pied du Ventoux » et « Nos engagements » centrées */
+@media (max-width:960px){
+  :not(#zz):not(#zy) .engag .big .t{text-align:center!important;display:flex!important;flex-direction:column!important;align-items:center!important}
+  :not(#zz):not(#zy) .engag .big .t>*{margin-left:auto!important;margin-right:auto!important}
+  :not(#zz):not(#zy) .engag .lst{text-align:center!important}
+  :not(#zz):not(#zy) .engag .lst h3{text-align:center!important}
+  :not(#zz):not(#zy) .engag .lst>div{flex-direction:column!important;align-items:center!important;gap:12px!important}
+  :not(#zz):not(#zy) .engag .lst>div p{text-align:center!important}
+  :not(#zz):not(#zy) .engag .lst .lst-lien{justify-content:center!important;margin-left:auto!important;margin-right:auto!important}
+}
