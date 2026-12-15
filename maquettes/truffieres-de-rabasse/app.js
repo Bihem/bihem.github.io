@@ -346,24 +346,25 @@ function goCarte() { const ancre = location.hash.split('/')[2]; if (ancre && anc
 /* ---------- Interactions ---------- */
 /* ---------- Méga-menu (ordinateur, survol) ---------- */
 const mqMega = matchMedia('(min-width:961px) and (hover:hover)');
-let megaT = 0;
+let megaT = 0, megaY = 0;
 const megaVoile = () => { let v = document.querySelector('.mega-voile'); if (!v) { v = document.createElement('div'); v.className = 'mega-voile'; document.body.appendChild(v); } return v; };
-const megaFermer = () => { clearTimeout(megaT); document.body.classList.remove('mega-on'); const m = document.querySelector('.mega'); if (m) m.inert = true; };
+const megaFermer = () => { clearTimeout(megaT); megaT = 0; document.body.classList.remove('mega-on'); const m = document.querySelector('.mega'); if (m) m.inert = true; };
 const megaOuvrir = (k) => {
-  clearTimeout(megaT); const m = document.querySelector('.mega'); if (!m) return; megaVoile();
+  clearTimeout(megaT); megaT = 0; const m = document.querySelector('.mega'); if (!m) return; megaVoile();
   m.querySelectorAll('.mp').forEach((p) => p.classList.toggle('on', p.dataset.k === String(k)));
-  m.inert = false; document.body.classList.add('mega-on');
+  m.inert = false; megaY = scrollY; document.body.classList.add('mega-on');
 };
 document.addEventListener('mouseover', (e) => {
   if (!mqMega.matches || document.body.classList.contains('menu-on')) return;
-  const t = e.target, l = t.closest('.nav nav a'), b = t.closest('.nav .d .btn');
-  if (l) { clearTimeout(megaT); megaT = setTimeout(() => megaOuvrir([...l.parentNode.children].indexOf(l)), document.body.classList.contains('mega-on') ? 0 : 90); return; }
-  if (b) { clearTimeout(megaT); megaT = setTimeout(() => megaOuvrir(6), document.body.classList.contains('mega-on') ? 0 : 90); return; }
-  if (t.closest('.mega')) { clearTimeout(megaT); return; }
-  if (document.body.classList.contains('mega-on') || megaT) { clearTimeout(megaT); megaT = setTimeout(megaFermer, 220); }
+  const t = e.target, ouvert = document.body.classList.contains('mega-on');
+  const l = t.closest('.nav nav a'), b = t.closest('.nav .d .btn');
+  if (l || b) { const k = l ? [...l.parentNode.children].indexOf(l) : 6; clearTimeout(megaT); megaT = setTimeout(() => megaOuvrir(k), ouvert ? 40 : 110); return; }
+  // tant que la souris reste dans l'en-tête ou dans la barre, on ne referme pas
+  if (t.closest('.mega') || t.closest('header.nav')) { if (ouvert) { clearTimeout(megaT); megaT = 0; } else { clearTimeout(megaT); megaT = 0; } return; }
+  if (ouvert) { clearTimeout(megaT); megaT = setTimeout(megaFermer, 320); } else { clearTimeout(megaT); megaT = 0; }
 });
-document.addEventListener('mouseleave', () => megaFermer());
-window.addEventListener('scroll', () => { if (document.body.classList.contains('mega-on')) megaFermer(); }, { passive: true });
+document.documentElement.addEventListener('mouseleave', () => { if (document.body.classList.contains('mega-on')) { clearTimeout(megaT); megaT = setTimeout(megaFermer, 320); } });
+window.addEventListener('scroll', () => { if (document.body.classList.contains('mega-on') && Math.abs(scrollY - megaY) > 120) megaFermer(); }, { passive: true });
 window.addEventListener('hashchange', megaFermer);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') megaFermer(); });
 
