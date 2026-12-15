@@ -1983,3 +1983,7 @@ html,body{overflow-x:clip}
 /* v138b — Filets séparateurs : jamais en début de ligne quand les étiquettes passent à la ligne */
 :not(#zz) .chips{margin-left:-33px!important;clip-path:inset(0 0 0 33px)}
 :not(#zz) .chips span::before,:not(#zz) .chips span+span::before{content:"";display:inline-block;width:1px;height:12px;background:currentColor;opacity:.45;margin:0 16px}
+/* v139 — Étiquettes : retour à la taille d'origine (12,5 px, sans capitales), toujours sans contour */
+:not(#zz) .chips span{font-size:12.5px!important;letter-spacing:0!important;text-transform:none!important;font-weight:500!important}
+:not(#zz) .chips{margin-left:-25px!important;clip-path:inset(0 0 0 25px)}
+:not(#zz) .chips span::before,:not(#zz) .chips span+span::before{margin:0 12px!important;height:11px!important}
