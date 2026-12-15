@@ -2256,5 +2256,3 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 /* v171 — bande crème : titres en capitales à la taille du libellé « Adresse e-mail » (13 px), textes à la taille de la description du club */
 :not(#zz):not(#zy) .reasw .reas p b{font-size:13px!important;letter-spacing:.16em!important;font-weight:500!important}
 @media (max-width:760px){:not(#zz):not(#zy) .reasw .reas p b{font-size:12.5px!important}}
-/* v172 — icônes de la bande crème en 22 px */
-:not(#zz):not(#zy) .reasw .reas .icb svg{width:22px!important;height:22px!important}
