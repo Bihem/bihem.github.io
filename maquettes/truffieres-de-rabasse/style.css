@@ -2359,3 +2359,7 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 /* v179 — Encore plus d’air avant la ligne du bas de page */
 @media (min-width:961px){:not(#zz):not(#zy):not(#zx):not(#zw) .foot .b{margin-top:clamp(180px,15vw,240px)!important}}
 @media (max-width:960px){:not(#zz):not(#zy):not(#zx):not(#zw) .foot .b{margin-top:88px!important}}
+
+/* v180 — Fiche produit : icônes de réassurance en 24 px */
+:not(#zz):not(#zy) .fp .inf .ass svg.ic{width:24px!important;height:24px!important;stroke-width:1.35!important;flex:none}
+:not(#zz):not(#zy) .fp .inf .ass div{gap:12px!important}
