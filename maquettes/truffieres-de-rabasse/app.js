@@ -328,7 +328,7 @@ ${payMode === 'cb' ? `<div class="bd2"><p style="font-size:12.5px;color:var(--gr
 
 R['confirmation'] = () => {
   const o = store.get('order', null);
-  if (!o) return R['boutique']();
+  if (!o) { setTimeout(() => { location.hash = '#/boutique'; }, 0); return R['boutique'](); }
   const c = o.client;
   return ckHead(4) + `<div class="okh"><div class="big">✓</div><h1>Merci ${esc(c.prenom)},<br>votre commande est confirmée</h1><p>Commande n° ${o.num}. Un e-mail de confirmation vient d’être envoyé à ${esc(c.email)}.</p></div>
 <section class="ck"><div><div class="box"><h3>Suivi de votre commande</h3><div class="tl2"><div class="on"><b>Commande confirmée</b>Aujourd’hui</div><div><b>Préparation</b>Truffes triées, brossées et canifées à la main</div><div><b>Expédition</b>Du lundi au jeudi matin, aucun envoi le week-end</div></div></div>
