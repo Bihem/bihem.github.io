@@ -2387,3 +2387,7 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
   :not(#zz):not(#zy) .engag .lst>div p{text-align:center!important}
   :not(#zz):not(#zy) .engag .lst .lst-lien{justify-content:center!important;margin-left:auto!important;margin-right:auto!important}
 }
+
+/* v183 — « Nos engagements » : sans fond crème, la colonne respire à côté de la photo */
+:not(#zz):not(#zy) .engag .lst{background:none!important;padding:clamp(40px,4vw,64px) 0 clamp(40px,4vw,64px) clamp(32px,4vw,64px)!important}
+@media (max-width:960px){:not(#zz):not(#zy) .engag .lst{padding:48px 0 8px!important}}
