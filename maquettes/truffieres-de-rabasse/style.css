@@ -1772,3 +1772,6 @@ body[data-r=""] .sec .tete h2{font-size:clamp(32px,3.6vw,56px)!important;line-he
 }
 
 /* v114 — Crème Hermès à la place des gris clairs : fonds #FCF7F1, filets #E2D8CE */
+/* v115 — Photos produits : fond gris d'origine conservé */
+.pc .im,.fp .main,.it .im,.cart .row .im{background:#F4F4F4!important}
+.fp .th button.w{background:#F4F4F4;border-color:#F4F4F4}
