@@ -2077,3 +2077,42 @@ html,body{overflow-x:clip}
 .grid:not(#zz):not(#zy){column-gap:12px!important}
 .pc .im img:not(.cov):not(#zz){padding:5%!important}
 @media (max-width:960px){.grid:not(#zz):not(#zy){column-gap:8px!important}}
+/* v149 — Carte newsletter « Le club des amateurs » */
+.nlc{position:fixed;z-index:129;left:24px;bottom:24px;width:min(700px,calc(100vw - 48px));display:grid;grid-template-columns:270px 1fr;background:#fff;color:var(--n);border:1px solid var(--bd);box-shadow:0 30px 60px -24px rgba(14,14,14,.35);opacity:0;translate:0 28px;transition:opacity .7s var(--ease),translate .9s var(--ease);border-radius:0}
+.nlc.on{opacity:1;translate:0 0}
+.nlc.off{opacity:0;translate:0 28px;pointer-events:none}
+.nlc-im{position:relative;overflow:hidden;background:#1a1a1a;min-height:330px}
+.nlc-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;scale:1.08;transition:scale 2.4s var(--ease)}
+.nlc.on .nlc-im img{scale:1}
+.nlc-c{position:relative;padding:36px 36px 28px;display:flex;flex-direction:column}
+.nlc-x{position:absolute;top:8px;right:8px;width:44px;height:44px;background:none;border:0;cursor:pointer;display:grid;place-items:center;color:var(--n);border-radius:0}
+.nlc-x svg{width:20px;height:20px;transition:rotate .5s var(--ease)}
+@media (hover:hover){.nlc-x:hover svg{rotate:90deg}}
+.nlc-ey{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin:0 0 16px;color:var(--n)}
+.nlc h2{font-size:30px;line-height:1.1;font-weight:400;letter-spacing:-.025em;margin:0 0 14px;max-width:13ch}
+.nlc-p{font-size:14px;line-height:1.6;color:#3d3d3d;margin:0 0 24px;max-width:36ch}
+.nlc form{display:flex;align-items:stretch;border:1px solid var(--n);height:50px;margin-top:auto;border-radius:0}
+.nlc form input{flex:1;min-width:0;border:0;outline:0;background:none;padding:0 16px;font:inherit;font-size:14px;color:var(--n);border-radius:0}
+.nlc form input::placeholder{color:#8a8a8a}
+.nlc form .btn{flex:none;margin:4px;padding:0 20px!important;min-height:0;height:auto;font-size:11px;border-radius:0}
+.nlc form:focus-within{box-shadow:0 0 0 1px var(--n)}
+.nlc form.err{border-color:#A4322A}
+.nlc form.ok{opacity:.6}
+.nlc .club-msg{font-size:13px;margin:10px 0 0;color:var(--n)}
+.nlc .club-msg:empty{margin:0}
+.nlc .club-msg.err{color:#A4322A}
+.nlc .club-msg.ok{font-weight:500}
+.nlc .club-msg.ok::before{content:"✓ "}
+.nlc-rgpd{font-size:11.5px;line-height:1.5;color:#6b6b6b;margin:12px 0 0}
+.nlc-rgpd a{text-decoration:underline;text-underline-offset:3px;color:inherit}
+@media (max-width:760px){.nlc{left:12px;right:12px;bottom:12px;width:auto;grid-template-columns:1fr;max-height:calc(100svh - 24px);overflow:auto}
+.nlc-im{min-height:0;height:150px}
+.nlc-c{padding:24px 20px 20px}
+.nlc-x{top:-150px;right:0;z-index:2;color:#fff;background:rgba(14,14,14,.35)}
+.nlc h2{font-size:25px;max-width:none}
+.nlc-p{font-size:13.5px;margin-bottom:18px}
+.nlc form{height:48px}}
+@media (prefers-reduced-motion:reduce){.nlc,.nlc-im img{transition:opacity .3s;translate:none!important;scale:1!important}}
+.nlc{grid-template-columns:270px minmax(0,1fr)}.nlc-c{min-width:0}.nlc form input{width:100%}
+@media (max-width:760px){.nlc{grid-template-columns:minmax(0,1fr)}}
+.nlc h2{max-width:17ch}

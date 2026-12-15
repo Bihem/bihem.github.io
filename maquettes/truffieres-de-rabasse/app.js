@@ -472,6 +472,31 @@ const ckModale = () => {
   m.showModal();
 };
 setTimeout(ckBandeau, 1600);
+/* Carte newsletter : une seule fois par visiteur, après le choix des cookies et un peu de lecture */
+const NL = 'rabasse-nl', nlDebut = Date.now();
+const nlVue = () => { try { return !!localStorage.getItem(NL); } catch (e) { return true; } };
+const nlMarquer = (v) => { try { localStorage.setItem(NL, JSON.stringify({ v, date: Date.now() })); } catch (e) {} };
+const nlFermer = (v = 'ferme') => { const c = document.querySelector('.nlc'); if (!c) return; nlMarquer(v); c.classList.remove('on'); c.classList.add('off'); setTimeout(() => c.remove(), 900); };
+const nlCarte = () => {
+  if (nlVue() || document.querySelector('.nlc')) return;
+  const c = document.createElement('section'); c.className = 'nlc'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-labelledby', 'nlc-t');
+  c.innerHTML = `<div class="nlc-im"><img src="${IMG.CANIF}" alt="Une truffe noire tranchée au canif, entre les mains d’un trufficulteur" decoding="async"></div>
+<div class="nlc-c"><button type="button" class="nlc-x" data-a="nl-x" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+<p class="nlc-ey">Le club des amateurs</p><h2 id="nlc-t">Dans les coulisses de la truffe</h2><p class="nlc-p">Tests produits, expériences culinaires, astuces de professionnels et actualités de la saison, directement dans votre boîte mail.</p>
+<form data-a="club" data-nl="1" novalidate><label class="sr" for="nlc-mail">Votre adresse e-mail</label><input id="nlc-mail" name="email" type="email" required autocomplete="email" placeholder="Votre adresse e-mail" aria-describedby="nlc-msg nlc-rgpd"><button class="btn n" type="submit">S’inscrire</button></form>
+<p class="club-msg" id="nlc-msg" role="status" aria-live="polite"></p><p class="nlc-rgpd" id="nlc-rgpd">Une lettre par mois au plus, désinscription en un clic. <a href="#/legal/confidentialite">Confidentialité</a></p></div>`;
+  document.body.appendChild(c); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('on')));
+};
+const nlTester = () => {
+  if (nlVue() || document.querySelector('.nlc') || !ckLire() || document.querySelector('.ckb')) return;
+  if (Date.now() - nlDebut < 9000 || scrollY < innerHeight * 0.9) return;
+  if (/^#\/(panier|livraison|paiement|confirmation)/.test(location.hash)) return;
+  const b = document.body.classList; if (b.contains('menu-on') || b.contains('mega-on') || document.querySelector('.tir-w.on, .rch.on, dialog[open]')) return;
+  nlCarte();
+};
+addEventListener('scroll', nlTester, { passive: true });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.querySelector('.nlc.on')) nlFermer(); });
+addEventListener('hashchange', () => { if (/^#\/(panier|livraison|paiement|confirmation)/.test(location.hash)) { const c = document.querySelector('.nlc'); if (c) { c.remove(); } } });
 
 document.addEventListener('click', (e) => {
   const g = e.target.closest('[data-go]');
@@ -489,6 +514,7 @@ document.addEventListener('click', (e) => {
   else if (act === 'ck-non') ckSauver(false);
   else if (act === 'ck-ok') ckSauver(!!document.querySelector('#ck-mesure')?.checked);
   else if (act === 'ck-pref') ckModale();
+  else if (act === 'nl-x') nlFermer();
   else if (act === 'ck-x') ckFermerModale();
   else if (act === 'soon') { e.preventDefault(); toast('L’espace client sera disponible à la mise en ligne du site', false); }
   else if (act === 'add') { addToCart(d.id); a.classList.add('ajoute'); a.setAttribute('aria-label', 'Ajouté au panier'); clearTimeout(a.__t); a.__t = setTimeout(() => { a.classList.remove('ajoute'); a.setAttribute('aria-label', 'Ajouter au panier'); }, 1800); }
@@ -534,6 +560,7 @@ document.addEventListener('submit', (e) => {
     if (!ok) { msg.className = 'club-msg err'; msg.textContent = v ? 'Cette adresse e-mail ne semble pas valide. Vérifiez-la, par exemple prenom@domaine.fr.' : 'Indiquez votre adresse e-mail pour vous inscrire.'; inp.focus(); return; }
     fm.classList.add('ok'); fm.querySelector('button').disabled = true; inp.readOnly = true;
     msg.className = 'club-msg ok'; msg.textContent = `Merci ! Un e-mail de confirmation vient d’être envoyé à ${v}.`;
+    if (fm.dataset.nl) { nlMarquer('inscrit'); setTimeout(() => nlFermer('inscrit'), 3200); } else nlMarquer('inscrit');
   }
   else if (act === 'form') { if (!fm.reportValidity()) return; fm.innerHTML = `<p style="padding:20px 0;font-size:17px">${fm.dataset.msg}</p>`; }
   else if (act === 'promo') { const i = fm.querySelector('input'); i.value = ''; i.placeholder = 'Ce code n’est pas valide'; }
