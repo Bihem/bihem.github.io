@@ -383,7 +383,8 @@ window.addEventListener('hashchange', () => {
     try { const t = document.startViewTransition(aller); [t.ready, t.finished, t.updateCallbackDone].forEach((x) => x && x.catch(() => {})); } catch (e) { aller(); }
   } else aller();
 });
-function goCarte() { const ancre = location.hash.split('/')[2]; if (ancre && ancre !== 'carte' && !location.hash.startsWith('#/produit') && !location.hash.startsWith('#/boutique') && !location.hash.startsWith('#/legal') && !location.hash.startsWith('#/journal')) setTimeout(() => { const c = document.getElementById(ancre); if (c) { if (window.__lenis) window.__lenis.scrollTo(c, { offset: -110 }); else c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 400); if (location.hash === '#/contact/carte') setTimeout(() => { const c = document.getElementById('carte'); if (c) { if (window.__lenis) window.__lenis.scrollTo(c, { offset: -90 }); else c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 60); }
+const zoomPage = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z')) || 1;
+function goCarte() { const ancre = location.hash.split('/')[2]; if (ancre && ancre !== 'carte' && !location.hash.startsWith('#/produit') && !location.hash.startsWith('#/boutique') && !location.hash.startsWith('#/legal') && !location.hash.startsWith('#/journal')) setTimeout(() => { const c = document.getElementById(ancre); if (c) { if (window.__lenis) window.__lenis.scrollTo(c, { offset: -110 * zoomPage() }); else c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 400); if (location.hash === '#/contact/carte') setTimeout(() => { const c = document.getElementById('carte'); if (c) { if (window.__lenis) window.__lenis.scrollTo(c, { offset: -90 * zoomPage() }); else c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 60); }
 
 /* ---------- Interactions ---------- */
 /* Accordéons (menu mobile et bas de page) : hauteur animée en douceur, plusieurs rubriques ouvrables */

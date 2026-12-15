@@ -2169,3 +2169,11 @@ html,body{overflow-x:clip}
 @media (min-width:961px){:not(#zz) #app .rse h3{min-height:2.6em}}
 :not(#zz) .grp .gh span{white-space:nowrap;flex:none}
 :not(#zz) .pro .btn{flex-shrink:0}
+/* v159 — Grands écrans : plus de boîte de 1440 px, la page occupe toute la largeur et grandit proportionnellement (zoom calculé au chargement) */
+@media (min-width:1441px){#app{max-width:none!important}
+:not(#zz) .nav,:not(#zz) .nav.ovl,:not(#zz) body.sc .nav,:not(#zz) body.sc .nav.ovl{max-width:none!important}}
+/* hauteurs liées à l'écran : on compense l'agrandissement pour rester à la hauteur réelle de l'écran */
+html.zoome .ckm{max-height:calc(100dvh / var(--z,1) - 32px)}
+html.zoome .hero{height:min(900px,calc(100vh / var(--z,1)))!important;max-height:none!important;min-height:0!important}
+@media (min-width:961px){html.zoome .gam a{height:min(780px,calc(78vh / var(--z,1)))!important}}
+:not(#zz) a[href^="tel:"]{white-space:nowrap}
