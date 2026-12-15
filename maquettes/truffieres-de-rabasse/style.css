@@ -2444,3 +2444,17 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 .split.rcp .fld:focus-within ::placeholder{opacity:1}
 :not(#zz):not(#zy) .split.rcp .fld.err input,:not(#zz):not(#zy) .split.rcp .fld.err textarea{border-bottom-color:#A4322A!important}
 :not(#zz):not(#zy) .split.rcp form .btn{width:100%;margin-top:22px!important;height:56px;min-height:56px}
+
+/* v187 — Tunnel de commande (livraison, paiement) : mêmes champs soulignés que le contact */
+:not(#zz):not(#zy) .ck .fld{margin:0 0 18px!important}
+:not(#zz):not(#zy) .ck .r2,:not(#zz):not(#zy) .ck .r3{column-gap:clamp(20px,2.4vw,32px)}
+:not(#zz):not(#zy) .ck .fld input,:not(#zz):not(#zy) .ck .fld textarea,:not(#zz):not(#zy) .ck .dd-f .dd-b{border:0!important;border-bottom:1px solid var(--n)!important;border-radius:0!important;background:transparent!important;padding:30px 0 10px!important;font-weight:400}
+:not(#zz):not(#zy) .ck .dd-f .dd-b b{font-weight:400}
+:not(#zz):not(#zy) .ck .fld textarea{min-height:110px}
+:not(#zz):not(#zy) .ck .fld input:focus,:not(#zz):not(#zy) .ck .fld textarea:focus,:not(#zz):not(#zy) .ck .dd-f.open .dd-b{border:0!important;border-bottom:1.5px solid var(--n)!important}
+:not(#zz):not(#zy) .ck .fld>span{left:0!important;top:32px;font-size:12px!important;letter-spacing:.14em;text-transform:uppercase;color:var(--gr);pointer-events:none;transition:top .3s var(--ease),font-size .3s var(--ease),letter-spacing .3s}
+:not(#zz):not(#zy) .ck .fld:focus-within>span,:not(#zz):not(#zy) .ck .fld:has(input:not([type=hidden]):not(:placeholder-shown))>span,:not(#zz):not(#zy) .ck .fld:has(textarea:not(:placeholder-shown))>span,:not(#zz):not(#zy) .ck .dd-f>span{top:4px;font-size:10.5px!important;letter-spacing:.16em}
+.ck .fld ::placeholder{opacity:0;color:#9A9A9A;transition:opacity .3s}
+.ck .fld:focus-within ::placeholder{opacity:1}
+:not(#zz):not(#zy) .ck .fld.err input,:not(#zz):not(#zy) .ck .fld.err textarea{border-bottom-color:#A4322A!important}
+:not(#zz):not(#zy) .ck .fld.err>span{color:#A4322A}
