@@ -2247,3 +2247,7 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 @media (max-width:760px){:not(#zz):not(#zy) .nlr .nlr-o{font-size:15px;padding:0 var(--px)}:not(#zz):not(#zy) .nlr h2{padding:0 var(--px)}}
 /* v168 — plus de filet entre le club et la bande crème ; titre du club de nouveau en Bodoni */
 :not(#zz):not(#zy) .reasw .reas{border-top:0!important}
+/* v169 — bande de réassurance : textes à la même taille que la description du club des amateurs */
+:not(#zz):not(#zy) .reasw .reas p b{font-size:16px!important;letter-spacing:.12em!important;line-height:1.4!important}
+:not(#zz):not(#zy) .reasw .reas p span,:not(#zz):not(#zy) .reasw .reas p a{font-size:16px!important;line-height:1.7!important}
+@media (max-width:760px){:not(#zz):not(#zy) .reasw .reas p b,:not(#zz):not(#zy) .reasw .reas p span,:not(#zz):not(#zy) .reasw .reas p a{font-size:15px!important}}
