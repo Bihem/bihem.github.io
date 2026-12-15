@@ -2355,3 +2355,7 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 
 /* v178 — Fiche produit : plus d’air entre la fiche et le conseil du chef */
 :not(#zz):not(#zy) .fp+.split.chef{margin-top:clamp(96px,11vw,168px)!important}
+
+/* v179 — Encore plus d’air avant la ligne du bas de page */
+@media (min-width:961px){:not(#zz):not(#zy):not(#zx):not(#zw) .foot .b{margin-top:clamp(180px,15vw,240px)!important}}
+@media (max-width:960px){:not(#zz):not(#zy):not(#zx):not(#zw) .foot .b{margin-top:88px!important}}
