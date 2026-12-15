@@ -41,6 +41,11 @@ const store = {
 };
 let cart = store.get('cart', []);
 let fav = store.get('fav', []);
+/* Données relues depuis le navigateur : on ne garde que ce qui est valide (stockage abîmé ou ancien format) */
+const ligneOk = (l) => l && typeof l === 'object' && P[l.id] && Number.isInteger(+l.q) && +l.q > 0 && +l.q < 1000 && (!P[l.id].fresh || (Number.isFinite(+l.w) && +l.w > 0 && +l.w <= 5000));
+const nettoyerLignes = (a) => (Array.isArray(a) ? a.filter(ligneOk).map((l) => ({ ...l, q: +l.q, ...(P[l.id].fresh ? { w: +l.w } : {}), key: typeof l.key === 'string' && l.key ? l.key : l.id + (P[l.id].fresh ? '-' + l.w : '') })) : []);
+cart = nettoyerLignes(cart);
+fav = Array.isArray(fav) ? fav.filter((x) => typeof x === 'string' && P[x]) : [];
 const lineInfo = (l) => {
   const p = P[l.id];
   if (p.fresh) {
@@ -272,7 +277,7 @@ ${p.fresh ? `<div class="note">${I.cal}<p><b>Prix du marché.</b> Le cours de la
 };
 
 /* Tunnel */
-const ckHead = (st) => `<header class="ckh">${logo()}<span class="sec2">${I.lock}Paiement 100 % sécurisé</span></header>
+const ckHead = (st) => (st < 4 ? `<h1 class="sr">${st === 1 ? 'Livraison' : 'Paiement'}</h1>` : '') + `<header class="ckh">${logo()}<span class="sec2">${I.lock}Paiement 100 % sécurisé</span></header>
 <div class="steps">${[['Panier', '#/panier'], ['Livraison', '#/livraison'], ['Paiement', '#/paiement'], ['Confirmation', '']].map(([s, h], i) => i < st ? `<a class="ok" href="${h}"><i>✓</i>${s}</a>` : `<span class="${i === st ? 'on' : ''}"><i>${st === 4 ? '✓' : i + 1}</i>${s}</span>`).join('')}</div>`;
 const ckFoot = `<footer class="ckf"><span>© 2026 Truffières de Rabasse, 04 90 02 01 20</span><span class="leg"><a href="#/legal/cgv">Conditions générales de vente</a> · <a href="#/legal/mentions">Mentions légales</a> · <a href="#/legal/confidentialite">Confidentialité</a></span></footer>`;
 const summary = (extra = '', items = cart) => { const t = totals(); return `<aside><div class="sum"><h3>Votre commande</h3>${items.map((l) => { const x = lineInfo(l); return `<div class="it"><div class="im"><img src="${x.img}" alt=""><em>${l.q}</em></div><div><b>${x.p.nm}</b><span>${x.d}</span></div><div class="p">${eur(x.unit * l.q)}</div></div>`; }).join('')}
@@ -282,7 +287,7 @@ const summary = (extra = '', items = cart) => { const t = totals(); return `<asi
 
 R['panier'] = () => {
   const t = totals();
-  if (!cart.length) return page(false, '', `<section class="empty"><h2>Votre panier est vide</h2><p>La truffe noire fraîche de Provence est de saison, de mi-novembre à mars.</p>${btn('Découvrir la boutique', '#/boutique')}</section><section class="sec" style="padding-top:20px"><div class="grid">${['truffes-noires-fraiches-entieres', 'kit-brouillade', 'coffret-indispensable', 'huile-olive-truffe'].map((i) => card(P[i])).join('')}</div></section>`);
+  if (!cart.length) return page(false, '', `<section class="empty"><h1 class="sr">Votre panier</h1><h2>Votre panier est vide</h2><p>La truffe noire fraîche de Provence est de saison, de mi-novembre à mars.</p>${btn('Découvrir la boutique', '#/boutique')}</section><section class="sec" style="padding-top:20px"><div class="grid">${['truffes-noires-fraiches-entieres', 'kit-brouillade', 'coffret-indispensable', 'huile-olive-truffe'].map((i) => card(P[i])).join('')}</div></section>`);
   const rest = 7500 - t.sub;
   return page(false, '', `<section style="padding:48px var(--px) 0"><div class="fil"><a href="#/">Accueil</a> / Panier</div><h1 style="font-size:clamp(46px,5vw,64px);line-height:1">Votre panier</h1></section>
 <section class="ck" style="padding-top:32px"><div class="box cart"><div class="ship">${rest <= 0 ? '<b>Bonne nouvelle : la livraison est offerte.</b> Votre commande dépasse 75 €.' : `Plus que <b>${eur(rest)}</b> pour profiter de la livraison offerte.`}<div class="bar2"><i style="width:${Math.min(100, (t.sub / 7500) * 100)}%"></i></div></div>
@@ -295,7 +300,9 @@ ${summary(`<form class="promo" data-a="promo"><input placeholder="Code promo" ar
 
 /* Jours d'expédition de la truffe fraîche : les 4 prochains lundis à jeudis */
 const joursExp = () => { const out = [], d = new Date(); d.setHours(12, 0, 0, 0); while (out.length < 4) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w >= 1 && w <= 4) out.push({ v: d.toISOString().slice(0, 10), j: d.toLocaleDateString('fr-FR', { weekday: 'long' }), n: d.getDate(), m: d.toLocaleDateString('fr-FR', { month: 'long' }) }); } return out; };
-let client = store.get('client', { email: '', prenom: '', nom: '', adresse: '', cp: '', ville: '', tel: '', pays: 'France' });
+const CLIENT0 = { email: '', prenom: '', nom: '', adresse: '', cp: '', ville: '', tel: '', pays: 'France' };
+let client = store.get('client', CLIENT0);
+client = client && typeof client === 'object' && !Array.isArray(client) ? { ...CLIENT0, ...Object.fromEntries(Object.entries(client).filter(([, v]) => typeof v === 'string')) } : { ...CLIENT0 };
 const f = (k, l, type = 'text', extra = '') => `<label class="fld"><span>${l}</span><input name="${k}" type="${type}" value="${esc(client[k] || '')}" ${extra}></label>`;
 R['livraison'] = () => {
   if (!cart.length) return R['panier']();
@@ -327,7 +334,8 @@ ${payMode === 'cb' ? `<div class="bd2"><p style="font-size:12.5px;color:var(--gr
 };
 
 R['confirmation'] = () => {
-  const o = store.get('order', null);
+  let o = store.get('order', null);
+  if (o && typeof o === 'object' && o.client && typeof o.client === 'object') o = { ...o, client: { ...CLIENT0, ...o.client }, items: nettoyerLignes(o.items), num: String(o.num || ''), tot: Number.isFinite(+o.tot) ? +o.tot : 0 }; else o = null;
   if (!o) { setTimeout(() => { location.hash = '#/boutique'; }, 0); return R['boutique'](); }
   const c = o.client;
   return ckHead(4) + `<div class="okh"><div class="big">✓</div><h1>Merci ${esc(c.prenom)},<br>votre commande est confirmée</h1><p>Commande n° ${o.num}. Un e-mail de confirmation vient d’être envoyé à ${esc(c.email)}.</p></div>
@@ -370,7 +378,10 @@ function render() {
 window.addEventListener('hashchange', () => {
   const aller = () => { render(); if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true, force: true }); window.scrollTo(0, 0); if (window.__apresRendu) window.__apresRendu(); goCarte(); };
   /* Transition native entre les pages (View Transitions API), avec repli simple */
-  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(aller); else aller();
+  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    /* une transition interrompue par un nouveau changement de page n'est pas une erreur */
+    try { const t = document.startViewTransition(aller); [t.ready, t.finished, t.updateCallbackDone].forEach((x) => x && x.catch(() => {})); } catch (e) { aller(); }
+  } else aller();
 });
 function goCarte() { const ancre = location.hash.split('/')[2]; if (ancre && ancre !== 'carte' && !location.hash.startsWith('#/produit') && !location.hash.startsWith('#/boutique') && !location.hash.startsWith('#/legal') && !location.hash.startsWith('#/journal')) setTimeout(() => { const c = document.getElementById(ancre); if (c) { if (window.__lenis) window.__lenis.scrollTo(c, { offset: -110 }); else c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 400); if (location.hash === '#/contact/carte') setTimeout(() => { const c = document.getElementById('carte'); if (c) { if (window.__lenis) window.__lenis.scrollTo(c, { offset: -90 }); else c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 60); }
 
@@ -445,7 +456,7 @@ addEventListener('hashchange', rechFermer);
 addEventListener('keydown', (e) => { if (e.key === 'Escape') rechFermer(); });
 /* ---------- Cookies : carte discrète + centre de préférences (codes Bottega Veneta / Chanel) ---------- */
 const CK = 'rabasse-cookies';
-const ckLire = () => { try { return JSON.parse(localStorage.getItem(CK)); } catch (e) { return null; } };
+const ckLire = () => { try { const v = JSON.parse(localStorage.getItem(CK)); return v && typeof v === 'object' ? v : null; } catch (e) { return null; } };
 const ckCacher = () => { const b = document.querySelector('.ckb'); if (!b) return; b.classList.remove('on'); b.classList.add('off'); setTimeout(() => b.remove(), 900); };
 const ckFermerModale = () => { const m = document.querySelector('.ckm'); if (m && m.open) m.close(); };
 const ckSauver = (mesure) => { try { localStorage.setItem(CK, JSON.stringify({ mesure, date: Date.now() })); } catch (e) {} ckCacher(); ckFermerModale(); toast(mesure ? 'Vos préférences sont enregistrées' : 'Seuls les cookies nécessaires sont utilisés', false); };
