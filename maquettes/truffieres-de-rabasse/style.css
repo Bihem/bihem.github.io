@@ -2363,3 +2363,16 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 /* v180 — Fiche produit : icônes de réassurance en 24 px */
 :not(#zz):not(#zy) .fp .inf .ass svg.ic{width:24px!important;height:24px!important;stroke-width:1.35!important;flex:none}
 :not(#zz):not(#zy) .fp .inf .ass div{gap:12px!important}
+
+/* v181 — Mobile : présentation du chef et intro « Tout savoir sur la truffe » centrées */
+@media (max-width:960px){
+  :not(#zz):not(#zy) .chefb .t{text-align:center!important;align-items:center!important}
+  :not(#zz):not(#zy) .chefb .t>*{margin-left:auto!important;margin-right:auto!important}
+  :not(#zz):not(#zy) .chefb .t .chips{justify-content:center!important}
+  :not(#zz):not(#zy) #faq .intro2>div:first-child{text-align:center!important;display:flex;flex-direction:column;align-items:center}
+  :not(#zz):not(#zy) #faq .intro2>div:first-child p{margin-left:auto;margin-right:auto}
+}
+@media (max-width:960px){
+  :not(#zz):not(#zy):not(#zx) .chefb .t .chips{flex-direction:column!important;align-items:center!important;gap:8px!important;margin-left:auto!important;margin-right:auto!important;clip-path:none!important}
+  :not(#zz):not(#zy):not(#zx) .chefb .t .chips span::before{content:none!important;display:none!important}
+}
