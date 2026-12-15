@@ -2241,3 +2241,7 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 :not(#zz):not(#zy) .haut svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;transition:translate .5s cubic-bezier(.16,1,.3,1)}
 @media (hover:hover){:not(#zz):not(#zy) .haut:hover{background:#fff;color:var(--n);box-shadow:0 14px 36px -8px rgba(14,14,14,.3),0 0 0 1px rgba(14,14,14,.06)}:not(#zz):not(#zy) .haut:hover svg{translate:0 -3px}}
 :not(#zz):not(#zy) .haut:focus-visible{outline:2px solid var(--n);outline-offset:3px}
+/* v166 — club : surtitre, titre et phrase de présentation remis, centrés */
+:not(#zz):not(#zy) .nlr .ey{justify-content:center;margin:0 0 18px;text-align:center}
+:not(#zz):not(#zy) .nlr .nlr-o{font-size:16px;line-height:1.7;color:#4a4a4a;max-width:52ch;margin:4px auto 0}
+@media (max-width:760px){:not(#zz):not(#zy) .nlr .nlr-o{font-size:15px;padding:0 var(--px)}:not(#zz):not(#zy) .nlr h2{padding:0 var(--px)}}
