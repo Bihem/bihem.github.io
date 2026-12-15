@@ -369,6 +369,7 @@ function render() {
   if (r === 'produit' && arg !== render.last) { gal = 0; qSel = 1; wSel = 100; }
   render.last = arg;
   document.body.dataset.r = r;
+  if (window.__base === undefined) window.__base = r;
   app.innerHTML = fn(arg).replace(/« /g, '«&nbsp;').replace(/ »/g, '&nbsp;»').replace(/ ([:;!?])(?=[\s<])/g, '&nbsp;$1');
   document.title = (r === 'produit' && P[arg] ? P[arg].nm : TITLES[r] || TITLES['']) + ' | Truffières de Rabasse';
   if (window.__apresRendu) window.__apresRendu();
@@ -378,9 +379,17 @@ function render() {
 window.addEventListener('hashchange', () => {
   const aller = () => { render(); if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true, force: true }); window.scrollTo(0, 0); if (window.__apresRendu) window.__apresRendu(); goCarte(); };
   /* Transition native entre les pages (View Transitions API), avec repli simple */
-  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    /* une transition interrompue par un nouveau changement de page n'est pas une erreur */
+  const base = location.hash.replace(/^#\/?/, '').split('/')[0], memeRubrique = base === window.__base && base === 'boutique'; window.__base = base;
+  const calmeVT = matchMedia('(prefers-reduced-motion: reduce)').matches || memeRubrique; /* filtres de la boutique : changement immédiat, sans fondu de page */
+  if (document.startViewTransition && !calmeVT) {
+    /* l'ancienne page s'efface, puis la nouvelle apparaît ; ses animations d'entrée attendent la fin du fondu */
+    window.__vtDelai = 240;
     try { const t = document.startViewTransition(aller); [t.ready, t.finished, t.updateCallbackDone].forEach((x) => x && x.catch(() => {})); } catch (e) { aller(); }
+  } else if (!calmeVT) {
+    /* navigateurs sans transition native : même fondu, fait à la main */
+    const app = document.getElementById('app'); clearTimeout(window.__pgT);
+    app.classList.add('pg-sort');
+    window.__pgT = setTimeout(() => { window.__vtDelai = 120; aller(); app.classList.remove('pg-sort'); app.classList.add('pg-entre'); requestAnimationFrame(() => requestAnimationFrame(() => app.classList.remove('pg-entre'))); }, 230);
   } else aller();
 });
 const zoomPage = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z')) || 1;
@@ -759,7 +768,8 @@ majMbar();
       const g = en.target.closest('.gam');
       (g ? [...g.querySelectorAll('.a-p, .a-bas, .a-i')] : [en.target]).forEach(montrer);
     }), { rootMargin: '0px 0px -8% 0px' });
-    cibles.forEach((e) => { if (e.closest('.hero, .ph2')) setTimeout(() => montrer(e), 60); else io.observe(e); });
+    const delai = window.__vtDelai || 0, obs = io; window.__vtDelai = 0;
+    cibles.forEach((e) => { if (e.closest('.hero, .ph2')) setTimeout(() => montrer(e), 60 + delai); else if (delai) setTimeout(() => { if (io === obs && e.isConnected) obs.observe(e); }, delai); else io.observe(e); });
     parallaxe(); mots(); aimants();
   };
   function montrer(t) {
