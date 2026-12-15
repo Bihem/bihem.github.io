@@ -2253,3 +2253,6 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 @media (max-width:760px){:not(#zz):not(#zy) .reasw .reas p b,:not(#zz):not(#zy) .reasw .reas p span,:not(#zz):not(#zy) .reasw .reas p a{font-size:15px!important}}
 /* v170 — bas de page : plus d'air avant le filet du copyright */
 @media (min-width:961px){:not(#zz):not(#zy) .foot .b{margin-top:clamp(88px,8vw,120px)!important;padding-top:32px!important}:not(#zz):not(#zy) footer.foot{padding-bottom:40px!important}}
+/* v171 — bande crème : titres en capitales à la taille du libellé « Adresse e-mail » (13 px), textes à la taille de la description du club */
+:not(#zz):not(#zy) .reasw .reas p b{font-size:13px!important;letter-spacing:.16em!important;font-weight:500!important}
+@media (max-width:760px){:not(#zz):not(#zy) .reasw .reas p b{font-size:12.5px!important}}
