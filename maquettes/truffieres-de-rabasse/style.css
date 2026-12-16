@@ -3003,3 +3003,11 @@ body.en .mg-u .lang .lg-en{color:var(--n)}
 .xp-ppl b{font:italic 800 17px/1 Verdana,"DejaVu Sans",Arial,sans-serif;letter-spacing:-.04em;color:#009CDE}
 .xp-ppl b i{font-style:inherit;color:#003087}
 @media (max-width:760px){.xpay.xp2 .xp-t{font-size:15px}}
+/* v254 — Paiement express : noir au survol, comme les autres boutons */
+@media (hover:hover){
+.xpay .xp:hover{background:var(--n)!important;color:#fff}
+.xpay .xp:hover>span,.xpay .xp:hover .xp-t,.xpay .xp:hover .xp-ppl b,.xpay .xp:hover .xp-ppl b i{color:#fff!important}
+.xpay .xp:hover svg path{fill:#fff!important}
+.xpay .xp:hover .xp-a{fill:#fff}
+}
+@media (hover:hover){.xpay .xp:hover .xp-ppl path:first-child{opacity:.55}}
