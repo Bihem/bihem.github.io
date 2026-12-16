@@ -907,8 +907,8 @@ majMbar();
   PRODUCTS.forEach((p) => { if (BOX[p.id]) BOXU[p.img] = BOX[p.id]; });
   const imp = (el, k, v) => el.style.setProperty(k, v, 'important');
   const taille = (c) => {
-    if (c.closest('.fp .main')) return 0.62;
-    if (c.closest('.pc .im')) return 0.7;
+    if (c.closest('.fp .main')) return 0.56;
+    if (c.closest('.pc .im')) return 0.62;
     return 0.8;
   };
   const caler = () => {
