@@ -78,7 +78,9 @@ const RAW = [
   ['coffret-elegance', 'L’Élégance', 'Coffret cadeau', 3790, IMG.W_ELEG, 'coffrets', 'Idée cadeau', 'b3 z13'],
   ['coffret-special-pasta', 'Le Spécial Pasta', 'Coffret cadeau', 2090, IMG.W_PASTA, 'coffrets', 'Idée cadeau', 'b3 z13'],
   ['coffret-indispensable', 'L’Indispensable', 'Coffret cadeau', 1790, IMG.W_INDISP, 'coffrets', 'Idée cadeau', 'b3 z13'],
+  ['carte-cadeau', 'La carte cadeau', 'E-carte, de 30 à 150 €', 3000, 'img/carte-cadeau.webp', 'coffrets', 'Nouveau'],
 ];
+const GC_AMOUNTS = [30, 50, 100, 150];
 const PRODUCTS = RAW.map(([id, nm, fmt, pr, img, cat, tag, fx]) => ({ id, nm, fmt, pr, img, cat, tag: tag || '', fx: fx || '', fresh: cat === 'fraiche' && id !== 'rape-a-truffe' }));
 const P = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]));
 /* Cadrage des photos produits : contour du produit dans l'image (gauche, haut, droite, bas en fractions) et rapport largeur/hauteur de l'image. Sert à afficher tous les produits à la même taille. */
@@ -106,6 +108,7 @@ const BOX = {
   'coffret-elegance': [0.223,0.150,0.917,0.996, 1.4997],
   'coffret-special-pasta': [0.230,0.142,0.915,0.985, 1.4997],
   'coffret-indispensable': [0.228,0.146,0.917,0.989, 1.4997],
+  'carte-cadeau': [0.139,0.338,0.866,0.86, 1],
 };
 
 
@@ -139,6 +142,7 @@ const DESC = {
   'coffret-elegance': ['Une invitation à l’excellence.', 'Laissez-vous séduire et offrez des moments de dégustation empreints de plaisir et de raffinement.', 'Composition : huiles végétales saveur truffe (100 ml) ; lamelles de truffe d’été 37,5 % dans une huile de tournesol saveur truffe (40 g) ; sel de Camargue saveur truffe (50 g) ; moutarde à la truffe d’été 2 % (100 g) ; miel d’acacia à la truffe d’été 1,1 % (80 g).'],
   'coffret-special-pasta': ['Pour sublimer vos pâtes.', 'Une expérience ensoleillée et gourmande, alliant élégance et simplicité.', 'Composition : huiles végétales saveur truffe (100 ml) ; Tartuffade, sauce aux champignons et à la truffe d’été 1,1 % (185 g) ; sauce crémeuse au parmesan et à la truffe d’été 2 % (190 g).'],
   'coffret-indispensable': ['Une touche raffinée à chacun de vos plats.', 'Un coffret alliant élégance et simplicité, pour cuisiner la truffe au quotidien.', 'Composition : huiles végétales saveur truffe (100 ml) ; sel de Camargue saveur truffe (50 g) ; moutarde à la truffe d’été 2 % (100 g).'],
+  'carte-cadeau': ['Offrez la truffe, simplement.', 'Une e-carte élégante, envoyée par e-mail au destinataire de votre choix, à la date de votre choix, avec votre message. Elle se dépense sur toute la boutique, en une ou plusieurs fois, et reste valable un an.', ''],
 };
 
 /* Dénomination légale, taux de truffe et valeurs nutritionnelles moyennes pour 100 g (fiches produits de truffieresderabasse.com, relevées le 14/12/2026) */
