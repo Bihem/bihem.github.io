@@ -898,3 +898,43 @@ majMbar();
   document.addEventListener('focusout', (e) => { if (champ(e.target)) { clearTimeout(t); t = setTimeout(() => { if (!champ(document.activeElement)) document.body.classList.remove('saisie'); }, 350); } });
   addEventListener('hashchange', () => { if (!champ(document.activeElement)) document.body.classList.remove('saisie'); });
 })();
+
+/* ---------- Photos produits à la même taille ----------
+   Chaque produit est recadré d'après son contour (BOX dans data.js) pour tenir
+   dans un même carré centré, quelle que soit la marge blanche de la photo d'origine. */
+(() => {
+  const BOXU = {};
+  PRODUCTS.forEach((p) => { if (BOX[p.id]) BOXU[p.img] = BOX[p.id]; });
+  const imp = (el, k, v) => el.style.setProperty(k, v, 'important');
+  const taille = (c) => {
+    if (c.closest('.fp .main')) return 0.62;
+    if (c.closest('.pc .im')) return 0.7;
+    return 0.8;
+  };
+  const caler = () => {
+    document.querySelectorAll('img').forEach((img) => {
+      const b = BOXU[img.getAttribute('src')];
+      if (!b) return;
+      const bl = img.parentElement && img.parentElement.classList.contains('bl') ? img.parentElement : null;
+      const t = bl || img;
+      const c = t.parentElement;
+      if (!c || c.closest('.fp .th')) return;
+      const w = c.clientWidth, h = c.clientHeight;
+      if (!w || !h) return;
+      const [x0, y0, x1, y1, a] = b;
+      const bw = x1 - x0, bh = y1 - y0, S = taille(c) * Math.min(w, h);
+      const iw = (bw * a) / bh >= 1 ? S / bw : (S / bh) * a, ih = iw / a;
+      if (getComputedStyle(c).position === 'static') c.style.position = 'relative';
+      imp(t, 'position', 'absolute'); imp(t, 'inset', 'auto'); imp(t, 'padding', '0'); imp(t, 'margin', '0');
+      imp(t, 'width', iw + 'px'); imp(t, 'height', ih + 'px'); imp(t, 'max-width', 'none'); imp(t, 'max-height', 'none');
+      imp(t, 'left', (w / 2 - ((x0 + x1) / 2) * iw) + 'px'); imp(t, 'top', (h / 2 - ((y0 + y1) / 2) * ih) + 'px');
+      if (bl) { imp(img, 'width', '100%'); imp(img, 'height', '100%'); imp(img, 'padding', '0'); imp(img, 'position', 'static'); }
+      imp(img, 'object-fit', 'contain'); imp(img, 'scale', '1');
+    });
+  };
+  let f = 0;
+  const plus_tard = () => { cancelAnimationFrame(f); f = requestAnimationFrame(caler); };
+  new MutationObserver(plus_tard).observe(document.body, { childList: true, subtree: true });
+  addEventListener('resize', plus_tard);
+  plus_tard();
+})();

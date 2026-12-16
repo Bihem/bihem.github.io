@@ -57,7 +57,7 @@ const RAW = [
   ['truffes-noires-fraiches-entieres', 'Truffes noires fraîches entières', 'Catégorie I, dès 50 g', 9250, IMG.W_FRESH, 'fraiche', 'Récolte en cours'],
   ['truffe-noire-fraiche-en-morceaux', 'Truffe noire fraîche en morceaux', 'Catégorie II, dès 50 g', 7600, IMG.W_MORC, 'fraiche', 'Récolte en cours'],
   ['rape-a-truffe', 'Râpe à truffe Truffières de Rabasse', 'Inox', 990, U + '2024/09/Rape-a-truffe-Truffieres-de-Rabasse.jpg', 'fraiche', '', 'cov'],
-  ['carpaccio-truffe-ete', 'Carpaccio de truffe d’été', '40 g', 1390, U + '2025/10/3527904430025-Lamelles-de-Truffe-d-ete-40g.webp', 'verrine', '', 'cov'],
+  ['carpaccio-truffe-ete', 'Carpaccio de truffe d’été', '40 g', 1390, U + '2025/10/3527904430025-Lamelles-de-Truffe-d-ete-40g.webp', 'verrine'],
   ['brisures-truffe-ete', 'Brisures de truffe d’été', '25 g', 1190, U + '2025/11/3527904430032-Brisures-de-Truffes-25g.webp', 'verrine'],
   ['sel-camargue-truffe', 'Sel de Camargue IGP saveur truffe', '50 g', 450, U + '2025/11/3527904430513-Sel-de-Camargue-IGP-saveur-Truffe.webp', 'condiments'],
   ['moutarde-truffe-ete', 'Moutarde à la truffe d’été', '100 g', 550, U + '2025/10/3527904430094-Moutarde-a-la-Truffe-d-ete-100g.webp', 'condiments'],
@@ -81,6 +81,33 @@ const RAW = [
 ];
 const PRODUCTS = RAW.map(([id, nm, fmt, pr, img, cat, tag, fx]) => ({ id, nm, fmt, pr, img, cat, tag: tag || '', fx: fx || '', fresh: cat === 'fraiche' && id !== 'rape-a-truffe' }));
 const P = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]));
+/* Cadrage des photos produits : contour du produit dans l'image (gauche, haut, droite, bas en fractions) et rapport largeur/hauteur de l'image. Sert à afficher tous les produits à la même taille. */
+const BOX = {
+  'truffes-noires-fraiches-entieres': [0.055,0.117,0.93,0.887, 1.3333],
+  'truffe-noire-fraiche-en-morceaux': [0,0,0.998,0.997, 1.0471],
+  'carpaccio-truffe-ete': [0.12,0.113,0.877,0.915, 1.0],
+  'brisures-truffe-ete': [0.083,0.185,0.88,0.795, 1.0],
+  'sel-camargue-truffe': [0.145,0.233,0.84,0.813, 1.0],
+  'moutarde-truffe-ete': [0.172,0.14,0.813,0.875, 1.0],
+  'huile-vegetale-truffe': [0.372,0.063,0.62,0.927, 1.0],
+  'huile-olive-truffe': [0.407,0.022,0.598,0.97, 1.0],
+  'mayonnaise-truffe-ete': [0.203,0.158,0.818,0.92, 1.0],
+  'assaisonnement-truffe-ete': [0.320,0.037,0.672,0.948, 1.0],
+  'miel-acacia-truffe-ete': [0.102,0.087,0.880,0.948, 1.0],
+  'sauce-parmesan-truffe': [0.250,0.100,0.735,0.953, 1.0],
+  'tartuffade': [0.292,0.100,0.748,0.910, 1.0],
+  'pesto-truffe-ete': [0.250,0.087,0.738,0.950, 1.0],
+  'torsades-truffe-ete': [0.230,0.021,0.785,0.958, 1.2002],
+  'noix-cajou-truffe-ete': [0.217,0.035,0.782,0.927, 1.0],
+  'truffenade-olives-noires': [0.182,0.090,0.840,0.910, 1.0],
+  'houmous-truffe-ete': [0.177,0.113,0.823,0.912, 1.0],
+  'gaufrettes-truffe-ete': [0.170,0.022,0.848,0.975, 1.0],
+  'kit-brouillade': [0.068,0.087,0.941,0.935, 0.7664],
+  'coffret-elegance': [0.223,0.150,0.917,0.996, 1.4997],
+  'coffret-special-pasta': [0.230,0.142,0.915,0.985, 1.4997],
+  'coffret-indispensable': [0.228,0.146,0.917,0.989, 1.4997],
+};
+
 
 /* Truffe fraîche : prix au gramme relevés sur truffieresderabasse.com le 14/12/2026 (50 g = 92,50 € et 76,00 €). Le cours change chaque semaine. */
 const WEIGHTS = [50, 100, 200, 400];
