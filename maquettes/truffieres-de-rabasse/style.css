@@ -2476,3 +2476,10 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 :not(#zz):not(#zy):not(#zx):not(#zw) .steps i{font-size:0!important;width:13px!important;height:13px!important;min-width:0!important;padding:0!important;border-radius:50%!important;border:1px solid #8A8A8A!important;background:#fff!important;box-shadow:none!important}
 :not(#zz):not(#zy):not(#zx):not(#zw) .steps .on i,:not(#zz):not(#zy):not(#zx):not(#zw) .steps .ok i{background:#0E0E0E!important;border-color:#0E0E0E!important}
 @media (max-width:960px){:not(#zz):not(#zy):not(#zx):not(#zw) .steps>*{font-size:10px!important;letter-spacing:.06em!important;gap:10px!important}:not(#zz):not(#zy):not(#zx):not(#zw) .steps{padding-top:32px!important}:not(#zz):not(#zy):not(#zx):not(#zw) .steps:before{top:38.5px}}
+
+/* ===== v189 — Tunnel : DA du site (Albert Sans) pour la frise, plus de ligne sous l'en-tête, récapitulatif sans fond ===== */
+:not(#zz):not(#zy):not(#zx):not(#zw) .ckh{border-bottom:0!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .steps>*{font-family:"Albert Sans",system-ui,sans-serif!important;font-size:12px!important;font-weight:500!important;letter-spacing:.2em!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .ck .sum{background:transparent!important;padding-left:0!important;padding-right:0!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .ck .sum .it .im{background:#F4F4F4!important}
+@media (max-width:960px){:not(#zz):not(#zy):not(#zx):not(#zw) .steps>*{font-size:10px!important;letter-spacing:.1em!important}}
