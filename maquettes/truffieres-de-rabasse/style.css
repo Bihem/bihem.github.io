@@ -2526,3 +2526,8 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 :not(#zz):not(#zy):not(#zx):not(#zw) .sum .sumh+.it{margin-top:20px}
 :not(#zz):not(#zy):not(#zx):not(#zw) .sum .it .rmv{display:block;text-align:left;width:auto;height:auto;margin-top:8px;padding:0;background:none;border:0;font:inherit;font-size:13px;color:#6B6B6B;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 :not(#zz):not(#zy):not(#zx):not(#zw) .sum .it .rmv:hover{color:#0E0E0E}
+
+/* ===== v195 — « Nos engagements » : colonne de droite sur fond gris ===== */
+@media (min-width:961px){
+:not(#zz):not(#zy):not(#zx):not(#zw) .engag .lst{background:#F9F9F9!important;padding:clamp(40px,4.5vw,72px) clamp(32px,4vw,64px)!important;align-self:stretch!important;display:flex!important;flex-direction:column!important;justify-content:center!important}
+}
