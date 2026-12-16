@@ -2925,3 +2925,5 @@ body.en .mg-u .lang .lg-en{color:var(--n)}
 :not(#zz):not(#zy):not(#zx):not(#zw):not(#zv) .reasw:not(.eng-m) .reas p b{font-weight:400!important}
 /* v243 — Logo de l'en-tête un peu plus discret sur ordinateur */
 @media (min-width:1025px){:not(#zz):not(#zy):not(#zx) .nav .logo{width:128px!important;height:32px!important}:not(#zz):not(#zy):not(#zx) .nav .logo img{width:100%!important;height:100%!important}}
+/* v244 — Logo du pied de page à la même taille que celui de l'en-tête sur ordinateur */
+@media (min-width:1025px){:not(#zz):not(#zy):not(#zx) .foot .logo{width:128px!important;height:32px!important}:not(#zz):not(#zy):not(#zx) .foot .logo img{width:100%!important;height:100%!important}}
