@@ -2514,3 +2514,7 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 @media (min-width:1025px){
 :not(#zz):not(#zy):not(#zx):not(#zw) .ck{grid-template-columns:minmax(0,1.4fr) minmax(320px,1fr)!important;column-gap:clamp(64px,8vw,150px)!important}
 }
+
+/* ===== v193 — Fiche produit : filets de la ligne Quantité rétablis ===== */
+:not(#zz):not(#zy):not(#zx):not(#zw) .fp .opts{border-top:1px solid #0E0E0E!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .fp .opt-l{border-bottom:1px solid #0E0E0E!important}
