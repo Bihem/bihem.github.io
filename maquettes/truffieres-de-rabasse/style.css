@@ -2483,3 +2483,29 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 :not(#zz):not(#zy):not(#zx):not(#zw) .ck .sum{background:transparent!important;padding-left:0!important;padding-right:0!important}
 :not(#zz):not(#zy):not(#zx):not(#zw) .ck .sum .it .im{background:#F4F4F4!important}
 @media (max-width:960px){:not(#zz):not(#zy):not(#zx):not(#zw) .steps>*{font-size:10px!important;letter-spacing:.1em!important}}
+
+/* ===== v191 — Moins de traits, plus d'air ===== */
+/* Récapitulatif de commande (tunnel) : plus aucun filet, plus d'espace */
+:not(#zz):not(#zy):not(#zx):not(#zw) .ck .sum .it,:not(#zz):not(#zy):not(#zx):not(#zw) .ck .sum .tt,:not(#zz):not(#zy):not(#zx):not(#zw) .ck .sum .tl,:not(#zz):not(#zy):not(#zx):not(#zw) .ck .sum .gar,:not(#zz):not(#zy):not(#zx):not(#zw) .ck .sum .gar>div{border:0!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .ck .sum .it{padding:14px 0!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .ck .sum .tl{padding:6px 0!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .ck .sum .tl:first-of-type{margin-top:28px!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .ck .sum .tt{margin-top:28px!important;padding-top:0!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .ck .sum .gar{margin-top:48px!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .ck .sum .gar>div{padding:12px 0!important}
+/* Tiroir « Ajouté à votre panier » : sans filets, prix et boutons plus bas, plus d'air */
+:not(#zz):not(#zy):not(#zx):not(#zw) .tir-h,:not(#zz):not(#zy):not(#zx):not(#zw) .tir-it{border:0!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .tir-h{padding-top:32px!important;padding-bottom:16px!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .tir-it{padding-top:24px!important;padding-bottom:24px!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .tir-ship{padding-top:8px!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .tir-ship .bar2{display:none!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .tir-tot{margin-top:auto!important;padding-top:40px!important;padding-bottom:28px!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .tir-b{gap:14px!important;padding-bottom:40px!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .tir-n{margin-top:0!important;order:-1}
+/* Traits décoratifs retirés dans tout le site (on garde champs, boutons, accordéons et tableaux) */
+:not(#zz):not(#zy):not(#zx):not(#zw) .pc,:not(#zz):not(#zy):not(#zx):not(#zw) .pc .hrt,:not(#zz):not(#zy):not(#zx):not(#zw) .fp .th button,:not(#zz):not(#zy):not(#zx):not(#zw) .fp .main,:not(#zz):not(#zy):not(#zx):not(#zw) .note,:not(#zz):not(#zy):not(#zx):not(#zw) .it .im,:not(#zz):not(#zy):not(#zx):not(#zw) .cart .row .im,:not(#zz):not(#zy):not(#zx):not(#zw) .tl2,:not(#zz):not(#zy):not(#zx):not(#zw) .tl2 div,:not(#zz):not(#zy):not(#zx):not(#zw) .rec,:not(#zz):not(#zy):not(#zx):not(#zw) .proto{border:0!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .facts,:not(#zz):not(#zy):not(#zx):not(#zw) .engag .lst div,:not(#zz):not(#zy):not(#zx):not(#zw) .bh,:not(#zz):not(#zy):not(#zx):not(#zw) .pro,:not(#zz):not(#zy):not(#zx):not(#zw) .ckf,:not(#zz):not(#zy):not(#zx):not(#zw) .cart .row,:not(#zz):not(#zy):not(#zx):not(#zw) .rec div,:not(#zz):not(#zy):not(#zx):not(#zw) .jh,:not(#zz):not(#zy):not(#zx):not(#zw) .news a,:not(#zz):not(#zy):not(#zx):not(#zw) .club,:not(#zz):not(#zy):not(#zx):not(#zw) .reasw .reas,:not(#zz):not(#zy):not(#zx):not(#zw) .legal .leg-n,:not(#zz):not(#zy):not(#zx):not(#zw) .grp .gh,:not(#zz):not(#zy):not(#zx):not(#zw) .mega-in,:not(#zz):not(#zy):not(#zx):not(#zw) .mnav .mnav-soc,:not(#zz):not(#zy):not(#zx):not(#zw) .rch-p a,:not(#zz):not(#zy):not(#zx):not(#zw) .nlr,:not(#zz):not(#zy):not(#zx):not(#zw) .fp .opts,:not(#zz):not(#zy):not(#zx):not(#zw) .fp .opt-l,:not(#zz):not(#zy):not(#zx):not(#zw) .mbuy,:not(#zz):not(#zy):not(#zx):not(#zw) .ct .box .sujets,:not(#zz):not(#zy):not(#zx):not(#zw) .mnav a,:not(#zz):not(#zy):not(#zx):not(#zw) .mnav>a,:not(#zz):not(#zy):not(#zx):not(#zw) .ckm-h,:not(#zz):not(#zy):not(#zx):not(#zw) .ckm-r,:not(#zz):not(#zy):not(#zx):not(#zw) .ckm-f{border-top:0!important;border-bottom:0!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) body[data-r="boutique"] .pro{border-top:0!important;border-bottom:0!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .bar{border-top:0!important;border-bottom:0!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .cart .row{padding-top:20px!important;padding-bottom:20px!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .ship .bar2{display:none!important}
