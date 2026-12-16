@@ -143,9 +143,10 @@ const R = {};
 
 R[''] = () => page(true, '', `
 <section class="hero"><img fetchpriority="high" decoding="async" src="${IMG.HERO}" alt="Truffes noires fraîches dans les mains d’un trufficulteur"><div class="t"><div class="ey">Le couturier de la truffe depuis 1996</div>
-<h1>La truffe noire, <span class="nw">en haute couture</span></h1><p>Truffe noire de Provence, sélectionnée une à une depuis 1996. Créations du chef étoilé Christian Étienne.</p>
+<h1>La truffe noire, <span class="nw">en haute couture</span></h1><p>Truffe noire de Provence, sélectionnée une à une depuis 1996.<span class="h-chef"> Créations du chef étoilé Christian Étienne.</span></p>
 <div class="acts">${btn('Choisir ma truffe fraîche', '#/produit/truffes-noires-fraiches-entieres', 'w')}<a class="btn ghost" href="#/boutique/coffrets">Offrir un coffret<i>${I.arrow}</i></a></div></div>
 <div class="kpi"><div><b>1996</b><span>Création de la maison</span></div><div><b>Chef étoilé</b><span>Christian Étienne<em class="m-off">, maître cuisinier de France</em></span></div><div><b>30 %</b><span>à l’export<em class="m-off"> (chiffre d’affaires)</em></span></div></div></section>
+<section class="kpi2" aria-label="La maison en chiffres"><div><b>1996</b><span>Création de la maison</span></div><div><b>Chef étoilé</b><span>Christian Étienne, maître cuisinier de France</span></div><div><b>30 %</b><span>du chiffre d’affaires à l’export</span></div></section>
 <section class="sec"><div class="tete"><div><div class="ey">L’art de la truffe en cuisine</div><h2>Trois gammes,<br>un seul savoir-faire</h2></div><a class="lk" href="#/boutique">Découvrir la boutique ${I.arrow}</a></div>
 <div class="gam">${[['La truffe à cuisiner', 'Fraîche, en verrine, entière ou en copeaux', IMG.GAM1, 'fraiche'], ['Les aides culinaires', 'Huiles, vinaigres, sauces et condiments', IMG.BAN2, 'condiments'], ['Les prêts à déguster', 'Noix, tartinables et omelettes', IMG.GAM3, 'aperitif']].map(([t, s, im, c]) => `<a href="#/boutique/${c}" aria-label="${t} : ${s}"><img src="${im}" alt="" decoding="async"><div class="c"><div><h3>${t}</h3><span>${s}</span></div><span class="rd">${I.arrow}</span></div></a>`).join('')}</div></section>
 <section class="chefb"><div class="im"><img src="${IMG.PORTRAIT}" alt="Christian Étienne sentant une truffe noire"></div>

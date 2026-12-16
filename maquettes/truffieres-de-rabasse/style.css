@@ -2539,3 +2539,19 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 @media (max-width:960px){
 :not(#zz):not(#zy):not(#zx):not(#zw) .reasw.eng-m,:not(#zz):not(#zy):not(#zx):not(#zw) .reasw.eng-m .reas{background:#F9F9F9!important}
 }
+
+/* ===== v201 — Hero ordinateur allégé : titre plus petit, une phrase, chiffres sous le hero ===== */
+.kpi2{display:none}
+@media (min-width:961px){
+:not(#zz):not(#zy):not(#zx):not(#zw) .hero h1{font-size:clamp(44px,5.1vw,84px)!important;line-height:1.02!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .hero p{font-size:17px!important;margin:24px 0 36px!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .hero .h-chef{display:none}
+:not(#zz):not(#zy):not(#zx):not(#zw) .hero h1 .nw{display:block}
+:not(#zz):not(#zy):not(#zx):not(#zw) .hero p{margin-left:auto!important;margin-right:auto!important;text-align:center!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .hero .acts{justify-content:center!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .hero .kpi{display:none!important}
+.kpi2{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(32px,6vw,96px);padding:clamp(56px,6vw,88px) var(--px) 0;text-align:center;background:#fff;color:#0E0E0E}
+.kpi2>div{display:flex;flex-direction:column;gap:10px}
+.kpi2 b{font-family:"Albert Sans",system-ui,sans-serif;font-weight:400;font-size:clamp(26px,2.4vw,34px);letter-spacing:-.01em}
+.kpi2 span{font-size:14px;color:#6B6B6B;line-height:1.5}
+}
