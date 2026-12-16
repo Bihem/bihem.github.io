@@ -2632,3 +2632,9 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 .accp-pro a{color:#0E0E0E;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(14,14,14,.35)}
 .accp-pro a:hover{text-decoration-color:#0E0E0E}
 }
+
+/* ===== v224 — Ordinateur : boutons plus fins, hauteur façon Bottega Veneta (40 px) ===== */
+@media (min-width:961px){
+:not(#zz):not(#zy):not(#zx):not(#zw):not(#zv) :is(.btn,.ppb,.accp-b,.tir-b>a,.tir-b>button,.ckb .ckb-a>button,.ckb .ckb-a>a){height:40px!important;min-height:40px!important;padding-top:0!important;padding-bottom:0!important;box-sizing:border-box!important}
+:not(#zz):not(#zy):not(#zx):not(#zw):not(#zv) .btn>i{height:40px!important;max-height:40px!important}
+}
