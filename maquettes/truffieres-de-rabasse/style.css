@@ -2995,3 +2995,11 @@ body.en .mg-u .lang .lg-en{color:var(--n)}
 @media (max-width:760px){:not(#zz):not(#zy) .x-xp{border-radius:14px 14px 0 0!important}}
 :not(#zz):not(#zy) .x-xpgo{border-radius:8px!important}
 :not(#zz):not(#zy) .x-xp.gp .x-xpgo{border-radius:999px!important}
+/* v253 — Vrai logo PayPal ; fiche produit : Apple Pay + PayPal seulement */
+.xpay.xp2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.xpay .xp-t{font-style:normal;font-weight:500;color:#000;margin-right:6px}
+.xp-ppl{display:inline-flex;align-items:center;gap:4px}
+.xp-ppl svg{width:16px;height:19px;flex:none}
+.xp-ppl b{font:italic 800 17px/1 Verdana,"DejaVu Sans",Arial,sans-serif;letter-spacing:-.04em;color:#009CDE}
+.xp-ppl b i{font-style:inherit;color:#003087}
+@media (max-width:760px){.xpay.xp2 .xp-t{font-size:15px}}
