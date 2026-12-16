@@ -2509,3 +2509,8 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 :not(#zz):not(#zy):not(#zx):not(#zw) .bar{border-top:0!important;border-bottom:0!important}
 :not(#zz):not(#zy):not(#zx):not(#zw) .cart .row{padding-top:20px!important;padding-bottom:20px!important}
 :not(#zz):not(#zy):not(#zx):not(#zw) .ship .bar2{display:none!important}
+
+/* ===== v192 — Tunnel : colonne gauche plus étroite, plus d'air ===== */
+@media (min-width:1025px){
+:not(#zz):not(#zy):not(#zx):not(#zw) .ck{grid-template-columns:minmax(0,1.4fr) minmax(320px,1fr)!important;column-gap:clamp(64px,8vw,150px)!important}
+}
