@@ -2575,3 +2575,6 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 @media (min-width:961px){
 :not(#zz):not(#zy):not(#zx):not(#zw) .reasw:not(.eng-m) .reas{display:grid!important;grid-template-columns:repeat(3,1fr)!important;max-width:1080px;margin:0 auto!important;padding-top:clamp(72px,7vw,104px)!important;padding-bottom:clamp(72px,7vw,104px)!important}
 }
+/* v216 — Bandeau crème : icônes un peu plus grandes, plus d'air sur mobile */
+:not(#zz):not(#zy):not(#zx):not(#zw) .reasw:not(.eng-m) .reas .icb svg,:not(#zz):not(#zy):not(#zx):not(#zw) .reasw:not(.eng-m) .reas svg.ic{width:28px!important;height:28px!important;stroke-width:1.05!important}
+@media (max-width:960px){:not(#zz):not(#zy):not(#zx):not(#zw) .reasw:not(.eng-m) .reas{padding-top:64px!important;padding-bottom:68px!important}}
