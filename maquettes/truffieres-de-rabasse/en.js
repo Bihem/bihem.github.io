@@ -47,7 +47,7 @@ window.__EN = {
   'Certifié IFS Food, sécurité et qualité : Nos labels': 'IFS Food certified, safety and quality: our labels',
 
   /* Pied de page */
-  'Expert de la truffe en Provence depuis 1996.': 'Truffle experts in Provence since 1996.', 'Huiles et condiments': 'Oils and condiments', 'La maison': 'The house', 'Notre terroir': 'Our terroir',
+  'Expert de la truffe en Provence depuis 1996.': 'Truffle experts in Provence since 1996.', 'Suivez-nous': 'Follow us', 'Huiles et condiments': 'Oils and condiments', 'La maison': 'The house', 'Notre terroir': 'Our terroir',
   'Service client': 'Customer service', 'Livraison et retours': 'Delivery and returns', 'Carte cadeau': 'Gift card', 'Informations légales': 'Legal information', 'Mentions légales': 'Legal notice',
   'CGV': 'Terms of sale', 'Confidentialité': 'Privacy', 'Cookies': 'Cookies', 'Paramètres des cookies': 'Cookie settings', 'Conçu par': 'Designed by', 'Nous suivre': 'Follow us',
   'Instagram (nouvel onglet)': 'Instagram (new tab)', 'Facebook (nouvel onglet)': 'Facebook (new tab)', 'LinkedIn (nouvel onglet)': 'LinkedIn (new tab)', 'Nous suivre sur les réseaux sociaux': 'Follow us on social media',
