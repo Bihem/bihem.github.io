@@ -2563,4 +2563,4 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 /* v209 — Mobile : pas de « Le couturier de la truffe depuis 1996 » au-dessus du titre */
 @media (max-width:960px){:not(#zz):not(#zy):not(#zx):not(#zw) .hero .t>.ey{display:none!important}}
 /* v211 — Accueil, section du chef : bouton plus bas, plus d'air au-dessus */
-:not(#zz):not(#zy):not(#zx):not(#zw) .chefb .t>div:last-child{margin-top:clamp(32px,3vw,48px)!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .chefb .t>div:last-child{margin-top:clamp(24px,2.2vw,34px)!important}
