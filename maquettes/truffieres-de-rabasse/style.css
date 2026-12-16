@@ -2645,3 +2645,6 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 :not(#zz):not(#zy):not(#zx):not(#zw):not(#zv) :is(.btn,.ppb,.tir-b>a,.tir-b>button,.ckb .ckb-a>button,.ckb .ckb-a>a,.mbuy>button){height:40px!important;min-height:40px!important;padding-top:0!important;padding-bottom:0!important;box-sizing:border-box!important}
 :not(#zz):not(#zy):not(#zx):not(#zw):not(#zv) .btn>i{height:40px!important;max-height:40px!important}
 }
+/* v227 — Hero : texte des boutons net et parfaitement centré (sans halo, espacement final compensé) */
+:not(#zz):not(#zy):not(#zx):not(#zw) .hero .acts .btn{text-shadow:none!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .hero .acts .btn:not(.ghost){padding-left:calc(30px + .16em)!important;padding-right:30px!important;justify-content:center!important;text-align:center!important}
