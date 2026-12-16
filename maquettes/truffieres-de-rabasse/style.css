@@ -2543,7 +2543,7 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 /* ===== v201 — Hero ordinateur allégé : titre plus petit, une phrase, chiffres sous le hero ===== */
 .kpi2{display:none}
 @media (min-width:961px){
-:not(#zz):not(#zy):not(#zx):not(#zw) .hero h1{font-size:clamp(52px,6.4vw,104px)!important;line-height:1!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .hero h1{font-size:clamp(60px,7.6vw,124px)!important;line-height:.98!important}
 :not(#zz):not(#zy):not(#zx):not(#zw) .hero p{font-size:17px!important;margin:24px 0 36px!important}
 :not(#zz):not(#zy):not(#zx):not(#zw) .hero .h-chef{display:none}
 :not(#zz):not(#zy):not(#zx):not(#zw) .hero h1 .nw{display:block}
