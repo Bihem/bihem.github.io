@@ -942,3 +942,6 @@ majMbar();
 
 /* Panneau « Votre compte » : la molette au-dessus du panneau ne fait pas défiler la page */
 window.addEventListener('wheel', (e) => { if (e.target.closest && e.target.closest('.accp')) { e.preventDefault(); e.stopPropagation(); } }, { capture: true, passive: false });
+
+/* Panneau « Votre compte » : la touche Échap le referme */
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const w = document.activeElement && document.activeElement.closest && document.activeElement.closest('.accw'); if (w) { const a = w.querySelector(':scope > a'); a.focus(); a.blur(); } });
