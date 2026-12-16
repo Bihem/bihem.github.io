@@ -2919,3 +2919,5 @@ body.sc .nav.ovl .favi b,body.menu-on .nav .favi b,body.mega-on .nav .favi b{bac
 .mg-u .lang .lg-en,body.en .mg-u .lang .lg-fr{color:#9A9A9A}
 body.en .mg-u .lang .lg-en{color:var(--n)}
 .mg-u .lang:hover .lg-en,body.en .mg-u .lang:hover .lg-fr{color:var(--n)}
+/* v240 — Ligne du menu déroulant : sans trait */
+:not(#zz) .mg-u{border-top:0!important;padding-top:0}
