@@ -239,6 +239,9 @@ ${creer ? '<label class="chk"><input type="checkbox" checked>Recevoir les recett
   const setLang = (l) => { LANG = l; store.set('lang', l); document.documentElement.lang = l; rerender(); };
   document.documentElement.lang = LANG;
 
+  /* Barre d'achat collante : bouton à la largeur du bouton principal de la fiche */
+  const majBuyW = () => { const b = $('.fp .buy .btn'); if (b && b.offsetWidth) document.documentElement.style.setProperty('--buyw', b.offsetWidth + 'px'); };
+  window.addEventListener('resize', majBuyW);
   /* ---------- Après chaque rendu ---------- */
   window.__plusApres = (r) => {
     document.body.classList.toggle('en', LANG === 'en');
@@ -248,6 +251,7 @@ ${creer ? '<label class="chk"><input type="checkbox" checked>Recevoir les recett
     const panel = $('.accp-in');
     if (a && panel) panel.innerHTML = `<p class="accp-t">Bonjour ${esc(a.prenom || '')}</p><div class="x-accl"><a href="#/compte/commandes">Mes commandes</a><a href="#/compte/adresses">Mes adresses</a><a href="#/favoris">Mes favoris</a><a href="#/compte/infos">Mes informations</a></div><button type="button" class="accp-b g" data-a="logout">Se déconnecter</button>`;
     majFav();
+    if (r === 'produit') { majBuyW(); setTimeout(majBuyW, 400); }
     if (r && !R[r] && TITLES['404']) document.title = TITLES['404'] + ' | Truffières de Rabasse';
     if (LANG === 'en') {
       if (!PAGES_EN.includes(r || '')) { const h = $('#app > header'); if (h && !$('.x-enb')) h.insertAdjacentHTML('afterend', '<div class="x-enb">This page is being translated. You are viewing the French version.</div>'); }

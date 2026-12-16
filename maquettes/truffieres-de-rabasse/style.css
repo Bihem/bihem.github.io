@@ -3011,3 +3011,5 @@ body.en .mg-u .lang .lg-en{color:var(--n)}
 .xpay .xp:hover .xp-a{fill:#fff}
 }
 @media (hover:hover){.xpay .xp:hover .xp-ppl path:first-child{opacity:.55}}
+/* v255 — Barre d'achat collante (ordinateur) : bouton à la taille du bouton principal */
+@media (min-width:1025px){:not(#zz):not(#zy):not(#zx):not(#zw):not(#zv):not(#zu) .mbuy>button{width:var(--buyw,440px)!important;min-width:0!important;max-width:none!important;flex:none!important;height:40px!important;min-height:40px!important;padding:0 30px!important;justify-content:center}}
