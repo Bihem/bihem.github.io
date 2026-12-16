@@ -10,7 +10,7 @@ function recSlug(t) {
 window.__plus = () => {
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const fil = (items) => `<div class="fil">${items.map(([l, h]) => (h ? `<a href="${h}">${l}</a>` : l)).join(' / ')}</div>`;
-  Object.assign(TITLES, { favoris: 'Mes favoris', compte: 'Mon compte', 'points-de-vente': 'Points de vente', 404: 'Page introuvable' });
+  Object.assign(TITLES, { favoris: 'Mes favoris', compte: 'Mon compte', 404: 'Page introuvable' });
 
   /* ---------- 4. Recettes détaillées ---------- */
   const REC = {
@@ -101,14 +101,6 @@ ${creer ? '<label class="chk"><input type="checkbox" checked>Recevoir les recett
 <section class="sec x-dash"><nav class="x-side">${T.map(([k, l]) => `<a href="#/compte/${k}" class="${k === tab ? 'on' : ''}">${l}</a>`).join('')}<button type="button" data-a="logout">Se déconnecter</button></nav><div class="x-main">${body}</div></section>`);
   };
 
-  /* ---------- 9. Points de vente ---------- */
-  R['points-de-vente'] = () => page(false, '', `<section class="bh"><div>${fil([['Accueil', '#/'], ['Points de vente']])}<div class="ey">Où trouver nos produits</div><h1>Points de vente</h1></div><div><p>La truffe de la maison, en ligne, chez nos revendeurs, à la table des chefs et à l’international.</p></div></section>
-<section class="sec x-pv"><div class="x-card"><small>01</small><h2>La boutique en ligne</h2><p>Toute la gamme, la truffe noire fraîche en saison et nos coffrets cadeaux, livrés en Chronopost.</p>${btn('Découvrir la boutique', '#/boutique')}</div>
-<div class="x-card"><small>02</small><h2>Épiceries fines et grandes surfaces</h2><p>Les mêmes produits que la boutique en ligne, en épiceries fines, réseaux et indépendants, et en grandes surfaces.</p><form class="x-f x-near" data-x="near" novalidate><label class="fld"><span>Votre ville ou code postal</span><input name="ville" placeholder=" " autocomplete="address-level2"></label><button class="btn o">Trouver un revendeur<i>${I.arrow}</i></button></form><p class="x-ok" hidden>Merci. Nous vous indiquons par e-mail les revendeurs les plus proches de chez vous.</p></div>
-<div class="x-card"><small>03</small><h2>À la table des chefs</h2><p>Truffe fraîche, brisures et aides culinaires : les chefs intègrent plus facilement la truffe à leur carte, toute l’année.</p>${btn('Espace professionnel', '#/les-usages', 'o')}</div>
-<div class="x-card"><small>04</small><h2>À l’international</h2><p>Tournée depuis toujours vers l’export, qui représente 30&nbsp;% de son activité, la maison accompagne distributeurs et marques de distributeur.</p>${btn('Nous écrire', '#/contact', 'o')}</div></section>
-<section class="sec x-siege"><div><div class="ey">La maison</div><h2>Truffières de Rabasse</h2><p>140 impasse les Archers<br>84310 Morières-lès-Avignon</p><p><a href="tel:+33490020120">04 90 02 01 20</a><br><a href="mailto:contact@truffieresderabasse.com">contact@truffieresderabasse.com</a></p>${btn('Voir sur la carte', '#/contact/carte', 'w')}</div></section>`);
-
   /* ---------- 10. Page 404 ---------- */
   R['404'] = () => page(false, '', `<section class="x-404"><div class="ey">Erreur 404</div><h1 class="serif">Cette page s’est égarée<br>dans la truffière</h1><p>Elle a peut-être été déplacée, ou l’adresse contient une faute de frappe.</p><div class="x-acts">${btn('Retour à l’accueil', '#/')}${btn('Découvrir la boutique', '#/boutique', 'o')}</div></section>
 <section class="sec"><div class="tete"><div><div class="ey">En attendant</div><h2>Nos incontournables</h2></div></div><div class="grid">${['truffes-noires-fraiches-entieres', 'kit-brouillade', 'coffret-indispensable', 'huile-olive-truffe'].map((x) => card(P[x])).join('')}</div></section>`);
@@ -196,7 +188,7 @@ ${creer ? '<label class="chk"><input type="checkbox" checked>Recevoir les recett
   let LANG = store.get('lang', 'fr') === 'en' ? 'en' : 'fr';
   const EN = window.__EN || {};
   const norm = (s) => s.replace(/ /g, ' ').replace(/\s+/g, ' ').trim();
-  const PAGES_EN = ['', 'boutique', 'produit', 'panier', 'livraison', 'paiement', 'confirmation', 'favoris', 'compte', 'points-de-vente', '404'];
+  const PAGES_EN = ['', 'boutique', 'produit', 'panier', 'livraison', 'paiement', 'confirmation', 'favoris', 'compte', '404'];
   const tr = (root) => {
     if (LANG !== 'en' || !root) return;
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentNode && /^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName) ? 2 : 1) });
