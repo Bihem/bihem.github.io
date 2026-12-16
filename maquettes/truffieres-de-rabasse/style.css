@@ -2557,3 +2557,6 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 }
 /* v205 — Hero ordinateur : plus de phrase sous le titre */
 @media (min-width:961px){:not(#zz):not(#zy):not(#zx):not(#zw) .hero .t>p{display:none!important}:not(#zz):not(#zy):not(#zx):not(#zw) .hero .acts{margin-top:44px!important}}
+/* v206 — Mobile : la section du chef reste collée aux gammes (les chiffres ne s'affichent que sur ordinateur) */
+@media (max-width:960px){:not(#zz):not(#zy) body[data-r=""] .sec:has(.gam)+.kpi2+.chefb{margin-top:12px!important}}
+@media (min-width:961px){:not(#zz):not(#zy) body[data-r=""] .sec:has(.gam)+.kpi2+.chefb{margin-top:clamp(72px,8vw,120px)!important}}
