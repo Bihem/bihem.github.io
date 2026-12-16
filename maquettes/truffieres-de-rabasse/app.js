@@ -919,7 +919,7 @@ majMbar();
       const bl = img.parentElement && img.parentElement.classList.contains('bl') ? img.parentElement : null;
       const t = bl || img;
       const c = t.parentElement;
-      if (!c || c.closest('.fp .th')) return;
+      if (!c || !c.matches('.pc .im, .fp .main, .tir-im, .rch-im, .it .im, .cart .row .im')) return;
       const w = c.clientWidth, h = c.clientHeight;
       if (!w || !h) return;
       const [x0, y0, x1, y1, a] = b;

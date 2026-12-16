@@ -2638,3 +2638,5 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 :not(#zz):not(#zy):not(#zx):not(#zw):not(#zv) :is(.btn,.ppb,.accp-b,.tir-b>a,.tir-b>button,.ckb .ckb-a>button,.ckb .ckb-a>a){height:40px!important;min-height:40px!important;padding-top:0!important;padding-bottom:0!important;box-sizing:border-box!important}
 :not(#zz):not(#zy):not(#zx):not(#zw):not(#zv) .btn>i{height:40px!important;max-height:40px!important}
 }
+/* v225 — Barre d'achat qui suit le défilement : bouton à 40 px comme les autres (ordinateur) */
+@media (min-width:961px){:not(#zz):not(#zy):not(#zx):not(#zw):not(#zv) .mbuy>button{height:40px!important;min-height:40px!important;padding-top:0!important;padding-bottom:0!important}}
