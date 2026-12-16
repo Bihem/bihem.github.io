@@ -230,6 +230,7 @@ ${creer ? '<label class="chk"><input type="checkbox" checked>Recevoir les recett
       if (!PAGES_EN.includes(r || '')) { const h = $('#app > header'); if (h && !$('.x-enb')) h.insertAdjacentHTML('afterend', '<div class="x-enb">This page is being translated. You are viewing the French version.</div>'); }
       if (r === 'produit') { const acc = $('.fp .acc'); if (acc && !$('.x-enp')) acc.insertAdjacentHTML('beforebegin', '<p class="x-enp">Product descriptions are being translated into English.</p>'); }
       tr(document.getElementById('app'));
+      $$('body > :not(#app):not(script)').forEach((el) => tr(el));
       const t = document.title.split(' | '); if (t[1]) document.title = trTxt(t[0]) + ' | ' + t[1];
     }
   };

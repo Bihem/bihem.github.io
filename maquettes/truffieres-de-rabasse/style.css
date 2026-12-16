@@ -2907,3 +2907,15 @@ body.sc .nav.ovl .favi b,body.menu-on .nav .favi b,body.mega-on .nav .favi b{bac
 @media (max-width:1024px){:not(#zz):not(#zy) .nav .d .lang{display:none!important}}
 /* v238 — Compteur des favoris : rond, comme celui du panier */
 .nav .favi b:not(#zz):not(#zy){border-radius:50%!important;width:18px;height:18px;min-width:18px;font-size:11.5px;font-weight:700;line-height:1;top:3px;right:-10px}
+/* v239 — Langue, favoris et points de vente : dans le menu déroulant */
+.mg-u{display:flex;justify-content:flex-end;align-items:center;gap:clamp(28px,3vw,44px);padding:18px var(--px) 20px;border-top:1px solid #ECECEC}
+.mg-u a,.mg-u .lang{display:inline-flex;align-items:center;gap:10px;min-height:32px;color:var(--n);font:600 11.5px/1 "Albert Sans",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:none;border:0;padding:0;cursor:pointer}
+.mg-u svg{width:18px;height:18px;flex:none}
+.mg-u a span{padding:5px 0;background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;transition:background-size .4s var(--ease)}
+.mg-u a:hover span,.mg-u a:focus-visible span{background-size:100% 1px}
+.mg-u .fav-n:not(#zz):not(#zy){display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%!important;background:var(--n);color:#fff;font-size:11px;font-weight:700;letter-spacing:0;margin-left:-2px}
+.mg-u .fav-n:empty{display:none!important}
+.mg-u .lang i{font-style:normal;color:#C8C8C8;font-weight:400}
+.mg-u .lang .lg-en,body.en .mg-u .lang .lg-fr{color:#9A9A9A}
+body.en .mg-u .lang .lg-en{color:var(--n)}
+.mg-u .lang:hover .lg-en,body.en .mg-u .lang:hover .lg-fr{color:var(--n)}
