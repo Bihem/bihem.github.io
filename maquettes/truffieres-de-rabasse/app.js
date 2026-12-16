@@ -650,7 +650,7 @@ window.addEventListener('resize', majNavh); window.addEventListener('hashchange'
 /* Mobile façon abazdeco.fr : barre d'actions en bas, menu fermé à chaque page */
 const mbar = document.createElement('div');
 mbar.className = 'mbar';
-mbar.innerHTML = `<a class="mbar-s" href="#/boutique">Boutique${I.arrow}</a>`;
+mbar.innerHTML = `<a class="mbar-s" href="#/boutique">Boutique</a>`;
 document.body.appendChild(mbar);
 const majMbar = () => {
   const r = location.hash.replace(/^#\/?/, '').split('/')[0];
