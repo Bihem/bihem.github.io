@@ -2905,3 +2905,8 @@ body.sc .nav.ovl .favi b,body.menu-on .nav .favi b,body.mega-on .nav .favi b{bac
 .x-404 .ey{justify-content:center;text-align:center}
 :not(#zz):not(#zy) .x-sel select{border:0!important;border-bottom:1px solid #0E0E0E!important;border-radius:0!important;padding:30px 28px 10px 0!important;height:auto!important;background-color:transparent!important}
 @media (max-width:1024px){:not(#zz):not(#zy) .nav .d .lang{display:none!important}}
+/* v234 — Pied de page : logo un peu plus petit, plus d'air en bas */
+:not(#zz):not(#zy):not(#zx):not(#zw):not(#zv) .foot .logo{width:124px!important;height:31px!important}
+:not(#zz):not(#zy):not(#zx):not(#zw):not(#zv) .foot .logo img{width:100%!important;height:100%!important}
+:not(#zz):not(#zy):not(#zx):not(#zw):not(#zv) footer.foot{padding-bottom:96px!important}
+@media (max-width:760px){:not(#zz):not(#zy):not(#zx):not(#zw):not(#zv) .foot .logo{width:116px!important;height:29px!important}:not(#zz):not(#zy):not(#zx):not(#zw):not(#zv) footer.foot{padding-bottom:72px!important}}
