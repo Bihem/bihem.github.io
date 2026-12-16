@@ -2555,3 +2555,5 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 .kpi2 b{font-family:"Albert Sans",system-ui,sans-serif;font-weight:400;font-size:clamp(26px,2.4vw,34px);letter-spacing:-.01em}
 .kpi2 span{font-size:14px;color:#6B6B6B;line-height:1.5}
 }
+/* v205 — Hero ordinateur : plus de phrase sous le titre */
+@media (min-width:961px){:not(#zz):not(#zy):not(#zx):not(#zw) .hero .t>p{display:none!important}:not(#zz):not(#zy):not(#zx):not(#zw) .hero .acts{margin-top:44px!important}}
