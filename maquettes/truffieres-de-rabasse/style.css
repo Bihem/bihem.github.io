@@ -2534,3 +2534,8 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 
 /* ===== v196 — Menu mobile : bas du menu de nouveau crème ===== */
 :not(#zz):not(#zy):not(#zx):not(#zw) .mnav .mnav-f{background:#FCF7F1!important}
+
+/* ===== v197 — Mobile : « Nos engagements » sur fond gris comme sur ordinateur ===== */
+@media (max-width:960px){
+:not(#zz):not(#zy):not(#zx):not(#zw) .reasw.eng-m,:not(#zz):not(#zy):not(#zx):not(#zw) .reasw.eng-m .reas{background:#F9F9F9!important}
+}
