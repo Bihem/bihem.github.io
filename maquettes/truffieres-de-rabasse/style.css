@@ -2934,5 +2934,3 @@ body.en .mg-u .lang .lg-en{color:var(--n)}
 /* v247 — Barre flottante mobile : bouton blanc, sans flèche */
 :not(#zz):not(#zy) .mbar{background:#fff!important;border:1px solid var(--n)}
 :not(#zz):not(#zy) .mbar .mbar-s{background:#fff;color:var(--n)}
-/* v248 — Mobile : logo du pied de page à la taille de celui de l'en-tête */
-@media (max-width:1024px){:not(#zz):not(#zy):not(#zx) .foot .logo{width:128px!important;height:32px!important}:not(#zz):not(#zy):not(#zx) .foot .logo img{width:100%!important;height:100%!important}}
