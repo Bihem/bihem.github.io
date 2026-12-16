@@ -152,11 +152,42 @@ ${creer ? '<label class="chk"><input type="checkbox" checked>Recevoir les recett
   /* ---------- Clics ---------- */
   const rerender = () => { const y = scrollY; render(); scrollTo(0, y); };
   const majFav = () => $$('.fav-n').forEach((b) => { b.textContent = fav.length || ''; });
+
+  /* ---------- Paiement express (feuille simulée) ---------- */
+  const xpClose = () => { const w = $('.x-xpw'); if (!w) return; w.classList.remove('on'); if (window.__lenis) window.__lenis.start(); };
+  const xpOpen = (m) => {
+    const bp = $('.fp .buy .bp');
+    let sub = totals().sub;
+    if (location.hash.startsWith('#/produit') && bp) sub = Math.round(parseFloat(bp.textContent.replace(/[^\d,]/g, '').replace(',', '.')) * 100) || 0;
+    const ship = sub >= 7500 || sub === 0 ? 0 : 1400, montant = eur(sub + ship);
+    const ap = m === 'apple';
+    let w = $('.x-xpw');
+    if (!w) { w = document.createElement('div'); w.className = 'x-xpw'; document.body.appendChild(w); }
+    w.innerHTML = `<div class="x-xpv" data-a="xp-x"></div><div class="x-xp ${ap ? 'ap' : 'gp'}" role="dialog" aria-modal="true" aria-label="${ap ? 'Apple Pay' : 'Google Pay'}">
+<div class="x-xph"><span class="x-xpl">${ap ? XP_APPLE + '<b>Pay</b>' : XP_G + '<b>Pay</b>'}</span><button type="button" class="x-xpc" data-a="xp-x" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+<div class="x-xpb">
+<div class="x-xpr"><small>Carte</small><span>Visa •••• 4417</span></div>
+<div class="x-xpr"><small>Livraison</small><span>Chronopost à domicile<em>${ship ? eur(ship) : 'Offerte'}</em></span></div>
+<div class="x-xpr"><small>Contact</small><span>Votre e-mail ${ap ? 'Apple' : 'Google'}</span></div>
+<div class="x-xpt"><span>Payer à Truffières de Rabasse</span><b>${montant}</b></div>
+</div>
+<button type="button" class="x-xpgo" data-a="xp-go">${ap ? 'Confirmer avec Face ID' : 'Continuer'}</button>
+<p class="x-xpn">Prototype : aucun paiement réel.</p>
+<div class="x-xpok" hidden><span class="x-xpck"></span><b>Paiement simulé</b><small>Sur le site en ligne, la commande serait confirmée ici en un geste.</small></div>
+</div>`;
+    if (window.__plusTr) window.__plusTr(w);
+    requestAnimationFrame(() => w.classList.add('on'));
+    if (window.__lenis) window.__lenis.stop();
+    setTimeout(() => { const b = $('.x-xpgo', w); if (b) b.focus(); }, 300);
+  };
   document.addEventListener('click', (e) => {
     const a = e.target.closest('[data-a]'); if (!a) return;
     const d = a.dataset, act = d.a;
     if (act === 'fav') { setTimeout(() => { majFav(); if (document.body.dataset.r === 'favoris' || (document.body.dataset.r === 'compte' && location.hash.includes('favoris'))) rerender(); else if (fav.includes(d.id)) toast('Ajouté à vos favoris', false); }, 0); }
     else if (act === 'notify') { e.preventDefault(); ntOpen(d.id); }
+    else if (act === 'xpay') { e.preventDefault(); xpOpen(d.m); }
+    else if (act === 'xp-x') { e.preventDefault(); xpClose(); }
+    else if (act === 'xp-go') { e.preventDefault(); const w = $('.x-xpw'); if (w) { $('.x-xpok', w).hidden = false; w.querySelector('.x-xp').classList.add('ok'); setTimeout(xpClose, 2200); } }
     else if (act === 'nt-x') { e.preventDefault(); ntClose(); }
     else if (act === 'gift') { store.set('gift', a.checked); setTimeout(rerender, 0); }
     else if (act === 'mc-rm') { e.preventDefault(); cart = cart.filter((x) => x.key !== d.k); saveCart(); mcBuild(); if (/^#\/panier/.test(location.hash)) rerender(); }
@@ -182,7 +213,7 @@ ${creer ? '<label class="chk"><input type="checkbox" checked>Recevoir les recett
     else if (k === 'near') { const ok = f.parentNode.querySelector('.x-ok'); if (!v.ville) { f.querySelector('input').focus(); return; } f.hidden = true; if (ok) ok.hidden = false; }
     else if (k === 'notify') { if (!v.civ || !v.email) { if (err) err.hidden = false; return; } f.hidden = true; const ok = f.parentNode.querySelector('.x-ntok'); ok.hidden = false; ok.querySelector('button').focus(); }
   });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { ntClose(); mcClose(true); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { ntClose(); mcClose(true); xpClose(); } });
 
   /* ---------- 2. Version anglaise ---------- */
   let LANG = store.get('lang', 'fr') === 'en' ? 'en' : 'fr';
