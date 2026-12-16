@@ -2581,3 +2581,6 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 /* v217 — Bas de page : encore un peu plus d’espace avant la ligne */
 @media (min-width:961px){:not(#zz):not(#zy):not(#zx):not(#zw):not(#zv) .foot .b{margin-top:clamp(220px,18vw,280px)!important}}
 @media (max-width:960px){:not(#zz):not(#zy):not(#zx):not(#zw):not(#zv) .foot .b{margin-top:112px!important}}
+/* v218 — Bas de page : plus de trait au-dessus du © */
+:not(#zz):not(#zy):not(#zx):not(#zw):not(#zv) .foot .b{border-top:0!important;box-shadow:none!important}
+:not(#zz):not(#zy):not(#zx):not(#zw):not(#zv) .foot .b::before{display:none!important}
