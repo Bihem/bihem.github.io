@@ -2578,3 +2578,6 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 /* v216 — Bandeau crème : icônes un peu plus grandes, plus d'air sur mobile */
 :not(#zz):not(#zy):not(#zx):not(#zw) .reasw:not(.eng-m) .reas .icb svg,:not(#zz):not(#zy):not(#zx):not(#zw) .reasw:not(.eng-m) .reas svg.ic{width:28px!important;height:28px!important;stroke-width:1.05!important}
 @media (max-width:960px){:not(#zz):not(#zy):not(#zx):not(#zw) .reasw:not(.eng-m) .reas{padding-top:64px!important;padding-bottom:68px!important}}
+/* v217 — Bas de page : encore un peu plus d’espace avant la ligne */
+@media (min-width:961px){:not(#zz):not(#zy):not(#zx):not(#zw):not(#zv) .foot .b{margin-top:clamp(220px,18vw,280px)!important}}
+@media (max-width:960px){:not(#zz):not(#zy):not(#zx):not(#zw):not(#zv) .foot .b{margin-top:112px!important}}
