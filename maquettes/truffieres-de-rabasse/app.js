@@ -109,7 +109,7 @@ const club = `<section class="nlr" aria-labelledby="nlr-t"><div class="ey">Le cl
 <p class="club-msg" id="club-msg" role="status" aria-live="polite"></p><p class="club-rgpd" id="club-rgpd">Une lettre par mois au plus, désinscription en un clic. Vos données restent chez Truffières de Rabasse : <a href="#/legal/confidentialite">politique de confidentialité</a>.</p></div></section>`;
 const foot = `<section class="reasw"><div class="reas">${[['cadeau', 'Livraison offerte', 'dès 75 € d’achat', 'Livraison et retours', '#/legal/cgv'], ['paiement', 'Paiement sécurisé', 'carte bancaire ou PayPal', 'Conditions de vente', '#/legal/cgv'], ['sceau', 'Certifié IFS Food', 'sécurité et qualité', 'Nos labels', '#/a-propos/labels']].map(([k, t, p, l, h]) => `<div><a class="ra" href="${h}" aria-label="${t}, ${p} : ${l}">${icb(k, false, true)}<p><b>${t}</b><span>${p}</span></p></a></div>`).join('')}</div><button type="button" class="reas-fl reas-p" data-a="reas-p" aria-label="Engagement précédent">${ic('<path d="m15 5-7 7 7 7"/>')}</button><button type="button" class="reas-fl reas-n" data-a="reas-n" aria-label="Engagement suivant">${ic('<path d="m9 5 7 7-7 7"/>')}</button></section>
 <footer class="foot">
-<div class="c"><div>${logo(true)}<p style="margin:18px 0 22px;max-width:36ch">Expert de la truffe en Provence depuis&nbsp;1996.</p>
+<div class="c"><div>${logo(true)}<p style="margin:18px 0 22px;max-width:36ch">Suivez-nous</p>
 <address class="coord" aria-label="Nous suivre sur les réseaux sociaux"><a href="https://www.instagram.com/truffieres_de_rabasse/" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)" title="Instagram">${I.insta}</a><a href="https://www.facebook.com/truffieres?locale=fr_FR" target="_blank" rel="noopener" aria-label="Facebook (nouvel onglet)" title="Facebook">${I.fb}</a><a href="https://www.linkedin.com/company/truffieres-de-rabasse/posts/" target="_blank" rel="noopener" aria-label="LinkedIn (nouvel onglet)" title="LinkedIn">${I.li}</a></address></div>
 <div class="fc"><h5><button type="button" class="fb" aria-expanded="false">Boutique<i aria-hidden="true"></i></button></h5><div class="fl"><div><a href="#/boutique/fraiche">Truffe fraîche</a><a href="#/boutique/verrine">Truffes en verrine</a><a href="#/boutique/condiments">Huiles et condiments</a><a href="#/boutique/coffrets">Coffrets cadeaux</a></div></div></div>
 <div class="fc"><h5><button type="button" class="fb" aria-expanded="false">La maison<i aria-hidden="true"></i></button></h5><div class="fl"><div><a href="#/a-propos">Notre histoire</a><a href="#/a-propos">Le chef</a><a href="#/la-truffe">Notre terroir</a><a href="#/recettes">Recettes</a><a href="#/journal">Journal</a></div></div></div>
@@ -650,7 +650,7 @@ window.addEventListener('resize', majNavh); window.addEventListener('hashchange'
 /* Mobile façon abazdeco.fr : barre d'actions en bas, menu fermé à chaque page */
 const mbar = document.createElement('div');
 mbar.className = 'mbar';
-mbar.innerHTML = `<a class="mbar-p" href="#/panier">${I.bag}Panier <span class="mbar-n">${totals().n}</span></a><a class="mbar-s" href="#/boutique">Boutique${I.arrow}</a>`;
+mbar.innerHTML = `<a class="mbar-s" href="#/boutique">Boutique${I.arrow}</a>`;
 document.body.appendChild(mbar);
 const majMbar = () => {
   const r = location.hash.replace(/^#\/?/, '').split('/')[0];

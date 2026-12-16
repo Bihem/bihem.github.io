@@ -2927,3 +2927,7 @@ body.en .mg-u .lang .lg-en{color:var(--n)}
 @media (min-width:1025px){:not(#zz):not(#zy):not(#zx) .nav .logo{width:128px!important;height:32px!important}:not(#zz):not(#zy):not(#zx) .nav .logo img{width:100%!important;height:100%!important}}
 /* v244 — Logo du pied de page à la même taille que celui de l'en-tête sur ordinateur */
 @media (min-width:1025px){:not(#zz):not(#zy):not(#zx) .foot .logo{width:128px!important;height:32px!important}:not(#zz):not(#zy):not(#zx) .foot .logo img{width:100%!important;height:100%!important}}
+/* v245 — Barre flottante mobile : seulement « Boutique », en bouton noir */
+:not(#zz):not(#zy) .mbar{padding:0!important;gap:0}
+:not(#zz):not(#zy) .mbar .mbar-s{background:var(--n);color:#fff;min-height:48px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+:not(#zz):not(#zy) .mbar .mbar-s svg{stroke:currentColor}
