@@ -3013,3 +3013,12 @@ body.en .mg-u .lang .lg-en{color:var(--n)}
 @media (hover:hover){.xpay .xp:hover .xp-ppl path:first-child{opacity:.55}}
 /* v255 — Barre d'achat collante (ordinateur) : bouton à la taille du bouton principal */
 @media (min-width:1025px){:not(#zz):not(#zy):not(#zx):not(#zw):not(#zv):not(#zu) .mbuy>button{width:var(--buyw,440px)!important;min-width:0!important;max-width:none!important;flex:none!important;height:40px!important;min-height:40px!important;padding:0 30px!important;justify-content:center}}
+/* v256 — Paiement express : logos plus petits */
+:not(#zz) .xpay .xp{font-size:14px;gap:3px}
+:not(#zz) .xpay .xp-t{font-size:14px;margin-right:5px}
+:not(#zz) .xpay .xp-a{width:12px;height:14px;margin-top:-2px}
+:not(#zz) .xpay .xp-g{width:14px;height:14px}
+:not(#zz) .xp-ppl{gap:3px}
+:not(#zz) .xpay .xp-ppl svg{width:12px;height:14px}
+:not(#zz) .xpay .xp-ppl b{font-size:14px}
+@media (max-width:760px){:not(#zz) .xpay.xp2 .xp-t{font-size:13px}}
