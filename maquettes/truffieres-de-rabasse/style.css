@@ -2584,3 +2584,6 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 /* v218 — Bas de page : plus de trait au-dessus du © */
 :not(#zz):not(#zy):not(#zx):not(#zw):not(#zv) .foot .b{border-top:0!important;box-shadow:none!important}
 :not(#zz):not(#zy):not(#zx):not(#zw):not(#zv) .foot .b::before{display:none!important}
+/* v219 — Bouton « remonter » : noir au survol, flèche blanche */
+:not(#zz):not(#zy):not(#zx) .haut{transition:background-color .35s ease,color .35s ease,box-shadow .35s ease,opacity .3s,transform .3s}
+@media (hover:hover){:not(#zz):not(#zy):not(#zx) .haut:hover{background:#0E0E0E!important;color:#fff!important;box-shadow:0 14px 36px -8px rgba(14,14,14,.35),0 0 0 1px rgba(255,255,255,.22)!important}}
