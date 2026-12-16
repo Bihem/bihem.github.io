@@ -2648,9 +2648,7 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 /* v227 — Hero : texte des boutons net et parfaitement centré (sans halo, espacement final compensé) */
 :not(#zz):not(#zy):not(#zx):not(#zw) .hero .acts .btn{text-shadow:none!important}
 :not(#zz):not(#zy):not(#zx):not(#zw) .hero .acts .btn:not(.ghost){padding-left:calc(30px + .16em)!important;padding-right:30px!important;justify-content:center!important;text-align:center!important}
-/* v228 — Hero ordinateur : bouton à 48 px ; mobile : boutons principaux à 44 px */
-@media (min-width:961px){:not(#zz):not(#zy):not(#zx):not(#zw):not(#zv):not(#zu) .hero .acts .btn:not(.ghost){height:48px!important;min-height:48px!important}
-:not(#zz):not(#zy):not(#zx):not(#zw):not(#zv):not(#zu) .hero .acts .btn.ghost{height:48px!important;min-height:48px!important}}
+/* v228 — Mobile : boutons principaux à 44 px */
 @media (max-width:960px){
 :not(#zz):not(#zy):not(#zx):not(#zw):not(#zv):not(#zu) :is(.btn:not(.ghost),.ppb,.tir-b>a,.tir-b>button,.ckb .ckb-a>button,.ckb .ckb-a>a,.mbuy>button){height:44px!important;min-height:44px!important}
 :not(#zz):not(#zy):not(#zx):not(#zw):not(#zv):not(#zu) .btn>i{height:44px!important;max-height:44px!important}
