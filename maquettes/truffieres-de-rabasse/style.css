@@ -2670,9 +2670,7 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 :not(#zz):not(#zy):not(#zx):not(#zw):not(#zv):not(#zu) #app .sec>h2{font-size:18px!important}
 :not(#zz):not(#zy):not(#zx):not(#zw):not(#zv):not(#zu) #app h3:not(.mega h3):not(.sr){font-size:18px!important}
 }
-/* « Dans les coulisses de la truffe » : police des titres du site (la Bodoni reste au hero et au chef) */
-:not(#zz):not(#zy):not(#zx):not(#zw):not(#zv):not(#zu) .nlr h2{font-family:"Albert Sans",system-ui,sans-serif!important;font-weight:400!important;letter-spacing:-.02em!important;font-style:normal!important}
-@media (max-width:960px){:not(#zz):not(#zy):not(#zx):not(#zw):not(#zv):not(#zu) .nlr h2{font-size:28px!important}}
+/* « Dans les coulisses de la truffe » : garde sa Bodoni d'origine (choix du 16/12) */
 
 /* 2. Contact : « Écrivez-nous » sur fond gris, sans contour, comme le tunnel de commande */
 :not(#zz):not(#zy):not(#zx):not(#zw):not(#zv):not(#zu) .ct .box{border:0!important;background:#F9F9F9!important;box-shadow:none!important}
