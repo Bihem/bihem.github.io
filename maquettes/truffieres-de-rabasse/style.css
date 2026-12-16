@@ -2587,3 +2587,6 @@ body.saisie .mbar,body.saisie .mbuy,body.saisie .haut{opacity:0!important;visibi
 /* v219 — Bouton « remonter » : noir au survol, flèche blanche */
 :not(#zz):not(#zy):not(#zx) .haut{transition:background-color .35s ease,color .35s ease,box-shadow .35s ease,opacity .3s,transform .3s}
 @media (hover:hover){:not(#zz):not(#zy):not(#zx) .haut:hover{background:#0E0E0E!important;color:#fff!important;box-shadow:0 14px 36px -8px rgba(14,14,14,.35),0 0 0 1px rgba(255,255,255,.22)!important}}
+/* v220 — Crédit « Conçu par DIKENGA® » entièrement en gris (blanc au survol) */
+:not(#zz):not(#zy):not(#zx):not(#zw) .foot .credit,:not(#zz):not(#zy):not(#zx):not(#zw) .foot .credit .pied-marque,:not(#zz):not(#zy):not(#zx):not(#zw) .foot .credit .pied-marque *{color:#8A8A8A!important}
+:not(#zz):not(#zy):not(#zx):not(#zw) .foot .credit:hover,:not(#zz):not(#zy):not(#zx):not(#zw) .foot .credit:hover .pied-marque,:not(#zz):not(#zy):not(#zx):not(#zw) .foot .credit:hover .pied-marque *{color:#fff!important}
