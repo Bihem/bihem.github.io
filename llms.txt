@@ -13,7 +13,7 @@
 
 ## Pages principales
 - [Accueil](https://dikengadesign.fr/) : profil, projets, automatisation, expertise et méthode
-- [Projets](https://dikengadesign.fr/projets.html) : Talseume (e-commerce), StudioBooking (SaaS de réservation), Zoran Abaz Décoration (site vitrine d'artisan), automatisations n8n
+- [Projets](https://dikengadesign.fr/projets.html) : Talseume (e-commerce prêt pour le commerce agentique), StudioBooking (SaaS de réservation), Zoran Abaz Décoration (site vitrine d'artisan), automatisations n8n
 - [UI/UX](https://dikengadesign.fr/uiux.html) : compétences UX/UI, design systems, méthode et usage de l'IA
 - [Automatisation](https://dikengadesign.fr/automatisation.html) : workflows n8n réels en service, filmés
 - [Solutions par métier](https://dikengadesign.fr/solutions.html) : sites et automatisations pour restaurants, salons de coiffure et de beauté, artisans, TPE
