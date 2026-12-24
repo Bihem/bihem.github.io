@@ -3022,3 +3022,6 @@ body.en .mg-u .lang .lg-en{color:var(--n)}
 :not(#zz) .xpay .xp-ppl svg{width:12px;height:14px}
 :not(#zz) .xpay .xp-ppl b{font-size:14px}
 @media (max-width:760px){:not(#zz) .xpay.xp2 .xp-t{font-size:13px}}
+
+/* Chiffres clés : légendes plus lisibles (24/12/2026) */
+:not(#zz):not(#zy):not(#zx) .kpi2 span{color:#444}

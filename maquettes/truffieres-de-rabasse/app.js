@@ -729,7 +729,7 @@ majMbar();
     '.legal p', '.fp .inf>*:not(h1):not(.ey)', '.fp .main', '.bar', '.feat .t>*:not(.ey)', '.info>*', '.tl2>*', '.duo .t>*:not(.ey)', '.chefc', '.foot .c h5', '.foot .c>div:not(:first-child) a', '.foot .c p', '.foot .b>*'];
   const PHOTOS = '.gam a, .chefb .im, .split .im, .engag .big, .us .im, .rgrid .im, .jg .im, .jf .im, .duo .ims>div, .ct .co .im';
   const PARALLAXE = [['.hero>img', .1], ['.ph2>img', .08], ['.engag .big>img', .06], ['.chefb .im>img', .05], ['.split .im img', .05]];
-  let io = null, dernier = null, premiere = true;
+  let io = null, io2 = null, dernier = null, premiere = true;
 
   window.animer = () => {
     const app = document.getElementById('app');
@@ -789,12 +789,16 @@ majMbar();
       const g = en.target.closest('.gam');
       (g ? [...g.querySelectorAll('.a-p, .a-bas, .a-i')] : [en.target]).forEach(montrer);
     }), { rootMargin: '0px 0px -8% 0px' });
+    // cartes des gammes : leur entrée démarre un peu avant qu'elles arrivent à l'écran, pour ne jamais laisser de vide (24/12/2026)
+    if (io2) io2.disconnect();
+    io2 = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { const g = en.target.closest('.gam'); io2.unobserve(en.target); [...g.querySelectorAll('.a-p, .a-bas, .a-i')].forEach(montrer); } }), { rootMargin: '0px 0px 25% 0px' });
     const delai = window.__vtDelai || 0, obs = io; window.__vtDelai = 0;
-    cibles.forEach((e) => { if (e.closest('.hero, .ph2')) setTimeout(() => montrer(e), 60 + delai); else if (delai) setTimeout(() => { if (io === obs && e.isConnected) obs.observe(e); }, delai); else io.observe(e); });
+    cibles.forEach((e) => { if (e.closest('.hero, .ph2')) setTimeout(() => montrer(e), 60 + delai); else if (delai) setTimeout(() => { if (io === obs && e.isConnected) obs.observe(e); }, delai); else if (e.closest('.gam')) io2.observe(e); else io.observe(e); });
     parallaxe(); mots(); aimants();
   };
   function montrer(t) {
     if (io) io.unobserve(t);
+    if (io2) io2.unobserve(t);
     const img = t.classList.contains('a-p') && t.querySelector('img');
     if (img && !img.complete) { // jamais de cadre vide : la photo apparaît une fois chargée
       const go = () => t.classList.add('vu'); img.addEventListener('load', go, { once: true }); img.addEventListener('error', go, { once: true }); setTimeout(go, 4000); return;
@@ -830,7 +834,7 @@ majMbar();
       if (r.bottom < -50 || r.top > vh + 50) return;
       const k = Math.min(1, Math.max(0, (vh * 0.88 - r.top) / (vh * 0.48)));
       const m = p.querySelectorAll('.mot'), n = m.length;
-      m.forEach((w, i) => { const v = Math.min(1, Math.max(0, k * (n + 6) / 6 - i / 6)); w.style.opacity = (0.18 + 0.82 * v).toFixed(3); });
+      m.forEach((w, i) => { const v = Math.min(1, Math.max(0, k * (n + 6) / 6 - i / 6)); w.style.opacity = (0.5 + 0.5 * v).toFixed(3); });
     });
   }
   addEventListener('scroll', () => { if (!attente) { attente = true; requestAnimationFrame(() => { attente = false; parallaxe(); mots(); }); } }, { passive: true });
