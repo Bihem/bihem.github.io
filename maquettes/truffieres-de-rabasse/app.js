@@ -147,10 +147,10 @@ const fixHearts = () => document.querySelectorAll('.pc').forEach((c) => { const 
 /* ---------- Pages ---------- */
 const R = {};
 
-/* Film du hero (28/12/2026) : de la terre de Provence à la truffe, 31 s en boucle, sans son. La photo reste affichée si les animations sont réduites. */
+/* Film du hero (28/12/2026) : la truffe, puis son histoire (arbre, terre, mains, chien), 20 s en boucle, sans son. La photo reste affichée si les animations sont réduites. */
 const heroFond = () => matchMedia('(prefers-reduced-motion: reduce)').matches
   ? `<img fetchpriority="high" decoding="async" src="${IMG.HERO}" alt="Truffes noires fraîches dans les mains d’un trufficulteur">`
-  : `<video autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-hidden="true" tabindex="-1" poster="video/hero-truffieres-affiche.jpg" src="video/hero-truffieres${innerWidth <= 960 ? '-mobile' : ''}.mp4"></video>`;
+  : `<video autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-hidden="true" tabindex="-1" poster="video/hero-truffieres-affiche.jpg?v=259" src="video/hero-truffieres${innerWidth <= 960 ? '-mobile' : ''}.mp4?v=259"></video>`;
 R[''] = () => page(true, '', `
 <section class="hero">${heroFond()}<div class="t"><div class="ey">Le couturier de la truffe depuis 1996</div>
 <h1>La truffe noire, <span class="nw">en haute couture</span></h1><p>Truffe noire de Provence, sélectionnée une à une depuis 1996.<span class="h-chef"> Créations du chef étoilé Christian Étienne.</span></p>
