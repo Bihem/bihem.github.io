@@ -3025,3 +3025,7 @@ body.en .mg-u .lang .lg-en{color:var(--n)}
 
 /* Chiffres clés : légendes plus lisibles (24/12/2026) */
 :not(#zz):not(#zy):not(#zx) .kpi2 span{color:#444}
+/* Film du hero (28/12/2026) : même cadrage, même ouverture et même parallaxe que la photo */
+.hero>video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;filter:brightness(.9)}
+.hero>video.a-x{animation:ouverture 2.6s var(--ease) both}
+@media (max-width:960px){.hero>video.a-x{animation-name:ouverture-m;animation-duration:2.2s}}

@@ -147,8 +147,12 @@ const fixHearts = () => document.querySelectorAll('.pc').forEach((c) => { const 
 /* ---------- Pages ---------- */
 const R = {};
 
+/* Film du hero (28/12/2026) : de la terre de Provence à la truffe, 31 s en boucle, sans son. La photo reste affichée si les animations sont réduites. */
+const heroFond = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+  ? `<img fetchpriority="high" decoding="async" src="${IMG.HERO}" alt="Truffes noires fraîches dans les mains d’un trufficulteur">`
+  : `<video autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-hidden="true" tabindex="-1" poster="video/hero-truffieres-affiche.jpg" src="video/hero-truffieres${innerWidth <= 960 ? '-mobile' : ''}.mp4"></video>`;
 R[''] = () => page(true, '', `
-<section class="hero"><img fetchpriority="high" decoding="async" src="${IMG.HERO}" alt="Truffes noires fraîches dans les mains d’un trufficulteur"><div class="t"><div class="ey">Le couturier de la truffe depuis 1996</div>
+<section class="hero">${heroFond()}<div class="t"><div class="ey">Le couturier de la truffe depuis 1996</div>
 <h1>La truffe noire, <span class="nw">en haute couture</span></h1><p>Truffe noire de Provence, sélectionnée une à une depuis 1996.<span class="h-chef"> Créations du chef étoilé Christian Étienne.</span></p>
 <div class="acts">${btn('Choisir ma truffe fraîche', '#/produit/truffes-noires-fraiches-entieres', 'w')}<a class="btn ghost" href="#/boutique/coffrets">Offrir un coffret<i>${I.arrow}</i></a></div></div>
 <div class="kpi"><div><b>1996</b><span>Création de la maison</span></div><div><b>Chef étoilé</b><span>Christian Étienne<em class="m-off">, maître cuisinier de France</em></span></div><div><b>30 %</b><span>à l’export<em class="m-off"> (chiffre d’affaires)</em></span></div></div></section>
@@ -728,12 +732,19 @@ majMbar();
     '.us .t>*:not(h2):not(.ey)', '.engag .big .t>*:not(h2):not(.ey)', '.engag .lst p', '.reas p', '.nlr .nlr-o', '.nlr .club-f', '.ct .co>*:not(h2):not(.ey)', '.ct form', '.news a',
     '.legal p', '.fp .inf>*:not(h1):not(.ey)', '.fp .main', '.bar', '.feat .t>*:not(.ey)', '.info>*', '.tl2>*', '.duo .t>*:not(.ey)', '.chefc', '.foot .c h5', '.foot .c>div:not(:first-child) a', '.foot .c p', '.foot .b>*'];
   const PHOTOS = '.gam a, .chefb .im, .split .im, .engag .big, .us .im, .rgrid .im, .jg .im, .jf .im, .duo .ims>div, .ct .co .im';
-  const PARALLAXE = [['.hero>img', .1], ['.ph2>img', .08], ['.engag .big>img', .06], ['.chefb .im>img', .05], ['.split .im img', .05]];
+  const PARALLAXE = [['.hero>img', .1], ['.hero>video', .1], ['.ph2>img', .08], ['.engag .big>img', .06], ['.chefb .im>img', .05], ['.split .im img', .05]];
   let io = null, io2 = null, dernier = null, premiere = true;
+
+  // film du hero : lecture seulement quand il est à l'écran
+  const ioFilm = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => {
+    if (!v.isConnected) { ioFilm.unobserve(v); return; }
+    if (isIntersecting) { v.muted = true; const p = v.play(); if (p) p.catch(() => {}); } else v.pause();
+  }));
 
   window.animer = () => {
     const app = document.getElementById('app');
     if (!app) return;
+    app.querySelectorAll('.hero>video').forEach((v) => ioFilm.observe(v));
     if (calme || TUNNEL.includes(route())) { app.classList.add('anim-off'); return; }
     app.classList.remove('anim-off');
     const nouvellePage = location.hash !== dernier;
